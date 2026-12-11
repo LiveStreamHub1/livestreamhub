@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveStreamHub - World Live TV</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff}
+header{background:#006A4E;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+nav{display:flex;justify-content:center;gap:8px;background:#222;padding:10px;flex-wrap:wrap}
+nav button{background:#333;color:#fff;border:0;padding:10px 12px;border-radius:20px;cursor:pointer}
+nav button.active{background:#e50914}
+section{padding:15px;display:none}
+section.active{display:block}
+.card{background:#1e1e1e;padding:15px;border-radius:10px;margin-bottom:12px}
+iframe{width:100%;height:280px;border:0;border-radius:10px;background:#000}
+.ad{background:#333;text-align:center;padding:15px;border-radius:10px;margin:12px 0;color:#aaa}
+footer{text-align:center;padding:15px;color:#888;font-size:13px}
+.flags{display:flex;gap:8px;overflow-x:auto;background:#111;padding:10px;white-space:nowrap}
+.flags span{font-size:26px;cursor:pointer;background:#222;padding:8px 10px;border-radius:10px}
+.flags span.active{outline:2px solid #e50914}
+.country-box{background:#1e1e1e;padding:12px;border-radius:10px;margin:12px;text-align:center}
+select{padding:10px;border-radius:8px;width:90%}
+textarea{width:100%;padding:10px;border-radius:8px}
+button.save{background:#e50914;color:#fff;padding:12px;border:0;border-radius:8px;width:100%;font-weight:bold}
+</style>
+</head>
+<body>
+<header>🇧🇩 LiveStreamHub 🌍<div style="font-size:13px;font-weight:normal">যে দেশ থেকে দেখছো, সে দেশের কনটেন্ট</div></header>
+
+<div class="flags" id="flagBar">
+<span class="active" onclick="setCountry('BD',this)" title="Bangladesh">🇧🇩</span>
+<span onclick="setCountry('IN',this)" title="India">🇮🇳</span>
+<span onclick="setCountry('PK',this)" title="Pakistan">🇵🇰</span>
+<span onclick="setCountry('SA',this)" title="Saudi">🇸🇦</span>
+<span onclick="setCountry('AE',this)" title="UAE">🇦🇪</span>
+<span onclick="setCountry('MY',this)" title="Malaysia">🇲🇾</span>
+<span onclick="setCountry('US',this)" title="USA">🇺🇸</span>
+<span onclick="setCountry('GB',this)" title="UK">🇬🇧</span>
+<span onclick="setCountry('ID',this)" title="Indonesia">🇮🇩</span>
+<span onclick="setCountry('TR',this)" title="Turkey">🇹🇷</span>
+</div>
+
+<div class="country-box">📍 তোমার দেশ: <b id="myCountry">বাংলাদেশ (অটো ডিটেক্ট হচ্ছে...)</b><br><br>
+<label>দেশ বদলাও:</label><br>
+<select onchange="setCountry(this.value,null)">
+<option value="BD">🇧🇩 বাংলাদেশ</option>
+<option value="IN">🇮🇳 ভারত</option>
+<option value="PK">🇵🇰 পাকিস্তান</option>
+<option value="SA">🇸🇦 সৌদি আরব</option>
+<option value="AE">🇦🇪 দুবাই / UAE</option>
+<option value="MY">🇲🇾 মালয়েশিয়া</option>
+<option value="US">🇺🇸 আমেরিকা</option>
+<option value="GB">🇬🇧 লন্ডন / UK</option>
+</select>
+</div>
+
+<nav>
+<button class="active" onclick="show('tv',this)">Live TV</button>
+<button onclick="show('islamic',this)">🕌 ইসলামিক</button>
+<button onclick="show('drama',this)">🎬 নাটক / মুভি</button>
+<button onclick="show('news',this)">News</button>
+<button onclick="show('score',this)">Score</button>
+<button onclick="show('weather',this)">Weather</button>
+</nav>
+
+<div class="ad">ADSTERRA AD এখানে বসবে</div>
+
+<section id="tv" class="active"><div id="tvList"></div></section>
+
+<section id="islamic">
+<div class="card"><h3>🕋 মক্কা লাইভ - Makkah Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UC8yV8z9yZ9xZ9yZ9xZ9yZ9Q" allowfullscreen></iframe></div>
+<div class="card"><h3>🕌 মদিনা লাইভ - Madina Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCxLwq0r4W9QZf8Z3q5y3y2Q" allowfullscreen></iframe></div>
+<div class="card"><h3>📖 Peace TV - ড. জাকির নায়েক</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCzQdz2V2aMv5J5qTq2g6qXQ" allowfullscreen></iframe></div>
+<div class="card"><h3>📖 ওয়াজ - মিজানুর রহমান আজহারী</h3><p>প্রতিদিন নতুন ওয়াজ এখানে আসবে।</p></div>
+</section>
+
+<section id="drama">
+<div class="card"><h3>🎬 বাংলা নাটক</h3><p>নতুন বাংলা নাটক, ফানি নাটক, রোমান্টিক নাটক</p></div>
+<div class="card"><h3>🎬 হিন্দি মুভি</h3><p>বলিউড নতুন মুভি</p></div>
+<div class="card"><h3>🎬 ইংলিশ মুভি / হলিউড</h3><p>Hollywood Action Movie</p></div>
+<div class="card"><h3>🎬 পাকিস্তানি ড্রামা</h3><p>পাকিস্তানি ফেমাস ড্রামা</p></div>
+</section>
+
+<section id="news">
+<div class="card"><h3>📰 <span id="newsCountry">বাংলাদেশের</span> খবর</h3><p id="newsText">এখানে অ্যাডমিন থেকে নিউজ বদলাতে পারবা।</p></div>
+</section>
+
+<section id="score">
+<div class="card"><h3>🏏 Live Score</h3><p>BAN 145/3 (15 Overs) vs IND 142/5</p></div>
+<div class="card"><h3>⚽ Football Score</h3><p>Argentina 2 - 1 Brazil (Live)</p></div>
+</section>
+
+<section id="weather">
+<div class="card"><h3>🌦️ <span id="weatherCountry">ঢাকার</span> আবহাওয়া</h3><p id="weatherText">৩২°C - আংশিক মেঘলা</p></div>
+</section>
+
+<div class="ad">ADSTERRA AD 2 এখানে বসবে</div>
+
+<section id="admin" style="display:none">
+<div class="card"><h3>Admin</h3><textarea id="adminNews" rows="4"></textarea><button class="save" onclick="saveNews()">Save News</button></div>
+</section>
+
+<footer>🇧🇩 🇮🇳 🇵🇰 🇸🇦 🇦🇪 🇺🇸 🇬🇧 🌍 © 2026 LiveStreamHub - World Live TV</footer>
+
+<script>
+const channels={
+BD:[{t:'🔴 Jamuna TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'},{t:'🔴 Somoy TV',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'},{t:'🔴 Channel 24',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+IN:[{t:'🔴 Aaj Tak',u:'UCt4t-jeY85JegMlZ-E5tyQ'},{t:'🔴 Zee News',u:'UCs5p8L8l5X9xZ9yZ9xZ9yZ9Q'},{t:'🔴 India TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+PK:[{t:'🔴 Geo News',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'},{t:'🔴 ARY News',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'}],
+SA:[{t:'🔴 Saudi TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'},{t:'🔴 Al Arabiya',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'}],
+AE:[{t:'🔴 Dubai TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+US:[{t:'🔴 CNN Live',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'},{t:'🔴 Fox News',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+GB:[{t:'🔴 BBC News',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'}],
+MY:[{t:'🔴 Astro Awani',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}]
+};
+const names={BD:'বাংলাদেশ',IN:'ভারত',PK:'পাকিস্তান',SA:'সৌদি আরব',AE:'দুবাই / UAE',MY:'মালয়েশিয়া',US:'আমেরিকা',GB:'লন্ডন / UK',ID:'ইন্দোনেশিয়া',TR:'তুরস্ক'};
+function renderTV(c){
+let h='';
+(channels[c]||channels.BD).forEach(ch=>{h+=`<div class="card"><h3>${ch.t}</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=${ch.u}" allowfullscreen></iframe></div>`});
+document.getElementById('tvList').innerHTML=h;
+document.getElementById('myCountry').innerText=names[c]||'বাংলাদেশ';
+document.getElementById('newsCountry').innerText=names[c]||'বাংলাদেশের';
+}
+function setCountry(c,el){
+renderTV(c);
+document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));
+if(el) el.classList.add('active');
+}
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function saveNews(){document.getElementById('newsText').innerText=document.getElementById('adminNews').value;alert('Saved!')}
+renderTV('BD');
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code && channels[d.country_code]) setCountry(d.country_code,null);}).catch(()=>{});
+if(window.location.hash==='#admin123'){document.getElementById('admin').style.display='block';document.getElementById('admin').classList.add('active')}
+</script>
+</body>
+</html>
