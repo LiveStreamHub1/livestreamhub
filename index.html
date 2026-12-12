@@ -30,9 +30,9 @@ button.small { padding:10px; border:0; border-radius:8px; background:#e50914; co
 <body>
 <header>
 <span id="headerFlag">🇧🇩</span>LiveStreamHub<span>🌍</span>
-<div style="font-size:13px;font-weight:normal" id="headerSub">Bangladesh / বাংলাদেশ এর কনটেন্ট দেখছো</div>
+<div style="font-size:13px;font-weight:normal" id="headerSub">Bangladesh</div>
 </header>
-<!-- ============ 30 FLAGS - ALADA ALADA LINE ============ -->
+<!-- ============ 30 FLAGS ============ -->
 <div class="flags" id="flagBar">
 <span class="active" onclick="setCountry('BD',this)">🇧🇩</span>
 <span onclick="setCountry('IN',this)">🇮🇳</span>
@@ -66,41 +66,41 @@ button.small { padding:10px; border:0; border-radius:8px; background:#e50914; co
 <span onclick="setCountry('MM',this)">🇲🇲</span>
 </div>
 
-<!-- ============ COUNTRY SELECT - 30 DESH ============ -->
+<!-- ============ COUNTRY SELECT - 30 Country ============ -->
 <div class="country-box">
-📍 তোমার দেশ: <b id="myCountry">Bangladesh / বাংলাদেশ</b><br><br>
-<label>দেশ বদলাও / Change Country:</label><br>
+📍 Country: <b id="myCountry">Bangladesh</b><br><br>
+<label>Change Country:</label><br>
 <select id="countrySelect" onchange="setCountry(this.value,null)">
-<option value="BD">🇧🇩 Bangladesh / বাংলাদেশ</option>
-<option value="IN">🇮🇳 India / ভারত</option>
-<option value="PK">🇵🇰 Pakistan / পাকিস্তান</option>
-<option value="SA">🇸🇦 Saudi Arabia / সৌদি আরব</option>
-<option value="AE">🇦🇪 UAE / দুবাই</option>
-<option value="QA">🇶🇦 Qatar / কাতার</option>
-<option value="KW">🇰🇼 Kuwait / কুয়েত</option>
-<option value="OM">🇴🇲 Oman / ওমান</option>
-<option value="BH">🇧🇭 Bahrain / বাহরাইন</option>
-<option value="MY">🇲🇾 Malaysia / মালয়েশিয়া</option>
-<option value="ID">🇮🇩 Indonesia / ইন্দোনেশিয়া</option>
-<option value="SG">🇸🇬 Singapore / সিঙ্গাপুর</option>
-<option value="TR">🇹🇷 Turkey / তুরস্ক</option>
-<option value="IR">🇮🇷 Iran / ইরান</option>
-<option value="IQ">🇮🇶 Iraq / ইরাক</option>
-<option value="EG">🇪🇬 Egypt / মিশর</option>
-<option value="US">🇺🇸 USA / আমেরিকা</option>
-<option value="GB">🇬🇧 UK / লন্ডন</option>
-<option value="CA">🇨🇦 Canada / কানাডা</option>
-<option value="AU">🇦🇺 Australia / অস্ট্রেলিয়া</option>
-<option value="DE">🇩🇪 Germany / জার্মানি</option>
-<option value="FR">🇫🇷 France / ফ্রান্স</option>
-<option value="IT">🇮🇹 Italy / ইতালি</option>
-<option value="ES">🇪🇸 Spain / স্পেন</option>
-<option value="NL">🇳🇱 Netherlands / নেদারল্যান্ড</option>
-<option value="BR">🇧🇷 Brazil / ব্রাজিল</option>
-<option value="NP">🇳🇵 Nepal / নেপাল</option>
-<option value="LK">🇱🇰 Sri Lanka / শ্রীলঙ্কা</option>
-<option value="AF">🇦🇫 Afghanistan / আফগানিস্তান</option>
-<option value="MM">🇲🇲 Myanmar / মিয়ানমার</option>
+<option value="BD">🇧🇩 Bangladesh</option>
+<option value="IN">🇮🇳 India</option>
+<option value="PK">🇵🇰 Pakistan</option>
+<option value="SA">🇸🇦 Saudi Arabia</option>
+<option value="AE">🇦🇪 UAE</option>
+<option value="QA">🇶🇦 Qatar</option>
+<option value="KW">🇰🇼 Kuwait</option>
+<option value="OM">🇴🇲 Oman</option>
+<option value="BH">🇧🇭 Bahrain</option>
+<option value="MY">🇲🇾 Malaysia</option>
+<option value="ID">🇮🇩 Indonesia</option>
+<option value="SG">🇸🇬 Singapore</option>
+<option value="TR">🇹🇷 Turkey</option>
+<option value="IR">🇮🇷 Iran</option>
+<option value="IQ">🇮🇶 Iraq</option>
+<option value="EG">🇪🇬 Egypt</option>
+<option value="US">🇺🇸 USA</option>
+<option value="GB">🇬🇧 UK</option>
+<option value="CA">🇨🇦 Canada</option>
+<option value="AU">🇦🇺 Australia</option>
+<option value="DE">🇩🇪 Germany</option>
+<option value="FR">🇫🇷 France</option>
+<option value="IT">🇮🇹 Italy</option>
+<option value="ES">🇪🇸 Spain</option>
+<option value="NL">🇳🇱 Netherlands</option>
+<option value="BR">🇧🇷 Brazil</option>
+<option value="NP">🇳🇵 Nepal</option>
+<option value="LK">🇱🇰 Sri Lanka</option>
+<option value="AF">🇦🇫 Afghanistan</option>
+<option value="MM">🇲🇲 Myanmar</option>
 </select>
 </div>
 
@@ -143,15 +143,15 @@ button.small { padding:10px; border:0; border-radius:8px; background:#e50914; co
 </section>
 
 <section id="drama">
-<div class="card"><h3>🎬 বাংলা নাটক</h3><p>নতুন বাংলা নাটক, ফানি নাটক, রোমান্টিক নাটক</p></div>
-<div class="card"><h3>🎬 হিন্দি মুভি</h3><p>বলিউড নতুন মুভি</p></div>
-<div class="card"><h3>🎬 ইংলিশ মুভি / হলিউড</h3><p>Hollywood Action Movie</p></div>
-<div class="card"><h3>🎬 পাকিস্তানি ড্রামা</h3><p>পাকিস্তানি ফেমাস ড্রামা</p></div>
+<div class="card"><h3>🎬 Bengali Drama</h3><p>New Bangla Drama, Romantic Drama</p></div>
+<div class="card"><h3>🎬 Hindi Movies</h3><p>Bollywood New Movie</p></div>
+<div class="card"><h3>🎬 English Movies</h3><p>Hollywood Action Movie</p></div>
+<div class="card"><h3>🎬 Pakistani Drama</h3><p>Pakistani Famous Drama</p></div>
 </section>
 
 <section id="news">
 <div class="card">
-<h3>📰 <span id="newsCountry">Bangladesh / বাংলাদেশ</span> খবর</h3>
+<h3>📰 <span id="newsCountry">Bangladesh</span> News</h3>
 <p id="newsText">এখানে অ্যাডমিন থেকে নিউজ বদলাতে পারবা।</p>
 </div>
 </section>
@@ -165,9 +165,9 @@ button.small { padding:10px; border:0; border-radius:8px; background:#e50914; co
 <div class="card">
 <h3>🌦️ <span id="weatherCountry">আবহাওয়া</span></h3>
 <p style="color:#aaa;font-size:13px">নিজের জায়গার নাম লিখে খুঁজুন, অথবা লোকেশন Allow করুন।</p>
-<input id="cityInput" placeholder="জায়গার নাম লিখুন - যেমন: Dumuria, Dhaka, Chattogram">
+<input id="cityInput" placeholder="জায়গার নাম লিখুন ">
 <button class="small" onclick="searchWeather()">🔍 খুঁজুন</button>
-<button class="small" style="background:#333" onclick="myLocationWeather()">📍 আমার লোকেশনের আবহাওয়া দেখুন</button>
+<button class="small" style="background:#333" onclick="myLocationWeather()">📍 আপনার লোকেশনের আবহাওয়া দেখুন</button>
 <div id="weatherResult" style="margin-top:15px;background:#2a2a2a;padding:12px;border-radius:10px">
 <p>👆 উপরে জায়গার নাম লিখে খুঁজুন।</p>
 <p>ঢাকা: ৩২°C - আংশিক মেঘলা</p>
@@ -185,7 +185,7 @@ button.small { padding:10px; border:0; border-radius:8px; background:#e50914; co
 <footer id="footerFlags">🌍 © 2026 LiveStreamHub - World Live TV</footer>
 
 <script>
-// ===== FLAG MAP - 30 DESH =====
+// ===== FLAG MAP - 30 Countries =====
 const flagMap = {
 BD:'🇧🇩',
 IN:'🇮🇳',
@@ -221,36 +221,36 @@ MM:'🇲🇲'
 
 // ===== COUNTRY NAMES - BANGLA + ENGLISH =====
 const names = {
-BD:'Bangladesh / বাংলাদেশ',
-IN:'India / ভারত',
-PK:'Pakistan / পাকিস্তান',
-SA:'Saudi Arabia / সৌদি আরব',
-AE:'UAE / দুবাই',
-QA:'Qatar / কাতার',
-KW:'Kuwait / কুয়েত',
-OM:'Oman / ওমান',
-BH:'Bahrain / বাহরাইন',
-MY:'Malaysia / মালয়েশিয়া',
-ID:'Indonesia / ইন্দোনেশিয়া',
-SG:'Singapore / সিঙ্গাপুর',
-TR:'Turkey / তুরস্ক',
-IR:'Iran / ইরান',
-IQ:'Iraq / ইরাক',
-EG:'Egypt / মিশর',
-US:'USA / আমেরিকা',
-GB:'UK / লন্ডন',
-CA:'Canada / কানাডা',
-AU:'Australia / অস্ট্রেলিয়া',
-DE:'Germany / জার্মানি',
-FR:'France / ফ্রান্স',
-IT:'Italy / ইতালি',
-ES:'Spain / স্পেন',
-NL:'Netherlands / নেদারল্যান্ড',
-BR:'Brazil / ব্রাজিল',
-NP:'Nepal / নেপাল',
-LK:'Sri Lanka / শ্রীলঙ্কা',
-AF:'Afghanistan / আফগানিস্তান',
-MM:'Myanmar / মিয়ানমার'
+BD:'Bangladesh',
+IN:'India',
+PK:'Pakistan',
+SA:'Saudi Arabia',
+AE:'UAE',
+QA:'Qatar',
+KW:'Kuwait',
+OM:'Oman',
+BH:'Bahrain',
+MY:'Malaysia',
+ID:'Indonesia',
+SG:'Singapore',
+TR:'Turkey',
+IR:'Iran',
+IQ:'Iraq',
+EG:'Egypt',
+US:'USA',
+GB:'UK',
+CA:'Canada',
+AU:'Australia',
+DE:'Germany',
+FR:'France',
+IT:'Italy',
+ES:'Spain',
+NL:'Netherlands',
+BR:'Brazil',
+NP:'Nepal',
+LK:'Sri Lanka',
+AF:'Afghanistan',
+MM:'Myanmar'
 };
 
 // ===== ALL 30 COUNTRIES CHANNELS - ALADA LINE =====
