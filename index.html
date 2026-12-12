@@ -390,8 +390,10 @@ function renderTV(c){
 let list = channels[c] || channels.BD;
 let h = '';
 list.forEach(ch => {
+// ভিতরেই চলার জন্য iframe + নিচে YouTube বাটন
 h += '<div class="card"><h3>' + ch.t + '</h3>';
-h += '<p style="color:#aaa;font-size:13px">লাইভ দেখতে নিচের বাটনে চাপ দিন - YouTube-এ সরাসরি খুলবে</p>';
+h += '<iframe src="https://www.youtube.com/embed/live_stream?channel=' + (ch.id || '') + '" allowfullscreen allow="autoplay; encrypted-media" style="width:100%;height:280px;border:0;border-radius:10px;background:#000"></iframe>';
+h += '<p style="color:#aaa;font-size:12px;text-align:center">⚠️ যদি ভিতরে না চলে, তাহলে YouTube Embed বন্ধ - নিচের বাটনে চাপ দিন</p>';
 h += '<a class="ytbtn" href="https://www.youtube.com/' + ch.h + '/live" target="_blank">▶ ' + ch.t + ' - Live দেখুন</a></div>';
 });
 document.getElementById('tvList').innerHTML = h;
@@ -403,8 +405,7 @@ document.getElementById('headerSub').innerText = (names[c] || names.BD) + ' এ�
 document.getElementById('footerFlags').innerText = (flagMap[c] || '🌍') + ' © 2026 LiveStreamHub - ' + (names[c] || names.BD);
 let sel = document.getElementById('countrySelect');
 if(sel) sel.value = c;
-}
-
+  }
 function setCountry(c, el){
 renderTV(c);
 document.querySelectorAll('.flags span').forEach(s => s.classList.remove('active'));
