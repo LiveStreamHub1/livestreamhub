@@ -99,6 +99,15 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your M3U playlist will appear here in Movies group.</p></div></section>
 <section id="news"><div class="card"><h3><span id="newsCountry">World</span> News</h3><div id="newsText">
+  
+  <div id="newsDetail" style="display:none;padding:15px">
+  <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
+  <h2 id="detailTitle" style="margin-top:15px"></h2>
+  <p id="detailDate" style="color:#aaa;font-size:13px"></p>
+  <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
+  <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
+  </div>
+  
   <div style="background:#222;padding:12px;border-radius:10px;margin-bottom:10px">
     <h3>🇧🇩 Bangladesh News</h3>
     <a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br>
@@ -285,36 +294,53 @@ applyLang('BD');
 setCountry('BD', null);
 loadM3U();
 // ===== NEWS =====
+let allNews = [];
 async function loadNews(){
-let country = currentCountry;
-let rss = 'https://feeds.bbci.co.uk/news/world/rss.xml';
-if(country==='BD') rss = 'https://www.prothomalo.com/feed';
-if(country==='IN') rss = 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms';
-if(country==='PK') rss = 'https://www.geo.tv/rss/1/0';
-if(country==='SA') rss = 'https://www.arabnews.com/rss.xml';
+let feeds = [];
+if(currentCountry==='BD') feeds = ['https://www.prothomalo.com/feed','https://www.bdnews24.com/rss','https://www.jamuna.tv/rss.xml'];
+else if(currentCountry==='IN') feeds = ['https://timesofindia.indiatimes.com/rssfeedstopstories.cms','https://feeds.bbci.co.uk/news/world/rss.xml'];
+else feeds = ['https://feeds.bbci.co.uk/news/world/rss.xml','https://www.aljazeera.com/xml/rss/all.xml'];
 
-try{
 document.getElementById('newsText').innerHTML = 'Loading news...';
+allNews = [];
+for(let rss of feeds){
+try{
 let r = await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
 let d = await r.json();
+allNews = allNews.concat(d.items || []);
+}catch(e){}
+}
 let h = '';
-d.items.slice(0,30).forEach((it,i)=>{
-let desc = (it.description || '').replace(/<[^>]*>/g,'').slice(0,200);
+allNews.slice(0,30).forEach((it,i)=>{
+let desc = (it.description||'').replace(/<[^>]*>/g,'').slice(0,120);
 let img = it.thumbnail || it.enclosure?.link || '';
-h += '<div style="background:#222;padding:12px;border-radius:10px;margin-bottom:12px">'
-+ (img ? '<img src="'+img+'" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:8px" onerror="this.style.display=\'none\'">' : '')
-+ '<h4 style="margin:0 0 6px">'+it.title+'</h4>'
-+ '<p style="color:#aaa;font-size:13px;margin:0 0 8px">'+desc+'...</p>'
-+ '<button onclick="document.getElementById(\'news-'+i+'\').style.display=\'block\';this.style.display=\'none\'" style="background:#e50914;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer">Full News পড়ুন →</button>'
-+ '<div id="news-'+i+'" style="display:none;margin-top:10px;color:#ddd;font-size:14px;line-height:1.6">'+(it.description||'').replace(/<[^>]*>/g,'')+'</div>'
-+ '<p style="color:#666;font-size:11px;margin-top:8px">'+it.pubDate+'</p>'
+h += '<div onclick="openNews('+i+')" style="background:#222;padding:12px;border-radius:10px;margin-bottom:12px;cursor:pointer">'
++ (img ? '<img src="'+img+'" style="width:100%;height:160px;object-fit:cover;border-radius:8px" onerror="this.style.display=\'none\'">' : '')
++ '<h4 style="margin:8px 0 6px">'+it.title+'</h4>'
++ '<p style="color:#aaa;font-size:13px;margin:0">'+desc+'...</p>'
++ '<p style="color:#ffcc00;font-size:13px;margin-top:8px">Full News পড়ুন →</p>'
 + '</div>';
 });
 document.getElementById('newsText').innerHTML = h;
-}catch(e){
-document.getElementById('newsText').innerHTML = 'News loading failed. Try again.';
 }
-  }
+
+function openNews(i){
+let it = allNews[i];
+document.getElementById('newsText').style.display = 'none';
+document.getElementById('newsDetail').style.display = 'block';
+document.getElementById('detailTitle').innerText = it.title;
+document.getElementById('detailDate').innerText = it.pubDate;
+document.getElementById('detailFull').innerText = (it.description||'').replace(/<[^>]*>/g,'') + '\n\n' + (it.content||'').replace(/<[^>]*>/g,'');
+let img = it.thumbnail || it.enclosure?.link || '';
+if(img){ document.getElementById('detailImg').src = img; document.getElementById('detailImg').style.display='block'; }
+else document.getElementById('detailImg').style.display='none';
+window.scrollTo(0,0);
+}
+
+function backToNews(){
+document.getElementById('newsDetail').style.display = 'none';
+document.getElementById('newsText').style.display = 'block';
+}
 </script>
 </body>
 </html>
