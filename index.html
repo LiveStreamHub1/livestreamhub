@@ -21,8 +21,9 @@ footer{text-align:center;padding:15px;color:#888;font-size:13px}
 .flags span.active{outline:2px solid #e50914}
 .country-box{background:#1e1e1e;padding:12px;border-radius:10px;margin:12px;text-align:center}
 select{padding:10px;border-radius:8px;width:90%}
-textarea{width:100%;padding:10px;border-radius:8px}
-button.save{background:#e50914;color:#fff;padding:12px;border:0;border-radius:8px;width:100%;font-weight:bold}
+input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box}
+button.save{background:#e50914;color:#fff;padding:12px;border:0;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
 </style>
 </head>
 <body>
@@ -52,6 +53,8 @@ button.save{background:#e50914;color:#fff;padding:12px;border:0;border-radius:8p
 <option value="MY">🇲🇾 মালয়েশিয়া</option>
 <option value="US">🇺🇸 আমেরিকা</option>
 <option value="GB">🇬🇧 লন্ডন / UK</option>
+<option value="ID">🇮🇩 ইন্দোনেশিয়া</option>
+<option value="TR">🇹🇷 তুরস্ক</option>
 </select>
 </div>
 
@@ -92,7 +95,18 @@ button.save{background:#e50914;color:#fff;padding:12px;border:0;border-radius:8p
 </section>
 
 <section id="weather">
-<div class="card"><h3>🌦️ <span id="weatherCountry">ঢাকার</span> আবহাওয়া</h3><p id="weatherText">৩২°C - আংশিক মেঘলা</p></div>
+<div class="card">
+<h3>🌦️ <span id="weatherCountry">আবহাওয়া</span></h3>
+<p style="color:#aaa;font-size:13px">নিজের জায়গার নাম লিখে খুঁজুন, অথবা লোকেশন Allow করুন।</p>
+<input id="cityInput" placeholder="জায়গার নাম লিখুন - যেমন: Dumuria, Dhaka, Chattogram">
+<button class="small" onclick="searchWeather()">🔍 খুঁজুন</button>
+<button class="small" style="background:#333" onclick="myLocationWeather()">📍 আমার লোকেশনের আবহাওয়া দেখুন</button>
+<div id="weatherResult" style="margin-top:15px;background:#2a2a2a;padding:12px;border-radius:10px">
+<p>👆 উপরে জায়গার নাম লিখে খুঁজুন।</p>
+<p>ঢাকা: ৩২°C - আংশিক মেঘলা</p>
+<p>খুলনা: ৩১°C - রোদ</p>
+</div>
+</div>
 </section>
 
 <div class="ad">ADSTERRA AD 2 এখানে বসবে</div>
@@ -112,7 +126,9 @@ SA:[{t:'🔴 Saudi TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'},{t:'🔴 Al Arabiya',u:'UCx
 AE:[{t:'🔴 Dubai TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
 US:[{t:'🔴 CNN Live',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'},{t:'🔴 Fox News',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
 GB:[{t:'🔴 BBC News',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'}],
-MY:[{t:'🔴 Astro Awani',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}]
+MY:[{t:'🔴 Astro Awani',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+ID:[{t:'🔴 Kompas TV',u:'UCzQdz2V2aMv5J5qTq2g6qXQ'}],
+TR:[{t:'🔴 TRT Haber',u:'UCxLwq0r4W9QZf8Z3q5y3y2Q'}]
 };
 const names={BD:'বাংলাদেশ',IN:'ভারত',PK:'পাকিস্তান',SA:'সৌদি আরব',AE:'দুবাই / UAE',MY:'মালয়েশিয়া',US:'আমেরিকা',GB:'লন্ডন / UK',ID:'ইন্দোনেশিয়া',TR:'তুরস্ক'};
 function renderTV(c){
@@ -120,7 +136,8 @@ let h='';
 (channels[c]||channels.BD).forEach(ch=>{h+=`<div class="card"><h3>${ch.t}</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=${ch.u}" allowfullscreen></iframe></div>`});
 document.getElementById('tvList').innerHTML=h;
 document.getElementById('myCountry').innerText=names[c]||'বাংলাদেশ';
-document.getElementById('newsCountry').innerText=names[c]||'বাংলাদেশের';
+document.getElementById('newsCountry').innerText=(names[c]||'বাংলাদেশ')+' এর';
+document.getElementById('weatherCountry').innerText=(names[c]||'বাংলাদেশ')+' - আবহাওয়া';
 }
 function setCountry(c,el){
 renderTV(c);
@@ -137,6 +154,42 @@ function saveNews(){document.getElementById('newsText').innerText=document.getEl
 renderTV('BD');
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code && channels[d.country_code]) setCountry(d.country_code,null);}).catch(()=>{});
 if(window.location.hash==='#admin123'){document.getElementById('admin').style.display='block';document.getElementById('admin').classList.add('active')}
+
+// --- WEATHER: SEARCH + LOCATION ---
+async function getWeather(lat,lon,name){
+document.getElementById('weatherResult').innerHTML='⏳ লোড হচ্ছে...';
+try{
+let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`);
+let d=await r.json();
+let t=d.current.temperature_2m;
+let code=d.current.weather_code;
+let desc='পরিষ্কার';
+if(code>=1&&code<=3) desc='আংশিক মেঘলা';
+if(code>=45) desc='কুয়াশা';
+if(code>=51&&code<=67) desc='বৃষ্টি';
+if(code>=71) desc='তুষার / ঠান্ডা';
+if(code>=95) desc='বজ্রসহ বৃষ্টি';
+document.getElementById('weatherResult').innerHTML=`<h3>📍 ${name}</h3><p style="font-size:24px">🌡️ ${t}°C - ${desc}</p><p>💧 আর্দ্রতা: ${d.current.relative_humidity_2m}%</p><p>💨 বাতাস: ${d.current.wind_speed_10m} km/h</p><p style="font-size:12px;color:#aaa">লাইভ আবহাওয়া - Open-Meteo</p>`;
+}catch(e){document.getElementById('weatherResult').innerHTML='❌ আবহাওয়া পাওয়া যায়নি। আবার চেষ্টা করুন।';}
+}
+async function searchWeather(){
+let q=document.getElementById('cityInput').value.trim();
+if(!q){alert('জায়গার নাম লিখুন');return;}
+try{
+let r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=bn&format=json`);
+let d=await r.json();
+if(!d.results||!d.results.length){document.getElementById('weatherResult').innerHTML='❌ এই জায়গাটা পাওয়া যায়নি। ইংরেজিতে লিখে দেখুন - যেমন: Dumuria';return;}
+let p=d.results[0];
+getWeather(p.latitude,p.longitude,p.name+', '+(p.country||''));
+}catch(e){document.getElementById('weatherResult').innerHTML='❌ খুঁজে পাওয়া যায়নি।';}
+}
+function myLocationWeather(){
+if(!navigator.geolocation){alert('আপনার ফোনে লোকেশন সাপোর্ট করে না');return;}
+document.getElementById('weatherResult').innerHTML='📍 লোকেশন নেওয়া হচ্ছে... Allow চাপ দিন';
+navigator.geolocation.getCurrentPosition(pos=>{
+getWeather(pos.coords.latitude,pos.coords.longitude,'আপনার লোকেশন');
+},()=>{alert('লোকেশন Allow করেন নাই। উপরে নাম লিখে খুঁজুন।');});
+}
 </script>
 </body>
-</html>
+  </html>
