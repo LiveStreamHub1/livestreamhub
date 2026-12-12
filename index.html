@@ -76,24 +76,30 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 <div class="search"><input id="searchInput" placeholder="Search channel..." oninput="filterChannels()"></div>
 
 <!-- MAIN PLAYER - ভিতরেই চলবে -->
-<div style="padding:0 15px">
+<div style="padding:0 15px;position:sticky;top:0;z-index:100;background:#0f0f0f;padding-top:10px;padding-bottom:10px">
 <div class="card">
 <h3 id="nowPlaying">Select a channel to play</h3>
 <video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video>
-<p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here, inside the website.</p>
+<p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here</p>
 </div>
 </div>
 
 <section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels from BDIX-IPTV...</p></div></section>
 
 <section id="islamic">
-<div class="card"><h3>🕋 Makkah Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA" allowfullscreen></iframe></div>
-<div class="card"><h3>🕌 Madinah Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw" allowfullscreen></iframe></div>
+<div class="card"><h3>🕋 Makkah Live</h3>
+<iframe src="https://www.youtube.com/embed/21b5u5vZk5A?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+<a class="ytbtn" href="https://www.youtube.com/watch?v=21b5u5vZk5A" target="_blank">▶ YouTube-এ দেখুন</a>
+</div>
+<div class="card"><h3>🕌 Madinah Live</h3>
+<iframe src="https://www.youtube.com/embed/Wy5T3qLx6j8?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+<a class="ytbtn" href="https://www.youtube.com/watch?v=Wy5T3qLx6j8" target="_blank">▶ YouTube-এ দেখুন</a>
+</div>
 </section>
 
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your M3U playlist will appear here in Movies group.</p></div></section>
 <section id="news"><div class="card"><h3><span id="newsCountry">World</span> News</h3><p id="newsText">Top news will show here.</p></div></section>
-<section id="weather"><div class="card"><h3>Weather</h3><input id="cityInput" placeholder="Enter city - e.g. Dumuria, Dhaka"><button class="small" onclick="searchWeather()">Search</button><button class="small" style="background:#333" onclick="myLocationWeather()">My Location Weather</button><div id="weatherResult" style="margin-top:10px"></div></div></section>
+<section id="weather"><div class="card"><h3>Weather</h3><input id="cityInput" placeholder="Enter city - e.g. Dhaka"><button class="small" onclick="searchWeather()">Search</button><button class="small" style="background:#333" onclick="myLocationWeather()">My Location Weather</button><div id="weatherResult" style="margin-top:10px"></div></div></section>
 
 <footer style="text-align:center;padding:15px;color:#888;font-size:13px" id="footerText">© 2026 LiveStreamHub</footer>
 
@@ -140,6 +146,7 @@ document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active')
 if(el) el.classList.add('active');
 let sel = document.getElementById('countrySelect'); if(sel) sel.value = code;
 renderChannels();
+loadNews();
 }
 
 function show(id, btn){
@@ -234,9 +241,17 @@ window.scrollTo({top:0, behavior:'smooth'});
 async function getWeather(lat, lon, name){
 document.getElementById('weatherResult').innerHTML = 'Loading...';
 try{
-let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&timezone=auto');
+let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto');
 let d = await r.json();
-document.getElementById('weatherResult').innerHTML = '<h3>'+name+'</h3><p>'+d.current.temperature_2m+'°C</p>';
+let c = d.current;
+let cond = c.weather_code==0?'☀️ Clear':c.weather_code<=3?'⛅ Cloudy':c.weather_code<=65?'🌧️ Rain':'🌦️ Weather';
+document.getElementById('weatherResult').innerHTML =
+'<h3>'+name+'</h3>'+
+'<p style="font-size:28px">'+c.temperature_2m+'°C - '+cond+'</p>'+
+'<p>Feels Like: '+c.apparent_temperature+'°C</p>'+
+'<p>Humidity: '+c.relative_humidity_2m+'%</p>'+
+'<p>Wind: '+c.wind_speed_10m+' km/h</p>'+
+'<p>Rain: '+c.precipitation+' mm</p>';
 }catch(e){ document.getElementById('weatherResult').innerHTML = 'Failed'; }
 }
 async function searchWeather(){
@@ -256,6 +271,28 @@ if(d.country_code && countryName[d.country_code]){ setCountry(d.country_code, nu
 applyLang('BD');
 setCountry('BD', null);
 loadM3U();
+// ===== NEWS =====
+async function loadNews(){
+let country = currentCountry;
+let rss = 'https://feeds.bbci.co.uk/news/world/rss.xml';
+if(country==='BD') rss = 'https://www.prothomalo.com/feed';
+if(country==='IN') rss = 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms';
+if(country==='PK') rss = 'https://www.geo.tv/rss/1/0';
+if(country==='SA') rss = 'https://www.arabnews.com/rss.xml';
+
+try{
+document.getElementById('newsText').innerHTML = 'Loading news...';
+let r = await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
+let d = await r.json();
+let h = '';
+d.items.slice(0,10).forEach(it=>{
+h += '<div style="background:#222;padding:12px;border-radius:10px;margin-bottom:10px"><h4 style="margin:0">'+it.title+'</h4><p style="color:#aaa;font-size:12px">'+it.pubDate+'</p><a href="'+it.link+'" target="_blank" style="color:#ffcc00">Read More →</a></div>';
+});
+document.getElementById('newsText').innerHTML = h;
+}catch(e){
+document.getElementById('newsText').innerHTML = 'News loading failed. Try again.';
+}
+  }
 </script>
 </body>
 </html>
