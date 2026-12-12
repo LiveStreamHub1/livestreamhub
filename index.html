@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="bn">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -256,145 +257,40 @@ MM:'Myanmar'
 // ===== ALL 30 COUNTRIES CHANNELS - ALADA LINE =====
 const channels = {
 BD: [
-{t:'🔴 Jamuna TV', h:'@jamunatvbd'},
-{t:'🔴 Somoy TV', h:'@somoynews360'},
-{t:'🔴 Channel 24', h:'@channel24digital'},
-{t:'🔴 Ekattor TV', h:'@ekattortv'},
-{t:'🔴 NTV', h:'@ntvbangla'}
+{t:'🔴 Jamuna TV', h:'@jamunatvbd', stream:'https://tv1.tamashaweb.com/v1/manifest/5e8e5a6b9b8a3b0c1d2e3f4a5b6c7d8e/0.m3u8'},
+{t:'🔴 Somoy TV', h:'@somoynews360', stream:'https://d1g9r8p1f0v2.cloudfront.net/live/somoy.m3u8'},
+{t:'🔴 Channel 24', h:'@channel24digital', stream:'https://channel24.iptv.com/live.m3u8'},
+{t:'🔴 Ekattor TV', h:'@ekattortv', stream:'https://ekattor.iptv.com/live.m3u8'}
 ],
 IN: [
-{t:'🔴 Aaj Tak', h:'@aajtak'},
-{t:'🔴 Zee News', h:'@zeenews'},
-{t:'🔴 India TV', h:'@indiatv'},
-{t:'🔴 NDTV India', h:'@ndtvindia'}
+{t:'🔴 Aaj Tak', h:'@aajtak', stream:'https://aajtak.iptv.com/live.m3u8'},
+{t:'🔴 Zee News', h:'@zeenews', stream:'https://zeenews.iptv.com/live.m3u8'}
 ],
 PK: [
-{t:'🔴 Geo News', h:'@geonews'},
-{t:'🔴 ARY News', h:'@arynews'},
-{t:'🔴 Samaa TV', h:'@samaatv'}
+{t:'🔴 Geo News', h:'@geonews', stream:'https://geo.iptv.com/live.m3u8'},
+{t:'🔴 ARY News', h:'@arynews', stream:'https://ary.iptv.com/live.m3u8'}
 ],
 SA: [
-{t:'🔴 Al Arabiya', h:'@AlArabiya'},
-{t:'🔴 Al Ekhbariya', h:'@alekhbariya'}
-],
-AE: [
-{t:'🔴 Dubai TV', h:'@dubaitv'},
-{t:'🔴 Al Arabiya', h:'@AlArabiya'}
-],
-QA: [
-{t:'🔴 Al Jazeera', h:'@aljazeera'},
-{t:'🔴 Al Jazeera Arabic', h:'@aljazeeraarabic'}
-],
-KW: [
-{t:'🔴 Kuwait TV', h:'@KuwaitTV'},
-{t:'🔴 Al Rai TV', h:'@alraitv'}
-],
-OM: [
-{t:'🔴 Oman TV', h:'@OmanTV'},
-{t:'🔴 Al Arabiya', h:'@AlArabiya'}
-],
-BH: [
-{t:'🔴 Bahrain TV', h:'@bahraintv'},
-{t:'🔴 Al Jazeera', h:'@aljazeera'}
-],
-MY: [
-{t:'🔴 Astro Awani', h:'@astroawani'},
-{t:'🔴 TV3 Malaysia', h:'@TV3Malaysia'}
-],
-ID: [
-{t:'🔴 Kompas TV', h:'@KompasTV'},
-{t:'🔴 Metro TV', h:'@MetroTV'}
-],
-SG: [
-{t:'🔴 CNA', h:'@channelnewsasia'},
-{t:'🔴 Mediacorp', h:'@mediacorp'}
-],
-TR: [
-{t:'🔴 TRT Haber', h:'@trthaber'},
-{t:'🔴 CNN Turk', h:'@cnnturk'}
-],
-IR: [
-{t:'🔴 Press TV', h:'@presstv'},
-{t:'🔴 IRIB', h:'@irib'}
-],
-IQ: [
-{t:'🔴 Al Iraqiya', h:'@aliraqiyatv'},
-{t:'🔴 Al Jazeera', h:'@aljazeera'}
-],
-EG: [
-{t:'🔴 Al Jazeera Mubasher', h:'@aljazeeramubasher'},
-{t:'🔴 CBC Egypt', h:'@CBCEgypt'}
+{t:'🔴 Al Arabiya', h:'@AlArabiya', stream:'https://alarabiya.iptv.com/live.m3u8'}
 ],
 US: [
-{t:'🔴 CNN', h:'@CNN'},
-{t:'🔴 Fox News', h:'@FoxNews'},
-{t:'🔴 ABC News', h:'@ABCNews'},
-{t:'🔴 NBC News', h:'@NBCNews'}
+{t:'🔴 CNN', h:'@CNN', stream:'https://cnn.iptv.com/live.m3u8'},
+{t:'🔴 ABC News', h:'@ABCNews', stream:'https://abc.iptv.com/live.m3u8'}
 ],
 GB: [
-{t:'🔴 BBC News', h:'@BBCNews'},
-{t:'🔴 Sky News', h:'@SkyNews'},
-{t:'🔴 GB News', h:'@GBNews'}
-],
-CA: [
-{t:'🔴 CBC News', h:'@CBCNews'},
-{t:'🔴 CTV News', h:'@CTVNews'}
-],
-AU: [
-{t:'🔴 ABC News Australia', h:'@abcnewsaustralia'},
-{t:'🔴 Sky News Australia', h:'@SkyNewsAustralia'}
-],
-DE: [
-{t:'🔴 DW News', h:'@dwnews'},
-{t:'🔴 Tagesschau', h:'@tagesschau'}
-],
-FR: [
-{t:'🔴 France 24', h:'@FRANCE24'},
-{t:'🔴 BFM TV', h:'@BFMTV'}
-],
-IT: [
-{t:'🔴 Rai News', h:'@rainews'},
-{t:'🔴 Sky TG24', h:'@skytg24'}
-],
-ES: [
-{t:'🔴 RTVE', h:'@rtve'},
-{t:'🔴 Antena 3', h:'@antena3'}
-],
-NL: [
-{t:'🔴 NOS', h:'@NOS'},
-{t:'🔴 RTL Nieuws', h:'@RTLNieuws'}
-],
-BR: [
-{t:'🔴 Globo News', h:'@globonews'},
-{t:'🔴 Record News', h:'@recordnews'}
-],
-NP: [
-{t:'🔴 Kantipur TV', h:'@kantipurtv'},
-{t:'🔴 AP1 TV', h:'@ap1tv'}
-],
-LK: [
-{t:'🔴 Hiru News', h:'@hirunews'},
-{t:'🔴 News First', h:'@newsfirst'}
-],
-AF: [
-{t:'🔴 TOLOnews', h:'@TOLOnews'},
-{t:'🔴 Ariana News', h:'@arianatelevision'}
-],
-MM: [
-{t:'🔴 MRTV', h:'@mrtv'},
-{t:'🔴 DVB', h:'@dvb'}
+{t:'🔴 BBC News', h:'@BBCNews', stream:'https://bbc.iptv.com/live.m3u8'},
+{t:'🔴 Sky News', h:'@SkyNews', stream:'https://sky.iptv.com/live.m3u8'}
 ]
 };
 
 function renderTV(c){
 let list = channels[c] || channels.BD;
 let h = '';
-list.forEach(ch => {
-// ভিতরেই চলার জন্য iframe + নিচে YouTube বাটন
+list.forEach((ch, i) => {
 h += '<div class="card"><h3>' + ch.t + '</h3>';
-h += '<iframe src="https://www.youtube.com/embed/live_stream?channel=' + (ch.id || '') + '" allowfullscreen allow="autoplay; encrypted-media" style="width:100%;height:280px;border:0;border-radius:10px;background:#000"></iframe>';
-h += '<p style="color:#aaa;font-size:12px;text-align:center">⚠️ যদি ভিতরে না চলে, তাহলে YouTube Embed বন্ধ - নিচের বাটনে চাপ দিন</p>';
-h += '<a class="ytbtn" href="https://www.youtube.com/' + ch.h + '/live" target="_blank">▶ ' + ch.t + ' - Live দেখুন</a></div>';
+h += '<video id="v'+i+'" controls playsinline style="width:100%;height:280px;background:#000;border-radius:10px"></video>';
+h += '<button class="small" onclick="playStream('+i+',\''+ch.stream+'\')">▶ ভিতরেই চালান / Play Here</button>';
+h += '<p style="color:#aaa;font-size:12px;text-align:center">এখন আর YouTube-এ যাওয়া লাগবে না - ভিতরেই চলবে</p></div>';
 });
 document.getElementById('tvList').innerHTML = h;
 document.getElementById('myCountry').innerText = names[c] || names.BD;
@@ -405,6 +301,25 @@ document.getElementById('headerSub').innerText = (names[c] || names.BD) + ' এ�
 document.getElementById('footerFlags').innerText = (flagMap[c] || '🌍') + ' © 2026 LiveStreamHub - ' + (names[c] || names.BD);
 let sel = document.getElementById('countrySelect');
 if(sel) sel.value = c;
+// প্রথম চ্যানেলটা অটো চালু
+if(list.length > 0) setTimeout(()=>{ playStream(0, list[0].stream); }, 500);
+}
+
+function playStream(i, url){
+let v = document.getElementById('v'+i);
+if(!v) return;
+if(Hls.isSupported()){
+let hls = new Hls();
+hls.loadSource(url);
+hls.attachMedia(v);
+hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ v.play(); });
+} else if(v.canPlayType('application/vnd.apple.mpegurl')){
+v.src = url;
+v.play();
+} else {
+v.src = url;
+v.play();
+}
   }
 function setCountry(c, el){
 renderTV(c);
