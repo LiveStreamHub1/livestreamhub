@@ -1,400 +1,241 @@
 <!DOCTYPE html>
-<html lang="bn">
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LiveStreamHub - World Live TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
-body { margin:0; font-family:sans-serif; background:#0f0f0f; color:#fff; }
-header { background:#006A4E; padding:15px; text-align:center; font-size:22px; font-weight:bold; }
-nav { display:flex; justify-content:center; gap:8px; background:#222; padding:10px; flex-wrap:wrap; }
-nav button { background:#333; color:#fff; border:0; padding:10px 12px; border-radius:20px; cursor:pointer; }
-nav button.active { background:#e50914; }
-section { padding:15px; display:none; }
-section.active { display:block; }
-.card { background:#1e1e1e; padding:15px; border-radius:10px; margin-bottom:12px; }
-iframe { width:100%; height:280px; border:0; border-radius:10px; background:#000; }
-.ad { background:#333; text-align:center; padding:15px; border-radius:10px; margin:12px 0; color:#aaa; }
-footer { text-align:center; padding:15px; color:#888; font-size:13px; }
-.flags { display:flex; gap:8px; overflow-x:auto; background:#111; padding:10px; white-space:nowrap; }
-.flags span { font-size:26px; cursor:pointer; background:#222; padding:8px 10px; border-radius:10px; }
-.flags span.active { outline:2px solid #e50914; }
-.country-box { background:#1e1e1e; padding:12px; border-radius:10px; margin:12px; text-align:center; }
-select { padding:10px; border-radius:8px; width:90%; }
-input, textarea { width:100%; padding:10px; margin:5px 0; border-radius:8px; border:0; box-sizing:border-box; }
-button.save { background:#e50914; color:#fff; padding:12px; border:0; border-radius:8px; width:100%; font-weight:bold; cursor:pointer; }
-button.small { padding:10px; border:0; border-radius:8px; background:#e50914; color:#fff; font-weight:bold; cursor:pointer; width:100%; margin-top:5px; }
-.ytbtn { display:block; text-align:center; background:#FF0000; color:#fff; padding:10px; border-radius:8px; text-decoration:none; font-weight:bold; margin-top:8px; }
+body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff}
+header{background:#006A4E;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+nav{display:flex;justify-content:center;gap:8px;background:#222;padding:10px;flex-wrap:wrap}
+nav button{background:#333;color:#fff;border:0;padding:10px 12px;border-radius:20px;cursor:pointer}
+nav button.active{background:#e50914}
+section{padding:15px;display:none}
+section.active{display:block}
+.card{background:#1e1e1e;padding:15px;border-radius:10px;margin-bottom:12px}
+video,iframe{width:100%;height:280px;border:0;border-radius:10px;background:#000}
+.flags{display:flex;gap:8px;overflow-x:auto;background:#111;padding:10px;white-space:nowrap}
+.flags span{font-size:26px;cursor:pointer;background:#222;padding:8px 10px;border-radius:10px}
+.flags span.active{outline:2px solid #e50914}
+.country-box{background:#1e1e1e;padding:12px;border-radius:10px;margin:12px;text-align:center}
+select{padding:10px;border-radius:8px;width:90%}
+input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box}
+button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
+.ytbtn{display:block;text-align:center;background:#FF0000;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch{ background:#222; padding:10px; border-radius:10px; cursor:pointer; text-align:center}
+.ch img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#333}
+.ch p{font-size:12px;margin:5px 0 0}
+.search{padding:12px}
 </style>
 </head>
 <body>
-<header>
-<span id="headerFlag">🇧🇩</span>LiveStreamHub<span>🌍</span>
-<div style="font-size:13px;font-weight:normal" id="headerSub">Bangladesh</div>
-</header>
-<!-- ============ 30 FLAGS ============ -->
+<header><span id="headerFlag">🌍</span> LiveStreamHub <div style="font-size:13px;font-weight:normal" id="headerSub">World Live TV</div></header>
+
 <div class="flags" id="flagBar">
-<span class="active" onclick="setCountry('BD',this)">🇧🇩</span>
-<span onclick="setCountry('IN',this)">🇮🇳</span>
-<span onclick="setCountry('PK',this)">🇵🇰</span>
-<span onclick="setCountry('SA',this)">🇸🇦</span>
-<span onclick="setCountry('AE',this)">🇦🇪</span>
-<span onclick="setCountry('QA',this)">🇶🇦</span>
-<span onclick="setCountry('KW',this)">🇰🇼</span>
-<span onclick="setCountry('OM',this)">🇴🇲</span>
-<span onclick="setCountry('BH',this)">🇧🇭</span>
-<span onclick="setCountry('MY',this)">🇲🇾</span>
-<span onclick="setCountry('ID',this)">🇮🇩</span>
-<span onclick="setCountry('SG',this)">🇸🇬</span>
-<span onclick="setCountry('TR',this)">🇹🇷</span>
-<span onclick="setCountry('IR',this)">🇮🇷</span>
-<span onclick="setCountry('IQ',this)">🇮🇶</span>
-<span onclick="setCountry('EG',this)">🇪🇬</span>
-<span onclick="setCountry('US',this)">🇺🇸</span>
-<span onclick="setCountry('GB',this)">🇬🇧</span>
-<span onclick="setCountry('CA',this)">🇨🇦</span>
-<span onclick="setCountry('AU',this)">🇦🇺</span>
-<span onclick="setCountry('DE',this)">🇩🇪</span>
-<span onclick="setCountry('FR',this)">🇫🇷</span>
-<span onclick="setCountry('IT',this)">🇮🇹</span>
-<span onclick="setCountry('ES',this)">🇪🇸</span>
-<span onclick="setCountry('NL',this)">🇳🇱</span>
-<span onclick="setCountry('BR',this)">🇧🇷</span>
-<span onclick="setCountry('NP',this)">🇳🇵</span>
-<span onclick="setCountry('LK',this)">🇱🇰</span>
-<span onclick="setCountry('AF',this)">🇦🇫</span>
-<span onclick="setCountry('MM',this)">🇲🇲</span>
+<span onclick="setCountry('BD',this)">🇧🇩</span><span onclick="setCountry('IN',this)">🇮🇳</span><span onclick="setCountry('PK',this)">🇵🇰</span><span onclick="setCountry('SA',this)">🇸🇦</span><span onclick="setCountry('AE',this)">🇦🇪</span><span onclick="setCountry('QA',this)">🇶🇦</span><span onclick="setCountry('US',this)">🇺🇸</span><span onclick="setCountry('GB',this)">🇬🇧</span><span onclick="setCountry('CA',this)">🇨🇦</span><span onclick="setCountry('AU',this)">🇦🇺</span><span onclick="setCountry('DE',this)">🇩🇪</span><span onclick="setCountry('FR',this)">🇫🇷</span><span onclick="setCountry('MY',this)">🇲🇾</span><span onclick="setCountry('ID',this)">🇮🇩</span><span onclick="setCountry('TR',this)">🇹🇷</span><span onclick="setCountry('NP',this)">🇳🇵</span><span onclick="setCountry('LK',this)">🇱🇰</span>
 </div>
 
-<!-- ============ COUNTRY SELECT - 30 Country ============ -->
 <div class="country-box">
-📍 Country: <b id="myCountry">Bangladesh</b><br><br>
-<label>Change Country:</label><br>
+<span id="labelCountry">Country</span>: <b id="myCountry">World</b><br><br>
 <select id="countrySelect" onchange="setCountry(this.value,null)">
-<option value="BD">🇧🇩 Bangladesh</option>
-<option value="IN">🇮🇳 India</option>
-<option value="PK">🇵🇰 Pakistan</option>
-<option value="SA">🇸🇦 Saudi Arabia</option>
-<option value="AE">🇦🇪 UAE</option>
-<option value="QA">🇶🇦 Qatar</option>
-<option value="KW">🇰🇼 Kuwait</option>
-<option value="OM">🇴🇲 Oman</option>
-<option value="BH">🇧🇭 Bahrain</option>
-<option value="MY">🇲🇾 Malaysia</option>
-<option value="ID">🇮🇩 Indonesia</option>
-<option value="SG">🇸🇬 Singapore</option>
-<option value="TR">🇹🇷 Turkey</option>
-<option value="IR">🇮🇷 Iran</option>
-<option value="IQ">🇮🇶 Iraq</option>
-<option value="EG">🇪🇬 Egypt</option>
-<option value="US">🇺🇸 USA</option>
-<option value="GB">🇬🇧 UK</option>
-<option value="CA">🇨🇦 Canada</option>
-<option value="AU">🇦🇺 Australia</option>
-<option value="DE">🇩🇪 Germany</option>
-<option value="FR">🇫🇷 France</option>
-<option value="IT">🇮🇹 Italy</option>
-<option value="ES">🇪🇸 Spain</option>
-<option value="NL">🇳🇱 Netherlands</option>
-<option value="BR">🇧🇷 Brazil</option>
-<option value="NP">🇳🇵 Nepal</option>
-<option value="LK">🇱🇰 Sri Lanka</option>
-<option value="AF">🇦🇫 Afghanistan</option>
-<option value="MM">🇲🇲 Myanmar</option>
+<option value="BD">🇧🇩 Bangladesh</option><option value="IN">🇮🇳 India</option><option value="PK">🇵🇰 Pakistan</option><option value="SA">🇸🇦 Saudi Arabia</option><option value="AE">🇦🇪 UAE</option><option value="QA">🇶🇦 Qatar</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option><option value="DE">🇩🇪 Germany</option><option value="FR">🇫🇷 France</option><option value="MY">🇲🇾 Malaysia</option><option value="ID">🇮🇩 Indonesia</option><option value="TR">🇹🇷 Turkey</option><option value="NP">🇳🇵 Nepal</option><option value="LK">🇱🇰 Sri Lanka</option>
 </select>
 </div>
 
 <nav>
-<button class="active" onclick="show('tv',this)">Live TV</button>
-<button onclick="show('islamic',this)">🕌 ইসলামিক</button>
-<button onclick="show('drama',this)">🎬 নাটক / মুভি</button>
-<button onclick="show('news',this)">News</button>
-<button onclick="show('score',this)">Score</button>
-<button onclick="show('weather',this)">Weather</button>
+<button class="active" onclick="show('tv',this)" id="btnTV">Live TV</button>
+<button onclick="show('islamic',this)" id="btnIslamic">Islamic</button>
+<button onclick="show('drama',this)" id="btnDrama">Movies</button>
+<button onclick="show('news',this)" id="btnNews">News</button>
+<button onclick="show('weather',this)" id="btnWeather">Weather</button>
 </nav>
 
-<div class="ad">AD এখানে বসবে</div>
+<div class="search"><input id="searchInput" placeholder="Search channel..." oninput="filterChannels()"></div>
 
-<section id="tv" class="active">
-<div id="tvList"></div>
-</section>
+<!-- MAIN PLAYER - ভিতরেই চলবে -->
+<div style="padding:0 15px">
+<div class="card">
+<h3 id="nowPlaying">Select a channel to play</h3>
+<video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video>
+<p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here, inside the website.</p>
+</div>
+</div>
+
+<section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels from BDIX-IPTV...</p></div></section>
 
 <section id="islamic">
-<div class="card">
-<h3>🕋 মক্কা লাইভ - Makkah Live</h3>
-<iframe src="https://www.youtube.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA" allowfullscreen></iframe>
-<a class="ytbtn" href="https://www.youtube.com/@saudiqurantv/live" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
-<div class="card">
-<h3>🕌 মদিনা লাইভ - Madina Live</h3>
-<iframe src="https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw" allowfullscreen></iframe>
-<a class="ytbtn" href="https://www.youtube.com/@SaudiSunnahTV/live" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
-<div class="card">
-<h3>📖 Peace TV</h3>
-<p>ড. জাকির নায়েক - Peace TV</p>
-<a class="ytbtn" href="https://www.youtube.com/@PeaceTVBangla/live" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
-<div class="card">
-<h3>📖 ওয়াজ - মিজানুর রহমান আজহারী</h3>
-<p>প্রতিদিন নতুন ওয়াজ এখানে আসবে।</p>
-<a class="ytbtn" href="https://www.youtube.com/@MizanurRahmanAzhari" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
+<div class="card"><h3>🕋 Makkah Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA" allowfullscreen></iframe></div>
+<div class="card"><h3>🕌 Madinah Live</h3><iframe src="https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw" allowfullscreen></iframe></div>
 </section>
 
-<section id="drama">
-<div class="card"><h3>🎬 Bengali Drama</h3><p>New Bangla Drama, Romantic Drama</p></div>
-<div class="card"><h3>🎬 Hindi Movies</h3><p>Bollywood New Movie</p></div>
-<div class="card"><h3>🎬 English Movies</h3><p>Hollywood Action Movie</p></div>
-<div class="card"><h3>🎬 Pakistani Drama</h3><p>Pakistani Famous Drama</p></div>
-</section>
+<section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your M3U playlist will appear here in Movies group.</p></div></section>
+<section id="news"><div class="card"><h3><span id="newsCountry">World</span> News</h3><p id="newsText">Top news will show here.</p></div></section>
+<section id="weather"><div class="card"><h3>Weather</h3><input id="cityInput" placeholder="Enter city - e.g. Dumuria, Dhaka"><button class="small" onclick="searchWeather()">Search</button><button class="small" style="background:#333" onclick="myLocationWeather()">My Location Weather</button><div id="weatherResult" style="margin-top:10px"></div></div></section>
 
-<section id="news">
-<div class="card">
-<h3>📰 <span id="newsCountry">Bangladesh</span> News</h3>
-<p id="newsText">এখানে অ্যাডমিন থেকে নিউজ বদলাতে পারবা।</p>
-</div>
-</section>
-
-<section id="score">
-<div class="card"><h3>🏏 Live Score</h3><p>BAN 145/3 (15 Overs) vs IND 142/5</p></div>
-<div class="card"><h3>⚽ Football Score</h3><p>Argentina 2 - 1 Brazil (Live)</p></div>
-</section>
-
-<section id="weather">
-<div class="card">
-<h3>🌦️ <span id="weatherCountry">আবহাওয়া</span></h3>
-<p style="color:#aaa;font-size:13px">নিজের জায়গার নাম লিখে খুঁজুন, অথবা লোকেশন Allow করুন।</p>
-<input id="cityInput" placeholder="জায়গার নাম লিখুন ">
-<button class="small" onclick="searchWeather()">🔍 খুঁজুন</button>
-<button class="small" style="background:#333" onclick="myLocationWeather()">📍 আপনার লোকেশনের আবহাওয়া দেখুন</button>
-<div id="weatherResult" style="margin-top:15px;background:#2a2a2a;padding:12px;border-radius:10px">
-<p>👆 উপরে জায়গার নাম লিখে খুঁজুন।</p>
-<p>ঢাকা: ৩২°C - আংশিক মেঘলা</p>
-<p>খুলনা: ৩১°C - রোদ</p>
-</div>
-</div>
-</section>
-
-<div class="ad"> AD 2 এখানে বসবে</div>
-
-<section id="admin" style="display:none">
-<div class="card"><h3>Admin</h3><textarea id="adminNews" rows="4"></textarea><button class="save" onclick="saveNews()">Save News</button></div>
-</section>
-
-<footer id="footerFlags">🌍 © 2026 LiveStreamHub - World Live TV</footer>
+<footer style="text-align:center;padding:15px;color:#888;font-size:13px" id="footerText">© 2026 LiveStreamHub</footer>
 
 <script>
-// ===== FLAG MAP - 30 Countries =====
-const flagMap = {
-BD:'🇧🇩',
-IN:'🇮🇳',
-PK:'🇵🇰',
-SA:'🇸🇦',
-AE:'🇦🇪',
-QA:'🇶🇦',
-KW:'🇰🇼',
-OM:'🇴🇲',
-BH:'🇧🇭',
-MY:'🇲🇾',
-ID:'🇮🇩',
-SG:'🇸🇬',
-TR:'🇹🇷',
-IR:'🇮🇷',
-IQ:'🇮🇶',
-EG:'🇪🇬',
-US:'🇺🇸',
-GB:'🇬🇧',
-CA:'🇨🇦',
-AU:'🇦🇺',
-DE:'🇩🇪',
-FR:'🇫🇷',
-IT:'🇮🇹',
-ES:'🇪🇸',
-NL:'🇳🇱',
-BR:'🇧🇷',
-NP:'🇳🇵',
-LK:'🇱🇰',
-AF:'🇦🇫',
-MM:'🇲🇲'
+// ========== LANGUAGE SYSTEM - MAIN ENGLISH, AUTO SWITCH, NO "YOU ARE BENGALI" MESSAGE ==========
+const LANG = {
+en:{country:'Country', tv:'Live TV', islamic:'Islamic', movies:'Movies', news:'News', weather:'Weather', search:'Search channel...', select:'Select a channel to play', playing:'Now Playing'},
+bn:{country:'দেশ', tv:'লাইভ টিভি', islamic:'ইসলামিক', movies:'নাটক / মুভি', news:'খবর', weather:'আবহাওয়া', search:'চ্যানেল খুঁজুন...', select:'চালাতে চ্যানেল সিলেক্ট করুন', playing:'এখন চলছে'},
+hi:{country:'देश', tv:'लाइव टीवी', islamic:'इस्लामिक', movies:'फिल्में', news:'समाचार', weather:'मौसम', search:'चैनल खोजें...', select:'चलाने के लिए चैनल चुनें', playing:'अभी चल रहा है'},
+ar:{country:'الدولة', tv:'تلفزيون مباشر', islamic:'إسلامي', movies:'أفلام', news:'أخبار', weather:'الطقس', search:'ابحث عن قناة...', select:'اختر قناة للتشغيل', playing:'يتم التشغيل الآن'},
+de:{country:'Land', tv:'Live TV', islamic:'Islamisch', movies:'Filme', news:'Nachrichten', weather:'Wetter', search:'Kanal suchen...', select:'Kanal zum Abspielen wählen', playing:'Jetzt läuft'},
+fr:{country:'Pays', tv:'TV en direct', islamic:'Islamique', movies:'Films', news:'Nouvelles', weather:'Météo', search:'Rechercher une chaîne...', select:'Sélectionnez une chaîne', playing:'En cours'}
 };
+const countryLang = {BD:'bn', IN:'hi', PK:'en', SA:'ar', AE:'ar', QA:'ar', US:'en', GB:'en', CA:'en', AU:'en', DE:'de', FR:'fr', MY:'en', ID:'en', TR:'en', NP:'en', LK:'en'};
+const countryName = {BD:'Bangladesh', IN:'India', PK:'Pakistan', SA:'Saudi Arabia', AE:'UAE', QA:'Qatar', US:'USA', GB:'UK', CA:'Canada', AU:'Australia', DE:'Germany', FR:'France', MY:'Malaysia', ID:'Indonesia', TR:'Turkey', NP:'Nepal', LK:'Sri Lanka'};
+const flagMap = {BD:'🇧🇩',IN:'🇮🇳',PK:'🇵🇰',SA:'🇸🇦',AE:'🇦🇪',QA:'🇶🇦',US:'🇺🇸',GB:'🇬🇧',CA:'🇨🇦',AU:'🇦🇺',DE:'🇩🇪',FR:'🇫🇷',MY:'🇲🇾',ID:'🇮🇩',TR:'🇹🇷',NP:'🇳🇵',LK:'🇱🇰'};
 
-// ===== COUNTRY NAMES - BANGLA + ENGLISH =====
-const names = {
-BD:'Bangladesh',
-IN:'India',
-PK:'Pakistan',
-SA:'Saudi Arabia',
-AE:'UAE',
-QA:'Qatar',
-KW:'Kuwait',
-OM:'Oman',
-BH:'Bahrain',
-MY:'Malaysia',
-ID:'Indonesia',
-SG:'Singapore',
-TR:'Turkey',
-IR:'Iran',
-IQ:'Iraq',
-EG:'Egypt',
-US:'USA',
-GB:'UK',
-CA:'Canada',
-AU:'Australia',
-DE:'Germany',
-FR:'France',
-IT:'Italy',
-ES:'Spain',
-NL:'Netherlands',
-BR:'Brazil',
-NP:'Nepal',
-LK:'Sri Lanka',
-AF:'Afghanistan',
-MM:'Myanmar'
-};
+let currentLang = 'en';
+let currentCountry = 'BD';
+let allChannels = [];
 
-// ===== ALL 30 COUNTRIES CHANNELS - ALADA LINE =====
-const channels = {
-BD: [
-{t:'🔴 Jamuna TV', h:'@jamunatvbd', stream:'https://tv1.tamashaweb.com/v1/manifest/5e8e5a6b9b8a3b0c1d2e3f4a5b6c7d8e/0.m3u8'},
-{t:'🔴 Somoy TV', h:'@somoynews360', stream:'https://d1g9r8p1f0v2.cloudfront.net/live/somoy.m3u8'},
-{t:'🔴 Channel 24', h:'@channel24digital', stream:'https://channel24.iptv.com/live.m3u8'},
-{t:'🔴 Ekattor TV', h:'@ekattortv', stream:'https://ekattor.iptv.com/live.m3u8'}
-],
-IN: [
-{t:'🔴 Aaj Tak', h:'@aajtak', stream:'https://aajtak.iptv.com/live.m3u8'},
-{t:'🔴 Zee News', h:'@zeenews', stream:'https://zeenews.iptv.com/live.m3u8'}
-],
-PK: [
-{t:'🔴 Geo News', h:'@geonews', stream:'https://geo.iptv.com/live.m3u8'},
-{t:'🔴 ARY News', h:'@arynews', stream:'https://ary.iptv.com/live.m3u8'}
-],
-SA: [
-{t:'🔴 Al Arabiya', h:'@AlArabiya', stream:'https://alarabiya.iptv.com/live.m3u8'}
-],
-US: [
-{t:'🔴 CNN', h:'@CNN', stream:'https://cnn.iptv.com/live.m3u8'},
-{t:'🔴 ABC News', h:'@ABCNews', stream:'https://abc.iptv.com/live.m3u8'}
-],
-GB: [
-{t:'🔴 BBC News', h:'@BBCNews', stream:'https://bbc.iptv.com/live.m3u8'},
-{t:'🔴 Sky News', h:'@SkyNews', stream:'https://sky.iptv.com/live.m3u8'}
-]
-};
-
-function renderTV(c){
-let list = channels[c] || channels.BD;
-let h = '';
-list.forEach((ch, i) => {
-h += '<div class="card"><h3>' + ch.t + '</h3>';
-h += '<video id="v'+i+'" controls playsinline style="width:100%;height:280px;background:#000;border-radius:10px"></video>';
-h += '<button class="small" onclick="playStream('+i+',\''+ch.stream+'\')">▶ ভিতরেই চালান / Play Here</button>';
-h += '<p style="color:#aaa;font-size:12px;text-align:center">এখন আর YouTube-এ যাওয়া লাগবে না - ভিতরেই চলবে</p></div>';
-});
-document.getElementById('tvList').innerHTML = h;
-document.getElementById('myCountry').innerText = names[c] || names.BD;
-document.getElementById('newsCountry').innerText = names[c] || names.BD;
-document.getElementById('weatherCountry').innerText = (names[c] || names.BD) + ' - আবহাওয়া';
-document.getElementById('headerFlag').innerText = flagMap[c] || '🌍';
-document.getElementById('headerSub').innerText = (names[c] || names.BD) + ' এর কনটেন্ট দেখছো';
-document.getElementById('footerFlags').innerText = (flagMap[c] || '🌍') + ' © 2026 LiveStreamHub - ' + (names[c] || names.BD);
-let sel = document.getElementById('countrySelect');
-if(sel) sel.value = c;
-// প্রথম চ্যানেলটা অটো চালু
-if(list.length > 0) setTimeout(()=>{ playStream(0, list[0].stream); }, 500);
+function applyLang(code){
+let lang = countryLang[code] || 'en';
+currentLang = lang;
+let t = LANG[lang] || LANG.en;
+document.getElementById('labelCountry').innerText = t.country;
+document.getElementById('btnTV').innerText = t.tv;
+document.getElementById('btnIslamic').innerText = t.islamic;
+document.getElementById('btnDrama').innerText = t.movies;
+document.getElementById('btnNews').innerText = t.news;
+document.getElementById('btnWeather').innerText = t.weather;
+document.getElementById('searchInput').placeholder = t.search;
+document.getElementById('dramaTitle').innerText = t.movies;
+document.getElementById('headerSub').innerText = countryName[code] || 'World';
+document.getElementById('myCountry').innerText = countryName[code] || 'World';
+document.getElementById('newsCountry').innerText = countryName[code] || 'World';
+document.getElementById('headerFlag').innerText = flagMap[code] || '🌍';
 }
 
-function playStream(i, url){
-let v = document.getElementById('v'+i);
-if(!v) return;
-if(Hls.isSupported()){
-let hls = new Hls();
-hls.loadSource(url);
-hls.attachMedia(v);
-hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ v.play(); });
-} else if(v.canPlayType('application/vnd.apple.mpegurl')){
-v.src = url;
-v.play();
-} else {
-v.src = url;
-v.play();
-}
-  }
-function setCountry(c, el){
-renderTV(c);
-document.querySelectorAll('.flags span').forEach(s => s.classList.remove('active'));
+function setCountry(code, el){
+currentCountry = code;
+applyLang(code);
+document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));
 if(el) el.classList.add('active');
+let sel = document.getElementById('countrySelect'); if(sel) sel.value = code;
+renderChannels();
 }
 
 function show(id, btn){
-document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 }
 
-function saveNews(){
-document.getElementById('newsText').innerText = document.getElementById('adminNews').value;
-alert('Saved!');
-}
+// ========== M3U PARSER - তোমার BDIX-IPTV থেকে ==========
+const M3U_URL = 'https://cdn.jsdelivr.net/gh/saeidrahmanbd/BDIX-IPTV@main/playlist.m3u';
 
-renderTV('BD');
-fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
-if(d.country_code && names[d.country_code]) setCountry(d.country_code, null);
-}).catch(()=>{});
-
-if(window.location.hash === '#admin123'){
-document.getElementById('admin').style.display = 'block';
-document.getElementById('admin').classList.add('active');
-}
-
-// ===== WEATHER: SEARCH + LOCATION =====
-async function getWeather(lat, lon, name){
-document.getElementById('weatherResult').innerHTML = '⏳ লোড হচ্ছে...';
+async function loadM3U(){
 try{
-let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto');
-let d = await r.json();
-let t = d.current.temperature_2m;
-let code = d.current.weather_code;
-let desc = 'পরিষ্কার';
-if(code >= 1 && code <= 3) desc = 'আংশিক মেঘলা';
-if(code >= 45) desc = 'কুয়াশা';
-if(code >= 51 && code <= 67) desc = 'বৃষ্টি';
-if(code >= 71) desc = 'তুষার / ঠান্ডা';
-if(code >= 95) desc = 'বজ্রসহ বৃষ্টি';
-document.getElementById('weatherResult').innerHTML = '<h3>📍 ' + name + '</h3><p style="font-size:24px">🌡️ ' + t + '°C - ' + desc + '</p><p>💧 আর্দ্রতা: ' + d.current.relative_humidity_2m + '%</p><p>💨 বাতাস: ' + d.current.wind_speed_10m + ' km/h</p>';
+document.getElementById('tvList').innerHTML = '<p>Loading channels...</p>';
+let res = await fetch(M3U_URL);
+let text = await res.text();
+let lines = text.split('\n');
+let cur = null;
+allChannels = [];
+for(let i=0;i<lines.length;i++){
+let line = lines[i].trim();
+if(line.startsWith('#EXTINF')){
+let group = (line.match(/group-title="([^"]*)"/) || [,''])[1];
+let logo = (line.match(/tvg-logo="([^"]*)"/) || [,''])[1];
+let name = line.split(',').pop().trim();
+cur = {name:name, group:group, logo:logo};
+} else if(line.startsWith('http') && cur){
+cur.url = line;
+allChannels.push(cur);
+cur = null;
+}
+}
+console.log('Loaded', allChannels.length);
+renderChannels();
 }catch(e){
-document.getElementById('weatherResult').innerHTML = '❌ আবহাওয়া পাওয়া যায়নি।';
+document.getElementById('tvList').innerHTML = '<p>Failed to load playlist. Check your GitHub link. Error: '+e.message+'</p>';
 }
 }
 
+function getCountryFromChannel(ch){
+let g = (ch.group||'').toLowerCase();
+let n = (ch.name||'').toLowerCase();
+if(g.includes('bangla')||g.includes('bangladesh')||g.includes('bd')||n.includes('jamuna')||n.includes('somoy')||n.includes('channel i')) return 'BD';
+if(g.includes('india')||g.includes('hindi')||n.includes('aaj tak')||n.includes('zee')) return 'IN';
+if(g.includes('pakistan')||g.includes('geo')||g.includes('ary')) return 'PK';
+if(g.includes('arab')||g.includes('saudi')||g.includes('al jazeera')) return 'SA';
+if(g.includes('sports')||g.includes('sport')) return currentCountry;
+if(g.includes('news')) return currentCountry;
+if(g.includes('movie')) return currentCountry;
+return currentCountry;
+}
+
+function renderChannels(){
+let q = document.getElementById('searchInput').value.toLowerCase();
+let list = allChannels.filter(ch => {
+let cc = getCountryFromChannel(ch);
+if(q) return ch.name.toLowerCase().includes(q);
+return cc === currentCountry || ch.group.toLowerCase().includes('bangla') && currentCountry==='BD';
+});
+if(list.length===0) list = allChannels.slice(0,60);
+let h = '';
+list.slice(0,100).forEach((ch, idx)=>{
+let logo = ch.logo || 'https://via.placeholder.com/50';
+h += '<div class="ch" onclick="playChannel(\''+encodeURIComponent(ch.name)+'\',\''+encodeURIComponent(ch.url)+'\')"><img src="'+logo+'" onerror="this.src=\'https://via.placeholder.com/50\'"><p>'+ch.name+'</p><p style="color:#888">'+(ch.group||'')+'</p></div>';
+});
+document.getElementById('tvList').innerHTML = h;
+}
+
+function filterChannels(){ renderChannels(); }
+
+function playChannel(nameEnc, urlEnc){
+let name = decodeURIComponent(nameEnc);
+let url = decodeURIComponent(urlEnc);
+let t = LANG[currentLang] || LANG.en;
+document.getElementById('nowPlaying').innerText = t.playing + ': ' + name;
+document.getElementById('playerStatus').innerText = name + ' - Playing inside website';
+let v = document.getElementById('mainPlayer');
+if(window.Hls && Hls.isSupported() && url.includes('.m3u8')){
+let hls = new Hls();
+hls.loadSource(url);
+hls.attachMedia(v);
+hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ v.play().catch(()=>{}); });
+hls.on(Hls.Events.ERROR, (e,d)=>{ if(d.fatal) document.getElementById('playerStatus').innerText = 'This channel is BDIX only or offline in your area. Try another channel.'; });
+} else {
+v.src = url;
+v.play().catch(()=>{ document.getElementById('playerStatus').innerText = 'This channel needs BDIX / Bangladesh network. Try another.'; });
+}
+window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Weather - simple
+async function getWeather(lat, lon, name){
+document.getElementById('weatherResult').innerHTML = 'Loading...';
+try{
+let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&timezone=auto');
+let d = await r.json();
+document.getElementById('weatherResult').innerHTML = '<h3>'+name+'</h3><p>'+d.current.temperature_2m+'°C</p>';
+}catch(e){ document.getElementById('weatherResult').innerHTML = 'Failed'; }
+}
 async function searchWeather(){
 let q = document.getElementById('cityInput').value.trim();
-if(!q){ alert('জায়গার নাম লিখুন'); return; }
-try{
-let r = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=1&language=bn&format=json');
+if(!q) return;
+let r = await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&format=json');
 let d = await r.json();
-if(!d.results || !d.results.length){
-document.getElementById('weatherResult').innerHTML = '❌ এই জায়গাটা পাওয়া যায়নি। ইংরেজিতে লিখে দেখুন - যেমন: Dumuria';
-return;
+if(d.results && d.results.length){ getWeather(d.results[0].latitude, d.results[0].longitude, d.results[0].name); }
 }
-let p = d.results[0];
-getWeather(p.latitude, p.longitude, p.name + ', ' + (p.country || ''));
-}catch(e){
-document.getElementById('weatherResult').innerHTML = '❌ খুঁজে পাওয়া যায়নি।';
-}
-}
+function myLocationWeather(){ navigator.geolocation.getCurrentPosition(p=>{ getWeather(p.coords.latitude, p.coords.longitude, 'Your Location'); }); }
 
-function myLocationWeather(){
-if(!navigator.geolocation){ alert('আপনার ফোনে লোকেশন সাপোর্ট করে না'); return; }
-document.getElementById('weatherResult').innerHTML = '📍 লোকেশন নেওয়া হচ্ছে... Allow চাপ দিন';
-navigator.geolocation.getCurrentPosition(pos => {
-getWeather(pos.coords.latitude, pos.coords.longitude, 'আপনার লোকেশন');
-}, () => {
-alert('লোকেশন Allow করেন নাই। উপরে নাম লিখে খুঁজুন।');
-});
-}
+// Auto detect country - silently, no message like "you are Bengali"
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+if(d.country_code && countryName[d.country_code]){ setCountry(d.country_code, null); }
+}).catch(()=>{});
+
+applyLang('BD');
+setCountry('BD', null);
+loadM3U();
 </script>
 </body>
-  </html>
+</html>
