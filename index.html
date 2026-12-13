@@ -79,6 +79,11 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <h2 id="detailTitle" style="margin-top:15px"></h2><p id="detailDate" style="color:#aaa;font-size:13px"></p>
 <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
 <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
+<iframe id="detailFrame" style="width:100%;height:600px;border:0;border-radius:10px;background:#fff;display:none"></iframe>
+<div style="display:flex;gap:10px;margin-top:10px">
+  <button onclick="openFullInApp()" id="fullNewsBtn" style="flex:1;background:#ff4757;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer">📰 সম্পূর্ণ খবর এইখানেই পড়ুন</button>
+  <button onclick="openOriginalSite()" style="background:#333;color:#fff;border:0;padding:12px 15px;border-radius:8px;cursor:pointer">↗ মূল সাইট</button>
+</div>
 </div>
 <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px"><h3>🇧🇩 Bangladesh News</h3><a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br><a href="https://www.bdnews24.com" target="_blank" style="color:#ffcc00">BDNews24 →</a><br><a href="https://www.jamuna.tv" target="_blank" style="color:#ffcc00">Jamuna TV →</a></div>
 <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px"><h3>🌍 World News</h3><a href="https://www.bbc.com/news" target="_blank" style="color:#ffcc00">BBC News →</a><br><a href="https://www.aljazeera.com" target="_blank" style="color:#ffcc00">Al Jazeera →</a></div>
@@ -107,8 +112,78 @@ function myLocationWeather(){navigator.geolocation.getCurrentPosition(p=>{getWea
 async function loadNews(cat,btn){if(cat)currentCat=cat;shownCount=10;document.querySelectorAll('.catBtn').forEach(b=>{b.style.background='#333';});if(btn)btn.style.background='#ff4757';else{document.querySelectorAll('.catBtn').forEach(b=>{if(b.textContent.trim()==='সব'&&currentCat==='all')b.style.background='#ff4757';});}let box=document.getElementById('newsText');if(!box)return;box.innerHTML='Loading...';let lm=document.getElementById('loadMoreBtn');if(lm)lm.style.display='none';let feeds={};if(currentNewsCountry==='BD'){feeds={all:'https://www.bbc.com/bengali/index.xml',national:'https://www.prothomalo.com/bangladesh/feed',sports:'https://www.prothomalo.com/sports/feed',entertainment:'https://www.prothomalo.com/entertainment/feed',technology:'https://www.prothomalo.com/technology/feed',world:'https://www.bbc.com/bengali/index.xml'};}else{feeds={all:'https://feeds.bbci.co.uk/news/world/rss.xml',national:'https://feeds.bbci.co.uk/news/world/rss.xml',sports:'https://feeds.bbci.co.uk/sport/rss.xml',entertainment:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',technology:'https://feeds.bbci.co.uk/news/technology/rss.xml',world:'https://feeds.bbci.co.uk/news/world/rss.xml'};}let rss=feeds[currentCat]||feeds.all;let url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);try{let r=await fetch(url);let d=await r.json();allNews=d.items||[];renderNews();}catch(e){box.innerHTML='খবর লোড হয়নি, আবার চেষ্টা করো';}}
 function renderNews(){let box=document.getElementById('newsText');let show=allNews.slice(0,shownCount);let html='';show.forEach((n,i)=>{let img=n.thumbnail||n.enclosure?.link||'';html+=`<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">${img?`<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">`:''}<div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div></div>`;});box.innerHTML=html||'কোনো খবর পাওয়া যায়নি';document.getElementById('loadMoreBtn').style.display=allNews.length>shownCount?'inline-block':'none';}
 function showMoreNews(){shownCount+=10;renderNews();}
-function openNews(i){let n=allNews[i];if(!n)return;document.getElementById('newsText').style.display='none';document.getElementById('loadMoreBtn').style.display='none';document.getElementById('newsDetail').style.display='block';document.getElementById('detailTitle').innerText=n.title;document.getElementById('detailDate').innerText=n.pubDate;document.getElementById('detailImg').src=n.thumbnail||'';document.getElementById('detailImg').style.display=n.thumbnail?'block':'none';document.getElementById('detailFull').innerHTML=n.description+`<br><br><a href="${n.link}" target="_blank" style="color:#ff4757">মূল খবর পড়ুন →</a>`;}
-function backToNews(){document.getElementById('newsDetail').style.display='none';document.getElementById('newsText').style.display='block';renderNews();}
+let currentNewsLink = '';
+
+function openNews(i){
+  let n = allNews[i]; if(!n) return;
+  currentNewsLink = n.link;
+  document.getElementById('newsText').style.display='none';
+  document.getElementById('loadMoreBtn').style.display='none';
+  document.getElementById('newsDetail').style.display='block';
+  document.getElementById('detailTitle').innerText=n.title;
+  document.getElementById('detailDate').innerText=n.pubDate;
+  document.getElementById('detailImg').src=n.thumbnail||'';
+  document.getElementById('detailImg').style.display=n.thumbnail?'block':'none';
+  document.getElementById('detailFrame').style.display='none';
+  document.getElementById('detailFrame').src='';
+  // প্রথমে সারাংশ দেখাও
+  document.getElementById('detailFull').innerHTML = n.description + `<br><p style="color:#aaa;font-size:13px">👇 নিচে সম্পূর্ণ খবর বাটনে চাপ দাও, পুরো খবর এইখানেই খুলবে।</p>`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openFullInApp(){
+  if(!currentNewsLink) return;
+  let frame = document.getElementById('detailFrame');
+  let fullDiv = document.getElementById('detailFull');
+  let btn = document.getElementById('fullNewsBtn');
+  btn.innerText = '⏳ খবর লোড হচ্ছে...';
+  
+  // চেষ্টা ১: সরাসরি iframe-এ খুলো
+  frame.style.display='block';
+  fullDiv.style.display='none';
+  frame.src = currentNewsLink;
+  
+  // ৩ সেকেন্ড পরেও না খুললে Proxy দিয়ে খুলো
+  setTimeout(async ()=>{
+    try{
+      let proxy = 'https://api.allorigins.win/get?url=' + encodeURIComponent(currentNewsLink);
+      let r = await fetch(proxy);
+      let d = await r.json();
+      let html = d.contents || '';
+      // HTML থেকে শুধু লেখাগুলো নাও
+      let temp = document.createElement('div');
+      temp.innerHTML = html;
+      temp.querySelectorAll('script,style,nav,header,footer,iframe,form,button').forEach(e=>e.remove());
+      let paras = temp.querySelectorAll('p');
+      let text = '';
+      paras.forEach(p=>{
+        let t = p.innerText.trim();
+        if(t.length > 40) text += `<p style="line-height:1.9;margin-bottom:12px">${t}</p>`;
+      });
+      if(text.length > 500){
+        frame.style.display='none';
+        fullDiv.style.display='block';
+        fullDiv.innerHTML = text;
+        btn.innerText = '✅ সম্পূর্ণ খবর';
+        return;
+      }
+    }catch(e){}
+    btn.innerText = '📰 সম্পূর্ণ খবর এইখানেই পড়ুন';
+  }, 3000);
+}
+
+function openOriginalSite(){
+  if(currentNewsLink) window.open(currentNewsLink, '_blank');
+}
+
+function backToNews(){
+  document.getElementById('newsDetail').style.display='none';
+  document.getElementById('detailFrame').style.display='none';
+  document.getElementById('detailFrame').src='';
+  document.getElementById('detailFull').style.display='block';
+  document.getElementById('newsText').style.display='block';
+  renderNews();
+  }
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
 applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
 </script>
