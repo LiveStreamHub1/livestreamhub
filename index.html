@@ -206,27 +206,71 @@ function openOriginalSite(){
   if(currentNewsLink) window.open(currentNewsLink, '_blank');
 }
 let currentNewsIndex = 0;
+let currentNewsLink = '';
+
+function renderNews(){
+  let box = document.getElementById('newsText');
+  let show = allNews.slice(0, shownCount);
+  let html = '';
+  show.forEach((n,i)=>{
+    let img = n.thumbnail || n.enclosure?.link || '';
+    html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">${img?`<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">`:''}<div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div></div>`;
+  });
+  box.innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
+  // আরো খবর বাটন - লিস্টে থাকলেই দেখাবে
+  let btn = document.getElementById('loadMoreBtn');
+  if(btn) btn.style.display = allNews.length > shownCount ? 'inline-block' : 'none';
+  let cnt = document.getElementById('newsCountText');
+  if(cnt) cnt.innerText = 'দেখছো ' + show.length + ' টি / মোট ' + allNews.length + ' টি খবর';
+}
+
+function showMoreNews(){
+  shownCount += 10;
+  renderNews();
+  // লিস্টের নিচে নিয়ে যাও যাতে নতুন খবর দেখা যায়
+  document.getElementById('loadMoreBtn').scrollIntoView({behavior:'smooth'});
+}
+
+function openNews(i){
+  if(i < 0 || i >= allNews.length) return;
+  currentNewsIndex = i;
+  let n = allNews[i];
+  currentNewsLink = n.link;
+  document.getElementById('newsText').style.display='none';
+  let lm = document.getElementById('loadMoreBtn');
+  if(lm) lm.style.display='none';
+  document.getElementById('newsDetail').style.display='block';
+  document.getElementById('detailTitle').innerText=n.title;
+  document.getElementById('detailDate').innerText=n.pubDate;
+  document.getElementById('detailImg').src=n.thumbnail||'';
+  document.getElementById('detailImg').style.display=n.thumbnail?'block':'none';
+  document.getElementById('detailFrame').style.display='none';
+  document.getElementById('detailFrame').src='';
+  let fullDiv = document.getElementById('detailFull');
+  fullDiv.style.display='block';
+  fullDiv.innerHTML = n.description + `<br><p style="color:#aaa;font-size:13px">👇 নিচে সম্পূর্ণ খবর বাটনে চাপ দাও</p>`;
+  document.getElementById('fullNewsBtn').innerText='📰 সম্পূর্ণ খবর এইখানেই পড়ুন';
+  let cnt = document.getElementById('newsCountText');
+  if(cnt) cnt.innerText = 'খবর ' + (i+1) + ' / ' + allNews.length;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 
 function nextNews(){
   if(currentNewsIndex < allNews.length - 1){
-    currentNewsIndex++;
-    openNews(currentNewsIndex);
+    openNews(currentNewsIndex + 1);
   } else {
-    // লিস্ট শেষ, আরো খবর আনো
-    showMoreNews();
-    if(currentNewsIndex < allNews.length - 1){
-      currentNewsIndex++;
-      openNews(currentNewsIndex);
-    }
+    alert('এই ক্যাটাগরিতে আর খবর নাই। অন্য ক্যাটাগরি দেখো।');
   }
 }
 
 function prevNews(){
   if(currentNewsIndex > 0){
-    currentNewsIndex--;
-    openNews(currentNewsIndex);
+    openNews(currentNewsIndex - 1);
+  } else {
+    alert('এইটাই প্রথম খবর।');
   }
 }
+
 function backToNews(){
   document.getElementById('newsDetail').style.display='none';
   document.getElementById('detailFrame').style.display='none';
