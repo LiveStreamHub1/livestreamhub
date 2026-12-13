@@ -128,13 +128,9 @@ if(lm){
   }
 }
 function showMoreNews(){
-  if(allNews.length > shownCount){
     shownCount += 10;
     renderNews();
-  } else {
-    alert('এই ক্যাটাগরিতে আর খবর নাই। খেলা / বিনোদন তে চাপ দাও, ওইখানে আরো খবর পাবা।');
-  }
-  }
+  } 
 let currentNewsLink = '';
 
 function openNews(i){
