@@ -79,7 +79,12 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <h2 id="detailTitle" style="margin-top:15px"></h2><p id="detailDate" style="color:#aaa;font-size:13px"></p>
 <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
 <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
-<iframe id="detailFrame" style="width:100%;height:600px;border:0;border-radius:10px;background:#fff;display:none"></iframe>
+<div style="display:flex;gap:10px;margin-top:20px">
+  <button onclick="prevNews()" style="flex:1;background:#333;color:#fff;border:0;padding:12px;border-radius:8px">← আগের খবর</button>
+  <button onclick="nextNews()" style="flex:1;background:#ff4757;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold">পরের খবর →</button>
+</div>
+  
+  <iframe id="detailFrame" style="width:100%;height:600px;border:0;border-radius:10px;background:#fff;display:none"></iframe>
 <div style="display:flex;gap:10px;margin-top:10px">
   <button onclick="openFullInApp()" id="fullNewsBtn" style="flex:1;background:#ff4757;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer">📰 সম্পূর্ণ খবর এইখানেই পড়ুন</button>
   <button onclick="openOriginalSite()" style="background:#333;color:#fff;border:0;padding:12px 15px;border-radius:8px;cursor:pointer">↗ মূল সাইট</button>
