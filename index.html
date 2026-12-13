@@ -363,9 +363,10 @@ document.getElementById('detailFull').innerText = shortText + '\n\n[পুরো
 }catch(e){
 document.getElementById('detailFull').innerText = shortText;
 }
-}
 let savedTab = localStorage.getItem('lastTab') || 'live';
 show(savedTab, null);
+}
+
 function backToNews(){
 document.getElementById('newsDetail').style.display = 'none';
 document.getElementById('newsText').style.display = 'block';
