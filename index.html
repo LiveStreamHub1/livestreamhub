@@ -136,40 +136,61 @@ function openFullInApp(){
   let frame = document.getElementById('detailFrame');
   let fullDiv = document.getElementById('detailFull');
   let btn = document.getElementById('fullNewsBtn');
-  btn.innerText = '⏳ খবর লোড হচ্ছে...';
   
-  // চেষ্টা ১: সরাসরি iframe-এ খুলো
-  frame.style.display='block';
-  fullDiv.style.display='none';
-  frame.src = currentNewsLink;
-  
-  // ৩ সেকেন্ড পরেও না খুললে Proxy দিয়ে খুলো
-  setTimeout(async ()=>{
-    try{
-      let proxy = 'https://api.allorigins.win/get?url=' + encodeURIComponent(currentNewsLink);
-      let r = await fetch(proxy);
-      let d = await r.json();
-      let html = d.contents || '';
-      // HTML থেকে শুধু লেখাগুলো নাও
+  frame.style.display='none';
+  frame.src='';
+  fullDiv.style.display='block';
+  btn.innerText = '⏳ সম্পূর্ণ খবর আনছি...';
+  fullDiv.innerHTML = '<p style="text-align:center;padding:30px">⏳ সম্পূর্ণ খবর লোড হচ্ছে...<br><small style="color:#aaa">একটু অপেক্ষা করো</small></p>';
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // উপায় ১: Jina Reader দিয়ে পুরো লেখা আনা - BBC-তেও কাজ করে
+  fetch('https://r.jina.ai/' + currentNewsLink)
+  .then(r => r.text())
+  .then(text => {
+    if(text && text.length > 800){
+      // অপ্রয়োজনীয় লাইন বাদ দাও
+      let lines = text.split('\n').filter(l => {
+        let t = l.trim();
+        return t.length > 40 && !t.startsWith('![') && !t.toLowerCase().includes('cookie') && !t.toLowerCase().includes('subscribe');
+      });
+      let html = '';
+      lines.slice(0, 60).forEach(l => {
+        if(l.startsWith('#')) html += `<h3 style="margin:15px 0 8px">${l.replace(/#/g,'')}</h3>`;
+        else html += `<p style="line-height:1.9;margin-bottom:12px">${l}</p>`;
+      });
+      fullDiv.innerHTML = html + `<br><p style="font-size:12px;color:#888;text-align:center">— মূল খবর থেকে নেওয়া —</p>`;
+      btn.innerText = '✅ সম্পূর্ণ খবর';
+      return;
+    }
+    throw new Error('short');
+  })
+  .catch(() => {
+    // উপায় ২: Jina না হলে AllOrigins দিয়ে চেষ্টা
+    fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(currentNewsLink))
+    .then(r => r.json())
+    .then(d => {
       let temp = document.createElement('div');
-      temp.innerHTML = html;
-      temp.querySelectorAll('script,style,nav,header,footer,iframe,form,button').forEach(e=>e.remove());
+      temp.innerHTML = d.contents || '';
+      temp.querySelectorAll('script,style,nav,header,footer,iframe,form,button,aside').forEach(e=>e.remove());
       let paras = temp.querySelectorAll('p');
       let text = '';
-      paras.forEach(p=>{
+      paras.forEach(p => {
         let t = p.innerText.trim();
         if(t.length > 40) text += `<p style="line-height:1.9;margin-bottom:12px">${t}</p>`;
       });
       if(text.length > 500){
-        frame.style.display='none';
-        fullDiv.style.display='block';
         fullDiv.innerHTML = text;
         btn.innerText = '✅ সম্পূর্ণ খবর';
-        return;
+      } else {
+        throw new Error('empty');
       }
-    }catch(e){}
-    btn.innerText = '📰 সম্পূর্ণ খবর এইখানেই পড়ুন';
-  }, 3000);
+    })
+    .catch(() => {
+      btn.innerText = '📰 সম্পূর্ণ খবর এইখানেই পড়ুন';
+      fullDiv.innerHTML = '<p style="text-align:center;padding:20px">এই সাইটটা ভিতরে খুলতে দিচ্ছে না।<br><br><button onclick="openOriginalSite()" style="background:#ff4757;color:#fff;border:0;padding:12px 25px;border-radius:8px;font-weight:bold">↗ মূল সাইটে পুরো খবর পড়ুন</button></p>';
+    });
+  });
 }
 
 function openOriginalSite(){
