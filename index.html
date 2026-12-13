@@ -103,8 +103,8 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
     <h3><span id="newsCountry">World</span> News</h3>
     
 <div style="display:flex;gap:8px;padding:5px 0">
-  <button onclick="setCountry('BD', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">🇧🇩 Bangladesh</button>
-  <button onclick="setCountry('World', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">🌍 World</button>
+  <button onclick="setNewsCountry('BD', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">🇧🇩 Bangladesh</button>
+  <button onclick="setNewsCountry('World', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">🌍 World</button>
 </div>
     
     <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0" id="catBar">
@@ -184,13 +184,18 @@ document.getElementById('headerFlag').innerText = flagMap[code] || '🌍';
 }
 
 function setCountry(code, el){
-currentCountry = code;
-applyLang(code);
-document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));
-if(el) el.classList.add('active');
-let sel = document.getElementById('countrySelect'); if(sel) sel.value = code;
-renderChannels();
-loadNews();
+  currentCountry = code;
+  applyLang(code);
+  document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));
+  if(el) el.classList.add('active');
+  let sel = document.getElementById('countrySelect');
+  if(sel) sel.value = code;
+  renderChannels();
+  // TV-র দেশ বদলালে News-এর দেশও বদলাবে
+  if(code === 'BD') currentNewsCountry = 'BD';
+  else currentNewsCountry = 'World';
+  document.getElementById('newsCountry').innerText = code === 'BD' ? 'Bangladesh' : 'World';
+  loadNews(currentCat, null);
 }
 
 function show(id, btn){
@@ -320,13 +325,15 @@ loadM3U();
 let allNews = [];
 let shownCount = 10;
 let currentCat = 'all';
-let currentCountry = 'BD'; // BD বা World
-
-function setCountry(c, btn){
-  currentCountry = c;
+let currentNewsCountry = 'BD';
+function setNewsCountry(c, btn){
+  currentNewsCountry = c;
   document.getElementById('newsCountry').innerText = c === 'BD' ? 'Bangladesh' : 'World';
+  // বাটনের রঙ ঠিক করো
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#333');
+  if(btn) btn.style.background='#ff4757';
   loadNews(currentCat, null);
-}
+  }
 
 async function loadNews(cat, btn){
   currentCat = cat;
@@ -342,7 +349,7 @@ async function loadNews(cat, btn){
 
   // ২. দেশ + ক্যাটাগরি অনুযায়ী আলাদা আলাদা RSS
   let feeds = {};
-  if(currentCountry === 'BD'){
+  if(currentNewsCountry === 'BD'){
     feeds = {
       all: 'https://www.bbc.com/bengali/index.xml',
       national: 'https://www.prothomalo.com/bangladesh/feed',
