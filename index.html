@@ -102,16 +102,18 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
   <div class="card">
     <h3><span id="newsCountry">World</span> News</h3>
 
-    <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0">
-      <button onclick="loadNews('all')" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
-      <button onclick="loadNews('national')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
-      <button onclick="loadNews('sports')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">খেলা</button>
-      <button onclick="loadNews('entertainment')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">বিনোদন</button>
-      <button onclick="loadNews('technology')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">প্রযুক্তি</button>
-      <button onclick="loadNews('world')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
-    </div>
-
-    <div id="newsText" style="padding:10px 0">Loading news...</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0" id="catBar">
+  <button onclick="loadNews('all', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
+  <button onclick="loadNews('national', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
+  <button onclick="loadNews('sports', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">খেলা</button>
+  <button onclick="loadNews('entertainment', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">বিনোদন</button>
+  <button onclick="loadNews('technology', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">প্রযুক্তি</button>
+  <button onclick="loadNews('world', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
+</div>
+<div id="newsText" style="padding:10px 0">Loading news...</div>
+<div style="text-align:center;padding:15px">
+  <button id="loadMoreBtn" onclick="showMoreNews()" style="padding:10px 25px;border-radius:20px;border:0;background:#ff4757;color:#fff;display:none">আরো খবর দেখুন ↓</button>
+</div>
 
     <div id="newsDetail" style="display:none;padding:15px">
       <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
