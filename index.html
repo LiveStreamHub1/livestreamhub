@@ -84,7 +84,7 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 </div>
 </div>
 
-<section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels from...</p></div></section>
+<section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels...</p></div></section>
 
 <section id="islamic">
 <div class="card"><h3>🕋 Makkah Live</h3>
@@ -101,7 +101,12 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 <section id="news">
   <div class="card">
     <h3><span id="newsCountry">World</span> News</h3>
-
+    
+<div style="display:flex;gap:8px;padding:5px 0">
+  <button onclick="setCountry('BD', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">🇧🇩 Bangladesh</button>
+  <button onclick="setCountry('World', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">🌍 World</button>
+</div>
+    
     <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0" id="catBar">
   <button onclick="loadNews('all', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
   <button onclick="loadNews('national', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
