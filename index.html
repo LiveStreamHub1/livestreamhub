@@ -24,7 +24,7 @@ input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing
 button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
 .ytbtn{display:block;text-align:center;background:#FF0000;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
 .ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ch{ background:#222; padding:10px; border-radius:10px; cursor:pointer; text-align:center}
+.ch{background:#222;padding:10px;border-radius:10px;cursor:pointer;text-align:center}
 .ch img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#333}
 .ch p{font-size:12px;margin:5px 0 0}
 .search{padding:12px}
@@ -32,36 +32,12 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 </head>
 <body>
 <header><span id="headerFlag">🌍</span> LiveStreamHub <div style="font-size:13px;font-weight:normal" id="headerSub">World Live TV</div></header>
-
 <div class="flags" id="flagBar">
 <span onclick="setCountry('BD',this)">🇧🇩</span><span onclick="setCountry('IN',this)">🇮🇳</span><span onclick="setCountry('PK',this)">🇵🇰</span><span onclick="setCountry('SA',this)">🇸🇦</span><span onclick="setCountry('AE',this)">🇦🇪</span><span onclick="setCountry('QA',this)">🇶🇦</span><span onclick="setCountry('US',this)">🇺🇸</span><span onclick="setCountry('GB',this)">🇬🇧</span><span onclick="setCountry('CA',this)">🇨🇦</span><span onclick="setCountry('AU',this)">🇦🇺</span><span onclick="setCountry('DE',this)">🇩🇪</span><span onclick="setCountry('FR',this)">🇫🇷</span><span onclick="setCountry('MY',this)">🇲🇾</span><span onclick="setCountry('ID',this)">🇮🇩</span><span onclick="setCountry('TR',this)">🇹🇷</span><span onclick="setCountry('NP',this)">🇳🇵</span><span onclick="setCountry('LK',this)">🇱🇰</span>
 </div>
 <div style="background:#1e1e1e;padding:12px;border-radius:10px;margin:12px;text-align:center">
-Country: <b id="myCountry">Bangladesh</b><br><br>
-<select id="countrySelect" onchange="setCountry(this.value,null)" style="padding:10px;border-radius:8px;width:90%;font-size:16px">
-<option value="ALL">🌍 All Countries</option>
-<option value="BD">🇧🇩 Bangladesh</option>
-<option value="IN">🇮🇳 India</option>
-<option value="PK">🇵🇰 Pakistan</option>
-<option value="SA">🇸🇦 Saudi Arabia</option>
-<option value="AE">🇦🇪 UAE</option>
-<option value="QA">🇶🇦 Qatar</option>
-<option value="US">🇺🇸 USA</option>
-<option value="GB">🇬🇧 UK</option>
-<option value="CA">🇨🇦 Canada</option>
-<option value="AU">🇦🇺 Australia</option>
-<option value="DE">🇩🇪 Germany</option>
-<option value="FR">🇫🇷 France</option>
-<option value="MY">🇲🇾 Malaysia</option>
-<option value="ID">🇮🇩 Indonesia</option>
-<option value="TR">🇹🇷 Turkey</option>
-<option value="NP">🇳🇵 Nepal</option>
-<option value="LK">🇱🇰 Sri Lanka</option>
-</select>
-</div>
-<div class="country-box"hidden>
 <span id="labelCountry">Country</span>: <b id="myCountry">Bangladesh</b><br><br>
-<select id="countrySelect" onchange="setCountry(this.value,null)">
+<select id="countrySelect" onchange="setCountry(this.value,null)" style="padding:10px;border-radius:8px;width:90%;font-size:16px">
 <option value="ALL">🌍 All Countries</option><option value="BD">🇧🇩 Bangladesh</option><option value="IN">🇮🇳 India</option><option value="PK">🇵🇰 Pakistan</option><option value="SA">🇸🇦 Saudi Arabia</option><option value="AE">🇦🇪 UAE</option><option value="QA">🇶🇦 Qatar</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option><option value="DE">🇩🇪 Germany</option><option value="FR">🇫🇷 France</option><option value="MY">🇲🇾 Malaysia</option><option value="ID">🇮🇩 Indonesia</option><option value="TR">🇹🇷 Turkey</option><option value="NP">🇳🇵 Nepal</option><option value="LK">🇱🇰 Sri Lanka</option>
 </select>
 </div>
@@ -72,365 +48,69 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 <button onclick="show('news',this)" id="btnNews">News</button>
 <button onclick="show('weather',this)" id="btnWeather">Weather</button>
 </nav>
-
 <div class="search"><input id="searchInput" placeholder="Search channel..." oninput="filterChannels()"></div>
-
-<!-- MAIN PLAYER - ভিতরেই চলবে -->
 <div style="padding:0 15px;position:sticky;top:0;z-index:100;background:#0f0f0f;padding-top:10px;padding-bottom:10px">
-<div class="card">
-<h3 id="nowPlaying">Select a channel to play</h3>
-<video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video>
-<p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here</p>
+<div class="card"><h3 id="nowPlaying">Select a channel to play</h3><video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video><p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here</p></div>
 </div>
-</div>
-
 <section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels...</p></div></section>
-
 <section id="islamic">
-<div class="card"><h3>🕋 Makkah Live</h3>
-<iframe src="https://www.youtube.com/embed/21b5u5vZk5A?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-<a class="ytbtn" href="https://www.youtube.com/watch?v=21b5u5vZk5A" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
-<div class="card"><h3>🕌 Madinah Live</h3>
-<iframe src="https://www.youtube.com/embed/Wy5T3qLx6j8?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-<a class="ytbtn" href="https://www.youtube.com/watch?v=Wy5T3qLx6j8" target="_blank">▶ YouTube-এ দেখুন</a>
-</div>
+<div class="card"><h3>🕋 Makkah Live</h3><iframe src="https://www.youtube.com/embed/21b5u5vZk5A?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe><a class="ytbtn" href="https://www.youtube.com/watch?v=21b5u5vZk5A" target="_blank">▶ YouTube-এ দেখুন</a></div>
+<div class="card"><h3>🕌 Madinah Live</h3><iframe src="https://www.youtube.com/embed/Wy5T3qLx6j8?autoplay=1&mute=1" allowfullscreen allow="autoplay; encrypted-media"></iframe><a class="ytbtn" href="https://www.youtube.com/watch?v=Wy5T3qLx6j8" target="_blank">▶ YouTube-এ দেখুন</a></div>
 </section>
-
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your playlist will appear here in Movies group.</p></div></section>
-<section id="news">
-  <div class="card">
-    <h3><span id="newsCountry">World</span> News</h3>
-    
-<div style="display:flex;gap:8px;padding:5px 0">
-  <button onclick="setNewsCountry('BD', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">🇧🇩 Bangladesh</button>
-  <button onclick="setNewsCountry('World', this)" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">🌍 World</button>
+<section id="news"><div class="card">
+<h3><span id="newsCountry">Bangladesh</span> News</h3>
+<div style="display:flex;gap:8px;padding:5px 0" id="newsCountryBar">
+<button onclick="setNewsCountry('BD',this)" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">🇧🇩 Bangladesh</button>
+<button onclick="setNewsCountry('World',this)" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">🌍 World</button>
 </div>
-    
-    <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0" id="catBar">
-  <button onclick="loadNews('all', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
-  <button onclick="loadNews('national', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
-  <button onclick="loadNews('sports', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">খেলা</button>
-  <button onclick="loadNews('entertainment', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">বিনোদন</button>
-  <button onclick="loadNews('technology', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">প্রযুক্তি</button>
-  <button onclick="loadNews('world', this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
+<div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0" id="catBar">
+<button onclick="loadNews('all',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
+<button onclick="loadNews('national',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
+<button onclick="loadNews('sports',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">খেলা</button>
+<button onclick="loadNews('entertainment',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">বিনোদন</button>
+<button onclick="loadNews('technology',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">প্রযুক্তি</button>
+<button onclick="loadNews('world',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
 </div>
 <div id="newsText" style="padding:10px 0">Loading news...</div>
-<div style="text-align:center;padding:15px">
-  <button id="loadMoreBtn" onclick="showMoreNews()" style="padding:10px 25px;border-radius:20px;border:0;background:#ff4757;color:#fff;display:none">আরো খবর দেখুন ↓</button>
+<div style="text-align:center;padding:15px"><button id="loadMoreBtn" onclick="showMoreNews()" style="padding:10px 25px;border-radius:20px;border:0;background:#ff4757;color:#fff;display:none">আরো খবর দেখুন ↓</button></div>
+<div id="newsDetail" style="display:none;padding:15px">
+<button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
+<h2 id="detailTitle" style="margin-top:15px"></h2><p id="detailDate" style="color:#aaa;font-size:13px"></p>
+<img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
+<p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
 </div>
-
-    <div id="newsDetail" style="display:none;padding:15px">
-      <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
-      <h2 id="detailTitle" style="margin-top:15px"></h2>
-      <p id="detailDate" style="color:#aaa;font-size:13px"></p>
-      <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
-      <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
-    </div>
-
-    <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px">
-      <h3>🇧🇩 Bangladesh News</h3>
-      <a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br>
-      <a href="https://www.bdnews24.com" target="_blank" style="color:#ffcc00">BDNews24 →</a><br>
-      <a href="https://www.jamuna.tv" target="_blank" style="color:#ffcc00">Jamuna TV →</a>
-    </div>
-
-    <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px">
-      <h3>🌍 World News</h3>
-      <a href="https://www.bbc.com/news" target="_blank" style="color:#ffcc00">BBC News →</a><br>
-      <a href="https://www.aljazeera.com" target="_blank" style="color:#ffcc00">Al Jazeera →</a>
-    </div>
-
-  </div>
-</section>
+<div style="background:#222;padding:12px;border-radius:10px;margin-top:10px"><h3>🇧🇩 Bangladesh News</h3><a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br><a href="https://www.bdnews24.com" target="_blank" style="color:#ffcc00">BDNews24 →</a><br><a href="https://www.jamuna.tv" target="_blank" style="color:#ffcc00">Jamuna TV →</a></div>
+<div style="background:#222;padding:12px;border-radius:10px;margin-top:10px"><h3>🌍 World News</h3><a href="https://www.bbc.com/news" target="_blank" style="color:#ffcc00">BBC News →</a><br><a href="https://www.aljazeera.com" target="_blank" style="color:#ffcc00">Al Jazeera →</a></div>
+</div></section>
 <section id="weather"><div class="card"><h3>Weather</h3><input id="cityInput" placeholder="Enter city - e.g. Dhaka"><button class="small" onclick="searchWeather()">Search</button><button class="small" style="background:#333" onclick="myLocationWeather()">My Location Weather</button><div id="weatherResult" style="margin-top:10px"></div></div></section>
-
-<footer style="text-align:center;padding:15px;color:#888;font-size:13px" id="footerText">© 2026 LiveStreamHub</footer>
-
+<footer style="text-align:center;padding:15px;color:#888;font-size:13px">© 2026 LiveStreamHub</footer>
 <script>
-// ========== LANGUAGE SYSTEM - MAIN ENGLISH, AUTO SWITCH, NO "YOU ARE BENGALI" MESSAGE ==========
-const LANG = {
-en:{country:'Country', tv:'Live TV', islamic:'Islamic', movies:'Movies', news:'News', weather:'Weather', search:'Search channel...', select:'Select a channel to play', playing:'Now Playing'},
-bn:{country:'দেশ', tv:'লাইভ টিভি', islamic:'ইসলামিক', movies:'নাটক / মুভি', news:'খবর', weather:'আবহাওয়া', search:'চ্যানেল খুঁজুন...', select:'চালাতে চ্যানেল সিলেক্ট করুন', playing:'এখন চলছে'},
-hi:{country:'देश', tv:'लाइव टीवी', islamic:'इस्लामिक', movies:'फिल्में', news:'समाचार', weather:'मौसम', search:'चैनल खोजें...', select:'चलाने के लिए चैनल चुनें', playing:'अभी चल रहा है'},
-ar:{country:'الدولة', tv:'تلفزيون مباشر', islamic:'إسلامي', movies:'أفلام', news:'أخبار', weather:'الطقس', search:'ابحث عن قناة...', select:'اختر قناة للتشغيل', playing:'يتم التشغيل الآن'},
-de:{country:'Land', tv:'Live TV', islamic:'Islamisch', movies:'Filme', news:'Nachrichten', weather:'Wetter', search:'Kanal suchen...', select:'Kanal zum Abspielen wählen', playing:'Jetzt läuft'},
-fr:{country:'Pays', tv:'TV en direct', islamic:'Islamique', movies:'Films', news:'Nouvelles', weather:'Météo', search:'Rechercher une chaîne...', select:'Sélectionnez une chaîne', playing:'En cours'}
-};
-const countryLang = {BD:'bn', IN:'hi', PK:'en', SA:'ar', AE:'ar', QA:'ar', US:'en', GB:'en', CA:'en', AU:'en', DE:'de', FR:'fr', MY:'en', ID:'en', TR:'en', NP:'en', LK:'en'};
-const countryName = {BD:'Bangladesh', IN:'India', PK:'Pakistan', SA:'Saudi Arabia', AE:'UAE', QA:'Qatar', US:'USA', GB:'UK', CA:'Canada', AU:'Australia', DE:'Germany', FR:'France', MY:'Malaysia', ID:'Indonesia', TR:'Turkey', NP:'Nepal', LK:'Sri Lanka'};
-const flagMap = {BD:'🇧🇩',IN:'🇮🇳',PK:'🇵🇰',SA:'🇸🇦',AE:'🇦🇪',QA:'🇶🇦',US:'🇺🇸',GB:'🇬🇧',CA:'🇨🇦',AU:'🇦🇺',DE:'🇩🇪',FR:'🇫🇷',MY:'🇲🇾',ID:'🇮🇩',TR:'🇹🇷',NP:'🇳🇵',LK:'🇱🇰'};
-
-let currentLang = 'en';
-let currentCountry = 'BD';
-let allChannels = [];
-
-function applyLang(code){
-let lang = countryLang[code] || 'en';
-currentLang = lang;
-let t = LANG[lang] || LANG.en;
-document.getElementById('labelCountry').innerText = t.country;
-document.getElementById('btnTV').innerText = t.tv;
-document.getElementById('btnIslamic').innerText = t.islamic;
-document.getElementById('btnDrama').innerText = t.movies;
-document.getElementById('btnNews').innerText = t.news;
-document.getElementById('btnWeather').innerText = t.weather;
-document.getElementById('searchInput').placeholder = t.search;
-document.getElementById('dramaTitle').innerText = t.movies;
-document.getElementById('headerSub').innerText = countryName[code] || 'World';
-document.getElementById('myCountry').innerText = countryName[code] || 'World';
-document.getElementById('newsCountry').innerText = countryName[code] || 'World';
-document.getElementById('headerFlag').innerText = flagMap[code] || '🌍';
-}
-
-function setCountry(code, el){
-  currentCountry = code;
-  applyLang(code);
-  document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));
-  if(el) el.classList.add('active');
-  let sel = document.getElementById('countrySelect');
-  if(sel) sel.value = code;
-  renderChannels();
-  // TV-র দেশ বদলালে News-এর দেশও বদলাবে
-  if(code === 'BD') currentNewsCountry = 'BD';
-  else currentNewsCountry = 'World';
-  document.getElementById('newsCountry').innerText = code === 'BD' ? 'Bangladesh' : 'World';
-  loadNews(currentCat, null);
-}
-
-function show(id, btn){
-  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  localStorage.setItem('lastTab', id);
-}
-
-// ========== M3U PARSER - তোমার BDIX-IPTV থেকে ==========
-const M3U_URL = 'https://cdn.jsdelivr.net/gh/saeidrahmanbd/BDIX-IPTV@main/IPTV-Playlist.m3u';
-async function loadM3U(){
-try{
-document.getElementById('tvList').innerHTML = '<p>Loading channels...</p>';
-let res = await fetch(M3U_URL);
-let text = await res.text();
-let lines = text.split('\n');
-let cur = null;
-allChannels = [];
-for(let i=0;i<lines.length;i++){
-let line = lines[i].trim();
-if(line.startsWith('#EXTINF')){
-let group = (line.match(/group-title="([^"]*)"/) || [,''])[1];
-let logo = (line.match(/tvg-logo="([^"]*)"/) || [,''])[1];
-let name = line.split(',').pop().trim();
-cur = {name:name, group:group, logo:logo};
-} else if(line.startsWith('http') && cur){
-cur.url = line;
-allChannels.push(cur);
-cur = null;
-}
-}
-console.log('Loaded', allChannels.length);
-renderChannels();
-}catch(e){
-document.getElementById('tvList').innerHTML = '<p>Failed to load playlist. Check your link. Error: '+e.message+'</p>';
-}
-}
-
-function getCountryFromChannel(ch){
-let g = (ch.group||'').toLowerCase();
-let n = (ch.name||'').toLowerCase();
-if(g.includes('bangla')||g.includes('bangladesh')||g.includes('bd')||n.includes('jamuna')||n.includes('somoy')||n.includes('channel i')) return 'BD';
-if(g.includes('india')||g.includes('hindi')||n.includes('aaj tak')||n.includes('zee')) return 'IN';
-if(g.includes('pakistan')||g.includes('geo')||g.includes('ary')) return 'PK';
-if(g.includes('arab')||g.includes('saudi')||g.includes('al jazeera')) return 'SA';
-if(g.includes('sports')||g.includes('sport')) return currentCountry;
-if(g.includes('news')) return currentCountry;
-if(g.includes('movie')) return currentCountry;
-return currentCountry;
-}
-
-function renderChannels(){
-let q = document.getElementById('searchInput').value.toLowerCase();
-let list = allChannels.filter(ch => {
-let cc = getCountryFromChannel(ch);
-if(q) return ch.name.toLowerCase().includes(q);
-return cc === currentCountry || ch.group.toLowerCase().includes('bangla') && currentCountry==='BD';
-});
-if(list.length===0) list = allChannels.slice(0,60);
-let h = '';
-list.slice(0,100).forEach((ch, idx)=>{
-let logo = ch.logo || 'https://via.placeholder.com/50';
-h += '<div class="ch" onclick="playChannel(\''+encodeURIComponent(ch.name)+'\',\''+encodeURIComponent(ch.url)+'\')"><img src="'+logo+'" onerror="this.src=\'https://via.placeholder.com/50\'"><p>'+ch.name+'</p><p style="color:#888">'+(ch.group||'')+'</p></div>';
-});
-document.getElementById('tvList').innerHTML = h;
-}
-
-function filterChannels(){ renderChannels(); }
-
-function playChannel(nameEnc, urlEnc){
-let name = decodeURIComponent(nameEnc);
-let url = decodeURIComponent(urlEnc);
-let t = LANG[currentLang] || LANG.en;
-document.getElementById('nowPlaying').innerText = t.playing + ': ' + name;
-document.getElementById('playerStatus').innerText = name + ' - Playing inside website';
-let v = document.getElementById('mainPlayer');
-if(window.Hls && Hls.isSupported() && url.includes('.m3u8')){
-let hls = new Hls();
-hls.loadSource(url);
-hls.attachMedia(v);
-hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ v.play().catch(()=>{}); });
-hls.on(Hls.Events.ERROR, (e,d)=>{ if(d.fatal) document.getElementById('playerStatus').innerText = 'This channel is offline in your area. Try another channel.'; });
-} else {
-v.src = url;
-v.play().catch(()=>{ document.getElementById('playerStatus').innerText = 'This channel needs Bangladesh network. Try another.'; });
-}
-window.scrollTo({top:0, behavior:'smooth'});
-}
-
-// Weather - simple
-async function getWeather(lat, lon, name){
-document.getElementById('weatherResult').innerHTML = 'Loading...';
-try{
-let r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto');
-let d = await r.json();
-let c = d.current;
-let cond = c.weather_code==0?'☀️ Clear':c.weather_code<=3?'⛅ Cloudy':c.weather_code<=65?'🌧️ Rain':'🌦️ Weather';
-document.getElementById('weatherResult').innerHTML =
-'<h3>'+name+'</h3>'+
-'<p style="font-size:28px">'+c.temperature_2m+'°C - '+cond+'</p>'+
-'<p>Feels Like: '+c.apparent_temperature+'°C</p>'+
-'<p>Humidity: '+c.relative_humidity_2m+'%</p>'+
-'<p>Wind: '+c.wind_speed_10m+' km/h</p>'+
-'<p>Rain: '+c.precipitation+' mm</p>';
-}catch(e){ document.getElementById('weatherResult').innerHTML = 'Failed'; }
-}
-async function searchWeather(){
-let q = document.getElementById('cityInput').value.trim();
-if(!q) return;
-let r = await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&format=json');
-let d = await r.json();
-if(d.results && d.results.length){ getWeather(d.results[0].latitude, d.results[0].longitude, d.results[0].name); }
-}
-function myLocationWeather(){ navigator.geolocation.getCurrentPosition(p=>{ getWeather(p.coords.latitude, p.coords.longitude, 'Your Location'); }); }
-
-// Auto detect country - silently, no message like "you are Bengali"
-fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-if(d.country_code && countryName[d.country_code]){ setCountry(d.country_code, null); }
-}).catch(()=>{});
-
-applyLang('BD');
-setCountry('BD', null);
-loadM3U();
-// ===== NEWS =====
-let allNews = [];
-let shownCount = 10;
-let currentCat = 'all';
-let currentNewsCountry = 'BD';
-function setNewsCountry(c, btn){
-  currentNewsCountry = c;
-  document.getElementById('newsCountry').innerText = c === 'BD' ? 'Bangladesh' : 'World';
-  // বাটনের রঙ ঠিক করো
-  btn.parentElement.querySelectorAll('button').forEach(b=>b.style.background='#333');
-  if(btn) btn.style.background='#ff4757';
-  loadNews(currentCat, null);
-  }
-
-async function loadNews(cat, btn){
-  currentCat = cat;
-  shownCount = 10;
-
-  // ১. বাটনের রঙ বদলাও
-  document.querySelectorAll('.catBtn').forEach(b => { b.style.background = '#333'; });
-  if(btn) btn.style.background = '#ff4757';
-
-  let box = document.getElementById('newsText');
-  box.innerHTML = 'Loading...';
-  document.getElementById('loadMoreBtn').style.display = 'none';
-
-  // ২. দেশ + ক্যাটাগরি অনুযায়ী আলাদা আলাদা RSS
-  let feeds = {};
-  if(currentNewsCountry === 'BD'){
-    feeds = {
-      all: 'https://www.bbc.com/bengali/index.xml',
-      national: 'https://www.prothomalo.com/bangladesh/feed',
-      sports: 'https://www.prothomalo.com/sports/feed',
-      entertainment: 'https://www.prothomalo.com/entertainment/feed',
-      technology: 'https://www.prothomalo.com/technology/feed',
-      world: 'https://www.bbc.com/bengali/index.xml'
-    };
-  } else {
-    feeds = {
-      all: 'https://feeds.bbci.co.uk/news/world/rss.xml',
-      national: 'https://feeds.bbci.co.uk/news/world/rss.xml',
-      sports: 'https://feeds.bbci.co.uk/sport/rss.xml',
-      entertainment: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',
-      technology: 'https://feeds.bbci.co.uk/news/technology/rss.xml',
-      world: 'https://feeds.bbci.co.uk/news/world/rss.xml'
-    };
-  }
-
-  let rss = feeds[cat] || feeds.all;
-  let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
-
-  try{
-    let r = await fetch(url);
-    let d = await r.json();
-    allNews = d.items || [];
-    renderNews();
-  }catch(e){ box.innerHTML = 'খবর লোড হয়নি'; }
-}
-
-function renderNews(){
-  let box = document.getElementById('newsText');
-  let show = allNews.slice(0, shownCount);
-  let html = '';
-  show.forEach((n,i)=>{
-    let img = n.thumbnail || n.enclosure?.link || '';
-    html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
-      ${img ? `<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">` : ''}
-      <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
-    </div>`;
-  });
-  box.innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
-  // আরো খবর থাকলে বাটন দেখাও
-  document.getElementById('loadMoreBtn').style.display = allNews.length > shownCount ? 'inline-block' : 'none';
-}
-
-function showMoreNews(){
-  shownCount += 10;
-  renderNews();
-}
-
-async function loadNewsFallback(cat){
-  let box = document.getElementById('newsText');
-  try{
-    let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.prothomalo.com/feed');
-    let r = await fetch(url);
-    let d = await r.json();
-    allNews = d.items || [];
-    let html = '';
-    allNews.forEach((n,i)=>{
-      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer"><div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div></div>`;
-    });
-    box.innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
-  }catch(e){ box.innerHTML = 'খবর লোড হয়নি'; }
-}
-function openNews(i){
-  let n = allNews[i];
-  document.getElementById('newsText').style.display='none';
-  document.getElementById('newsDetail').style.display='block';
-  document.getElementById('detailTitle').innerText = n.title;
-  document.getElementById('detailDate').innerText = n.pubDate;
-  document.getElementById('detailImg').src = n.thumbnail || '';
-  document.getElementById('detailImg').style.display = n.thumbnail ? 'block' : 'none';
-  document.getElementById('detailFull').innerHTML = n.description + `<br><br><a href="${n.link}" target="_blank" style="color:#ff4757">মূল খবর পড়ুন →</a>`;
-}
-function backToNews(){
-  document.getElementById('newsDetail').style.display='none';
-  document.getElementById('newsText').style.display='block';
-}
-// প্রথমবার সব খবর লোড করো
-loadNews('all');
+const LANG={en:{country:'Country',tv:'Live TV',islamic:'Islamic',movies:'Movies',news:'News',weather:'Weather',search:'Search channel...',select:'Select a channel to play',playing:'Now Playing'},bn:{country:'দেশ',tv:'লাইভ টিভি',islamic:'ইসলামিক',movies:'নাটক / মুভি',news:'খবর',weather:'আবহাওয়া',search:'চ্যানেল খুঁজুন...',select:'চালাতে চ্যানেল সিলেক্ট করুন',playing:'এখন চলছে'},hi:{country:'देश',tv:'लाइव टीवी',islamic:'इस्लामिक',movies:'फिल्में',news:'समाचार',weather:'मौसम',search:'चैनल खोजें...',select:'चलाने के लिए चैनल चुनें',playing:'अभी चल रहा है'},ar:{country:'الدولة',tv:'تلفزيون مباشر',islamic:'إسلامي',movies:'أفلام',news:'أخبار',weather:'الطقس',search:'ابحث عن قناة...',select:'اختر قناة للتشغيل',playing:'يتم التشغيل الآن'},de:{country:'Land',tv:'Live TV',islamic:'Islamisch',movies:'Filme',news:'Nachrichten',weather:'Wetter',search:'Kanal suchen...',select:'Kanal zum Abspielen wählen',playing:'Jetzt läuft'},fr:{country:'Pays',tv:'TV en direct',islamic:'Islamique',movies:'Films',news:'Nouvelles',weather:'Météo',search:'Rechercher une chaîne...',select:'Sélectionnez une chaîne',playing:'En cours'}};
+const countryLang={BD:'bn',IN:'hi',PK:'en',SA:'ar',AE:'ar',QA:'ar',US:'en',GB:'en',CA:'en',AU:'en',DE:'de',FR:'fr',MY:'en',ID:'en',TR:'en',NP:'en',LK:'en'};
+const countryName={BD:'Bangladesh',IN:'India',PK:'Pakistan',SA:'Saudi Arabia',AE:'UAE',QA:'Qatar',US:'USA',GB:'UK',CA:'Canada',AU:'Australia',DE:'Germany',FR:'France',MY:'Malaysia',ID:'Indonesia',TR:'Turkey',NP:'Nepal',LK:'Sri Lanka'};
+const flagMap={BD:'🇧🇩',IN:'🇮🇳',PK:'🇵🇰',SA:'🇸🇦',AE:'🇦🇪',QA:'🇶🇦',US:'🇺🇸',GB:'🇬🇧',CA:'🇨🇦',AU:'🇦🇺',DE:'🇩🇪',FR:'🇫🇷',MY:'🇲🇾',ID:'🇮🇩',TR:'🇹🇷',NP:'🇳🇵',LK:'🇱🇰'};
+let currentLang='en',currentCountry='BD',currentNewsCountry='BD',allChannels=[],allNews=[],shownCount=10,currentCat='all';
+function applyLang(code){let lang=countryLang[code]||'en';currentLang=lang;let t=LANG[lang]||LANG.en;document.getElementById('labelCountry').innerText=t.country;document.getElementById('btnTV').innerText=t.tv;document.getElementById('btnIslamic').innerText=t.islamic;document.getElementById('btnDrama').innerText=t.movies;document.getElementById('btnNews').innerText=t.news;document.getElementById('btnWeather').innerText=t.weather;document.getElementById('searchInput').placeholder=t.search;document.getElementById('dramaTitle').innerText=t.movies;document.getElementById('headerSub').innerText=countryName[code]||'World';document.getElementById('myCountry').innerText=countryName[code]||'World';document.getElementById('headerFlag').innerText=flagMap[code]||'🌍';}
+function setCountry(code,el){currentCountry=code;applyLang(code);document.querySelectorAll('.flags span').forEach(s=>s.classList.remove('active'));if(el)el.classList.add('active');let sel=document.getElementById('countrySelect');if(sel)sel.value=code;renderChannels();currentNewsCountry=(code==='BD')?'BD':'World';document.getElementById('newsCountry').innerText=(code==='BD')?'Bangladesh':'World';loadNews(currentCat,null);}
+function setNewsCountry(c,btn){currentNewsCountry=c;document.getElementById('newsCountry').innerText=c==='BD'?'Bangladesh':'World';if(btn){document.querySelectorAll('#newsCountryBar button').forEach(b=>b.style.background='#333');btn.style.background='#ff4757';}loadNews(currentCat,null);}
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');localStorage.setItem('lastTab',id);}
+const M3U_URL='https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u';
+async function loadM3U(){try{document.getElementById('tvList').innerHTML='<p>Loading channels...</p>';let res=await fetch(M3U_URL);if(!res.ok)throw new Error('Playlist not found');let text=await res.text();let lines=text.split('\n');let cur=null;allChannels=[];for(let i=0;i<lines.length;i++){let line=lines[i].trim();if(line.startsWith('#EXTINF')){let group=(line.match(/group-title="([^"]*)"/)||[,''])[1];let logo=(line.match(/tvg-logo="([^"]*)"/)||[,''])[1];let name=line.split(',').pop().trim();cur={name:name,group:group,logo:logo};}else if(line.startsWith('http')&&cur){cur.url=line;allChannels.push(cur);cur=null;}}if(allChannels.length===0)throw new Error('Empty playlist');renderChannels();}catch(e){document.getElementById('tvList').innerHTML='<p>Playlist লোড হয়নি।<br><button onclick="loadM3U()" style="padding:10px 20px;background:#e50914;color:#fff;border:0;border-radius:8px;margin-top:10px">আবার চেষ্টা করো 🔄</button><br><small>'+e.message+'</small></p>';}}
+function getCountryFromChannel(ch){let g=(ch.group||'').toLowerCase();let n=(ch.name||'').toLowerCase();if(g.includes('bangla')||g.includes('bangladesh')||g.includes('bd')||n.includes('jamuna')||n.includes('somoy')||n.includes('channel i'))return'BD';if(g.includes('india')||g.includes('hindi')||n.includes('aaj tak')||n.includes('zee'))return'IN';if(g.includes('pakistan')||g.includes('geo')||g.includes('ary'))return'PK';if(g.includes('arab')||g.includes('saudi')||g.includes('al jazeera'))return'SA';return currentCountry;}
+function renderChannels(){let q=document.getElementById('searchInput').value.toLowerCase();let list=allChannels.filter(ch=>{if(q)return ch.name.toLowerCase().includes(q);if(currentCountry==='ALL')return true;let cc=getCountryFromChannel(ch);return cc===currentCountry;});if(list.length===0)list=allChannels.slice(0,60);let h='';list.slice(0,100).forEach(ch=>{let logo=ch.logo||'https://via.placeholder.com/50';h+='<div class="ch" onclick="playChannel(\''+encodeURIComponent(ch.name)+'\',\''+encodeURIComponent(ch.url)+'\')"><img src="'+logo+'" onerror="this.src=\'https://via.placeholder.com/50\'"><p>'+ch.name+'</p><p style="color:#888">'+(ch.group||'')+'</p></div>';});document.getElementById('tvList').innerHTML=h||'<p>No channels found</p>';}
+function filterChannels(){renderChannels();}
+function playChannel(nameEnc,urlEnc){let name=decodeURIComponent(nameEnc);let url=decodeURIComponent(urlEnc);let t=LANG[currentLang]||LANG.en;document.getElementById('nowPlaying').innerText=t.playing+': '+name;document.getElementById('playerStatus').innerText=name+' - Playing inside website';let v=document.getElementById('mainPlayer');if(window.Hls&&Hls.isSupported()&&url.includes('.m3u8')){let hls=new Hls();hls.loadSource(url);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{});});hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)document.getElementById('playerStatus').innerText='This channel is offline in your area. Try another channel.';});}else{v.src=url;v.play().catch(()=>{document.getElementById('playerStatus').innerText='This channel needs Bangladesh network. Try another.';});}window.scrollTo({top:0,behavior:'smooth'});}
+async function getWeather(lat,lon,name){document.getElementById('weatherResult').innerHTML='Loading...';try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto');let d=await r.json();let c=d.current;let cond=c.weather_code==0?'☀️ Clear':c.weather_code<=3?'⛅ Cloudy':c.weather_code<=65?'🌧️ Rain':'🌦️ Weather';document.getElementById('weatherResult').innerHTML='<h3>'+name+'</h3>'+'<p style="font-size:28px">'+c.temperature_2m+'°C - '+cond+'</p>'+'<p>Feels Like: '+c.apparent_temperature+'°C</p>'+'<p>Humidity: '+c.relative_humidity_2m+'%</p>'+'<p>Wind: '+c.wind_speed_10m+' km/h</p>'+'<p>Rain: '+c.precipitation+' mm</p>';}catch(e){document.getElementById('weatherResult').innerHTML='Failed';}}
+async function searchWeather(){let q=document.getElementById('cityInput').value.trim();if(!q)return;let r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&format=json');let d=await r.json();if(d.results&&d.results.length){getWeather(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}}
+function myLocationWeather(){navigator.geolocation.getCurrentPosition(p=>{getWeather(p.coords.latitude,p.coords.longitude,'Your Location');});}
+async function loadNews(cat,btn){if(cat)currentCat=cat;shownCount=10;document.querySelectorAll('.catBtn').forEach(b=>{b.style.background='#333';});if(btn)btn.style.background='#ff4757';else{document.querySelectorAll('.catBtn').forEach(b=>{if(b.textContent.trim()==='সব'&&currentCat==='all')b.style.background='#ff4757';});}let box=document.getElementById('newsText');if(!box)return;box.innerHTML='Loading...';let lm=document.getElementById('loadMoreBtn');if(lm)lm.style.display='none';let feeds={};if(currentNewsCountry==='BD'){feeds={all:'https://www.bbc.com/bengali/index.xml',national:'https://www.prothomalo.com/bangladesh/feed',sports:'https://www.prothomalo.com/sports/feed',entertainment:'https://www.prothomalo.com/entertainment/feed',technology:'https://www.prothomalo.com/technology/feed',world:'https://www.bbc.com/bengali/index.xml'};}else{feeds={all:'https://feeds.bbci.co.uk/news/world/rss.xml',national:'https://feeds.bbci.co.uk/news/world/rss.xml',sports:'https://feeds.bbci.co.uk/sport/rss.xml',entertainment:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',technology:'https://feeds.bbci.co.uk/news/technology/rss.xml',world:'https://feeds.bbci.co.uk/news/world/rss.xml'};}let rss=feeds[currentCat]||feeds.all;let url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);try{let r=await fetch(url);let d=await r.json();allNews=d.items||[];renderNews();}catch(e){box.innerHTML='খবর লোড হয়নি, আবার চেষ্টা করো';}}
+function renderNews(){let box=document.getElementById('newsText');let show=allNews.slice(0,shownCount);let html='';show.forEach((n,i)=>{let img=n.thumbnail||n.enclosure?.link||'';html+=`<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">${img?`<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">`:''}<div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div></div>`;});box.innerHTML=html||'কোনো খবর পাওয়া যায়নি';document.getElementById('loadMoreBtn').style.display=allNews.length>shownCount?'inline-block':'none';}
+function showMoreNews(){shownCount+=10;renderNews();}
+function openNews(i){let n=allNews[i];if(!n)return;document.getElementById('newsText').style.display='none';document.getElementById('loadMoreBtn').style.display='none';document.getElementById('newsDetail').style.display='block';document.getElementById('detailTitle').innerText=n.title;document.getElementById('detailDate').innerText=n.pubDate;document.getElementById('detailImg').src=n.thumbnail||'';document.getElementById('detailImg').style.display=n.thumbnail?'block':'none';document.getElementById('detailFull').innerHTML=n.description+`<br><br><a href="${n.link}" target="_blank" style="color:#ff4757">মূল খবর পড়ুন →</a>`;}
+function backToNews(){document.getElementById('newsDetail').style.display='none';document.getElementById('newsText').style.display='block';renderNews();}
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
+applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
 </script>
 </body>
 </html>
