@@ -73,6 +73,7 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <button onclick="loadNews('world',this)" class="catBtn" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
 </div>
 <div id="newsText" style="padding:10px 0">Loading news...</div>
+  <button id="loadMoreBtn2" onclick="showMoreNews2()" style="display:block;width:100%;background:#ff4757;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;margin:15px 0;cursor:pointer">আরো খবর দেখুন ↓</button>
 <div style="text-align:center;padding:15px"><button id="loadMoreBtn" onclick="showMoreNews()" style="padding:10px 25px;border-radius:20px;border:0;background:#ff4757;color:#fff;display:none">আরো খবর দেখুন ↓</button></div>
 <div id="newsDetail" style="display:none;padding:15px">
   <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
@@ -235,7 +236,15 @@ function backToNews(){
   document.getElementById('newsText').style.display='block';
   renderNews();
   }
-  
+function showMoreNews2(){
+  shownCount += 10;
+  renderNews();
+  let b2 = document.getElementById('loadMoreBtn2');
+  if(b2) b2.style.display = 'block';
+  if(allNews.length <= shownCount){
+    b2.innerText = 'আর খবর নাই - অন্য ক্যাটাগরি দেখো';
+  }
+  }
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
 applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
 </script>
