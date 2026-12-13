@@ -297,7 +297,7 @@ loadM3U();
 let allNews = [];
 async function loadNews(){
 let feeds = [];
-if(currentCountry==='BD') feeds = ['https://www.prothomalo.com/feed','https://www.bdnews24.com/rss','https://www.jamuna.tv/rss.xml'];
+if(currentCountry==='BD') feeds = ['https://news.google.com/rss/search?q=Bangladesh&hl=bn&gl=BD&ceid=BD:bn','https://feeds.bbci.co.uk/bengali/rss.xml','https://news.google.com/rss/search?q=বাংলাদেশ&hl=bn&gl=BD&ceid=BD:bn'];
 else if(currentCountry==='IN') feeds = ['https://timesofindia.indiatimes.com/rssfeedstopstories.cms','https://feeds.bbci.co.uk/news/world/rss.xml'];
 else feeds = ['https://feeds.bbci.co.uk/news/world/rss.xml','https://www.aljazeera.com/xml/rss/all.xml'];
 
@@ -321,20 +321,47 @@ h += '<div onclick="openNews('+i+')" style="background:#222;padding:12px;border-
 + '<p style="color:#ffcc00;font-size:13px;margin-top:8px">Full News পড়ুন →</p>'
 + '</div>';
 });
+if(allNews.length===0){
+document.getElementById('newsText').innerHTML = 'News পাওয়া যাচ্ছে না। <button onclick="loadNews()" style="background:#e50914;color:#fff;border:0;padding:8px 12px;border-radius:6px">আবার চেষ্টা করুন</button>';
+return;
+}
 document.getElementById('newsText').innerHTML = h;
 }
 
-function openNews(i){
+async function openNews(i){
 let it = allNews[i];
 document.getElementById('newsText').style.display = 'none';
 document.getElementById('newsDetail').style.display = 'block';
 document.getElementById('detailTitle').innerText = it.title;
 document.getElementById('detailDate').innerText = it.pubDate;
-document.getElementById('detailFull').innerText = (it.description||'').replace(/<[^>]*>/g,'') + '\n\n' + (it.content||'').replace(/<[^>]*>/g,'');
+document.getElementById('detailFull').innerText = 'Full news লোড হচ্ছে... একটু অপেক্ষা করুন...';
+
 let img = it.thumbnail || it.enclosure?.link || '';
 if(img){ document.getElementById('detailImg').src = img; document.getElementById('detailImg').style.display='block'; }
 else document.getElementById('detailImg').style.display='none';
 window.scrollTo(0,0);
+
+// ১. প্রথমে RSS-এ যা আছে তা দেখাও
+let shortText = (it.description||'').replace(/<[^>]*>/g,'') + '\n\n' + (it.content||'').replace(/<[^>]*>/g,'');
+if(shortText.length > 300){
+document.getElementById('detailFull').innerText = shortText;
+return;
+}
+
+// ২. ছোট হলে আসল সাইট থেকে ফুল খবর আনো
+try{
+let fullUrl = 'https://r.jina.ai/' + it.link;
+let r = await fetch(fullUrl);
+let txt = await r.text();
+txt = txt.replace(/\[.*?\]\(.*?\)/g,'').slice(0,8000);
+if(txt.length > 500){
+document.getElementById('detailFull').innerText = txt;
+}else{
+document.getElementById('detailFull').innerText = shortText + '\n\n[পুরো খবর পড়তে নিচের লিংকে যান]';
+}
+}catch(e){
+document.getElementById('detailFull').innerText = shortText;
+}
 }
 
 function backToNews(){
