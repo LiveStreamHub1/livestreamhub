@@ -172,7 +172,7 @@ loadNews();
 }
 
 function show(id, btn){
-localStorage.setItem('lastTab', tab);
+
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
