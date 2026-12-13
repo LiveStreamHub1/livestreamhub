@@ -237,13 +237,41 @@ function backToNews(){
   renderNews();
   }
 function showMoreNews2(){
-  shownCount += 10;
-  renderNews();
-  let b2 = document.getElementById('loadMoreBtn2');
-  if(b2) b2.style.display = 'block';
-  if(allNews.length <= shownCount){
-    b2.innerText = 'আর খবর নাই - অন্য ক্যাটাগরি দেখো';
+  // যদি এই ক্যাটাগরিতে আরো খবর থাকে, ওইগুলো দেখাও
+  if(allNews.length > shownCount){
+    shownCount += 10;
+    renderNews();
+    let b2 = document.getElementById('loadMoreBtn2');
+    if(b2) b2.style.display = 'block';
+    return;
   }
+  // খবর শেষ - অন্য ফিড থেকে আরো খবর আনো
+  let b2 = document.getElementById('loadMoreBtn2');
+  if(b2) b2.innerText = '⏳ আরো খবর আনছি...';
+  
+  // ২য় ফিড থেকে আনো - BBC + Prothom Alo একসাথে
+  let extraFeed = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.prothomalo.com/feed');
+  fetch(extraFeed)
+  .then(r => r.json())
+  .then(d => {
+    if(d.items && d.items.length > 0){
+      // পুরানোগুলোর সাথে নতুনগুলো যোগ করো, ডাবল বাদ দাও
+      let oldTitles = allNews.map(n => n.title);
+      let newItems = d.items.filter(n => !oldTitles.includes(n.title));
+      allNews = allNews.concat(newItems);
+      shownCount += 10;
+      renderNews();
+      if(b2){
+        b2.style.display = 'block';
+        b2.innerText = 'আরো খবর দেখুন ↓ (' + newItems.length + ' টি নতুন আসছে)';
+      }
+    } else {
+      if(b2) b2.innerText = 'আর খবর নাই - অন্য ক্যাটাগরি দেখো';
+    }
+  })
+  .catch(() => {
+    if(b2) b2.innerText = 'আর খবর নাই - অন্য ক্যাটাগরি দেখো';
+  });
   }
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
 applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
