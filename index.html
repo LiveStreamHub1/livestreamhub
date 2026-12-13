@@ -121,6 +121,7 @@ let currentNewsLink = '';
 
 function openNews(i){
   let n = allNews[i]; if(!n) return;
+    currentNewsIndex = i;
   currentNewsLink = n.link;
   document.getElementById('newsText').style.display='none';
   document.getElementById('loadMoreBtn').style.display='none';
@@ -209,6 +210,28 @@ function backToNews(){
   document.getElementById('detailFull').style.display='block';
   document.getElementById('newsText').style.display='block';
   renderNews();
+  }
+  let currentNewsIndex = 0;
+
+function nextNews(){
+  if(currentNewsIndex < allNews.length - 1){
+    currentNewsIndex++;
+    openNews(currentNewsIndex);
+  } else {
+    // লিস্ট শেষ, আরো খবর আনো
+    showMoreNews();
+    if(currentNewsIndex < allNews.length - 1){
+      currentNewsIndex++;
+      openNews(currentNewsIndex);
+    }
+  }
+}
+
+function prevNews(){
+  if(currentNewsIndex > 0){
+    currentNewsIndex--;
+    openNews(currentNewsIndex);
+  }
   }
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
 applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
