@@ -313,19 +313,49 @@ setCountry('BD', null);
 loadM3U();
 // ===== NEWS =====
 let allNews = [];
-async function loadNews(cat){
+let shownCount = 10;
+let currentCat = 'all';
+let currentCountry = 'BD'; // BD বা World
+
+function setCountry(c, btn){
+  currentCountry = c;
+  document.getElementById('newsCountry').innerText = c === 'BD' ? 'Bangladesh' : 'World';
+  loadNews(currentCat, null);
+}
+
+async function loadNews(cat, btn){
+  currentCat = cat;
+  shownCount = 10;
+
+  // ১. বাটনের রঙ বদলাও
+  document.querySelectorAll('.catBtn').forEach(b => { b.style.background = '#333'; });
+  if(btn) btn.style.background = '#ff4757';
+
   let box = document.getElementById('newsText');
   box.innerHTML = 'Loading...';
+  document.getElementById('loadMoreBtn').style.display = 'none';
 
-  // ক্যাটাগরি অনুযায়ী আসল RSS - যেটা সবসময় চলে
-  let feeds = {
-    all: 'https://www.bbc.com/bengali/index.xml',
-    national: 'https://www.bbc.com/bengali/index.xml',
-    sports: 'https://www.prothomalo.com/sports/feed',
-    entertainment: 'https://www.prothomalo.com/entertainment/feed',
-    technology: 'https://www.prothomalo.com/technology/feed',
-    world: 'https://www.bbc.com/bengali/index.xml'
-  };
+  // ২. দেশ + ক্যাটাগরি অনুযায়ী আলাদা আলাদা RSS
+  let feeds = {};
+  if(currentCountry === 'BD'){
+    feeds = {
+      all: 'https://www.bbc.com/bengali/index.xml',
+      national: 'https://www.prothomalo.com/bangladesh/feed',
+      sports: 'https://www.prothomalo.com/sports/feed',
+      entertainment: 'https://www.prothomalo.com/entertainment/feed',
+      technology: 'https://www.prothomalo.com/technology/feed',
+      world: 'https://www.bbc.com/bengali/index.xml'
+    };
+  } else {
+    feeds = {
+      all: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+      national: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+      sports: 'https://feeds.bbci.co.uk/sport/rss.xml',
+      entertainment: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',
+      technology: 'https://feeds.bbci.co.uk/news/technology/rss.xml',
+      world: 'https://feeds.bbci.co.uk/news/world/rss.xml'
+    };
+  }
 
   let rss = feeds[cat] || feeds.all;
   let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
@@ -334,25 +364,29 @@ async function loadNews(cat){
     let r = await fetch(url);
     let d = await r.json();
     allNews = d.items || [];
-    if(allNews.length === 0) throw new Error('empty');
+    renderNews();
+  }catch(e){ box.innerHTML = 'খবর লোড হয়নি'; }
+}
 
-    let html = '';
-    allNews.forEach((n,i)=>{
-      let img = n.thumbnail || n.enclosure?.link || '';
-      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
-        ${img ? `<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">` : ''}
-        <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
-      </div>`;
-    });
-    box.innerHTML = html;
-  }catch(e){
-    // যদি BBC না চলে, তাহলে Prothom Alo দিয়ে চেষ্টা করো
-    if(rss.includes('bbc')){
-      loadNewsFallback(cat);
-    } else {
-      box.innerHTML = 'খবর লোড হয়নি, একটু পর আবার চেষ্টা করো';
-    }
-  }
+function renderNews(){
+  let box = document.getElementById('newsText');
+  let show = allNews.slice(0, shownCount);
+  let html = '';
+  show.forEach((n,i)=>{
+    let img = n.thumbnail || n.enclosure?.link || '';
+    html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
+      ${img ? `<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">` : ''}
+      <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
+    </div>`;
+  });
+  box.innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
+  // আরো খবর থাকলে বাটন দেখাও
+  document.getElementById('loadMoreBtn').style.display = allNews.length > shownCount ? 'inline-block' : 'none';
+}
+
+function showMoreNews(){
+  shownCount += 10;
+  renderNews();
 }
 
 async function loadNewsFallback(cat){
