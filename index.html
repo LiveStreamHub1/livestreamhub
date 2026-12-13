@@ -84,7 +84,7 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 </div>
 </div>
 
-<section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels from BDIX-IPTV...</p></div></section>
+<section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels from...</p></div></section>
 
 <section id="islamic">
 <div class="card"><h3>🕋 Makkah Live</h3>
@@ -97,30 +97,45 @@ Country: <b id="myCountry">Bangladesh</b><br><br>
 </div>
 </section>
 
-<section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your M3U playlist will appear here in Movies group.</p></div></section>
-<section id="news"><div class="card"><h3><span id="newsCountry">World</span> News</h3><div id="newsText">
-  
-  <div id="newsDetail" style="display:none;padding:15px">
-  <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
-  <h2 id="detailTitle" style="margin-top:15px"></h2>
-  <p id="detailDate" style="color:#aaa;font-size:13px"></p>
-  <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
-  <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
+<section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your playlist will appear here in Movies group.</p></div></section>
+<section id="news">
+  <div class="card">
+    <h3><span id="newsCountry">World</span> News</h3>
+
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:5px 0">
+      <button onclick="loadNews('all')" style="padding:8px 15px;border-radius:20px;border:0;background:#ff4757;color:#fff">সব</button>
+      <button onclick="loadNews('national')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">জাতীয়</button>
+      <button onclick="loadNews('sports')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">খেলা</button>
+      <button onclick="loadNews('entertainment')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">বিনোদন</button>
+      <button onclick="loadNews('technology')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">প্রযুক্তি</button>
+      <button onclick="loadNews('world')" style="padding:8px 15px;border-radius:20px;border:0;background:#333;color:#fff">আন্তর্জাতিক</button>
+    </div>
+
+    <div id="newsText" style="padding:10px 0">Loading news...</div>
+
+    <div id="newsDetail" style="display:none;padding:15px">
+      <button onclick="backToNews()" style="background:#333;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer">← Back to News</button>
+      <h2 id="detailTitle" style="margin-top:15px"></h2>
+      <p id="detailDate" style="color:#aaa;font-size:13px"></p>
+      <img id="detailImg" style="width:100%;border-radius:10px;margin:10px 0;display:none">
+      <p id="detailFull" style="line-height:1.8;font-size:16px;color:#ddd"></p>
+    </div>
+
+    <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px">
+      <h3>🇧🇩 Bangladesh News</h3>
+      <a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br>
+      <a href="https://www.bdnews24.com" target="_blank" style="color:#ffcc00">BDNews24 →</a><br>
+      <a href="https://www.jamuna.tv" target="_blank" style="color:#ffcc00">Jamuna TV →</a>
+    </div>
+
+    <div style="background:#222;padding:12px;border-radius:10px;margin-top:10px">
+      <h3>🌍 World News</h3>
+      <a href="https://www.bbc.com/news" target="_blank" style="color:#ffcc00">BBC News →</a><br>
+      <a href="https://www.aljazeera.com" target="_blank" style="color:#ffcc00">Al Jazeera →</a>
+    </div>
+
   </div>
-  
-  <div style="background:#222;padding:12px;border-radius:10px;margin-bottom:10px">
-    <h3>🇧🇩 Bangladesh News</h3>
-    <a href="https://www.prothomalo.com" target="_blank" style="color:#ffcc00">Prothom Alo →</a><br>
-    <a href="https://www.bdnews24.com" target="_blank" style="color:#ffcc00">BDNews24 →</a><br>
-    <a href="https://www.jamuna.tv" target="_blank" style="color:#ffcc00">Jamuna TV →</a>
-  </div>
-  <div style="background:#222;padding:12px;border-radius:10px;margin-bottom:10px">
-    <h3>🌍 World News</h3>
-    <a href="https://www.bbc.com/news" target="_blank" style="color:#ffcc00">BBC News →</a><br>
-    <a href="https://www.aljazeera.com" target="_blank" style="color:#ffcc00">Al Jazeera →</a>
-  </div>
-  <iframe src="https://www.bbc.com/news" style="width:100%;height:500px;border:0;border-radius:10px;background:#fff"></iframe>
-</div></div></section>
+</section>
 <section id="weather"><div class="card"><h3>Weather</h3><input id="cityInput" placeholder="Enter city - e.g. Dhaka"><button class="small" onclick="searchWeather()">Search</button><button class="small" style="background:#333" onclick="myLocationWeather()">My Location Weather</button><div id="weatherResult" style="margin-top:10px"></div></div></section>
 
 <footer style="text-align:center;padding:15px;color:#888;font-size:13px" id="footerText">© 2026 LiveStreamHub</footer>
@@ -296,81 +311,42 @@ setCountry('BD', null);
 loadM3U();
 // ===== NEWS =====
 let allNews = [];
-async function loadNews(){
-let feeds = [];
-if(currentCountry==='BD') feeds = ['https://news.google.com/rss/search?q=Bangladesh&hl=bn&gl=BD&ceid=BD:bn','https://feeds.bbci.co.uk/bengali/rss.xml','https://news.google.com/rss/search?q=বাংলাদেশ&hl=bn&gl=BD&ceid=BD:bn'];
-else if(currentCountry==='IN') feeds = ['https://timesofindia.indiatimes.com/rssfeedstopstories.cms','https://feeds.bbci.co.uk/news/world/rss.xml'];
-else feeds = ['https://feeds.bbci.co.uk/news/world/rss.xml','https://www.aljazeera.com/xml/rss/all.xml'];
-
-document.getElementById('newsText').innerHTML = 'Loading news...';
-allNews = [];
-for(let rss of feeds){
-try{
-let r = await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
-let d = await r.json();
-allNews = allNews.concat(d.items || []);
-}catch(e){}
+async function loadNews(cat){
+  document.getElementById('newsText').innerHTML = 'Loading...';
+  // ক্যাটাগরি অনুযায়ী Google News RSS
+  let q = cat==='all' ? 'Bangladesh' : cat==='national' ? 'Bangladesh national news' : cat==='sports' ? 'Bangladesh sports' : cat==='entertainment' ? 'Bangladesh entertainment' : cat==='technology' ? 'Bangladesh technology' : 'World news Bangladesh';
+  let rss = 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=bn&gl=BD&ceid=BD:bn';
+  let url = 'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+  try{
+    let r = await fetch(url);
+    let d = await r.json();
+    allNews = d.items || [];
+    let html = '';
+    allNews.forEach((n,i)=>{
+      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
+        <img src="${n.thumbnail || ''}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">
+        <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
+      </div>`;
+    });
+    document.getElementById('newsText').innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
+  }catch(e){ document.getElementById('newsText').innerHTML = 'খবর লোড হয়নি, আবার চেষ্টা করো'; }
 }
-let h = '';
-allNews.slice(0,30).forEach((it,i)=>{
-let desc = (it.description||'').replace(/<[^>]*>/g,'').slice(0,120);
-let img = it.thumbnail || it.enclosure?.link || '';
-h += '<div onclick="openNews('+i+')" style="background:#222;padding:12px;border-radius:10px;margin-bottom:12px;cursor:pointer">'
-+ (img ? '<img src="'+img+'" style="width:100%;height:160px;object-fit:cover;border-radius:8px" onerror="this.style.display=\'none\'">' : '')
-+ '<h4 style="margin:8px 0 6px">'+it.title+'</h4>'
-+ '<p style="color:#aaa;font-size:13px;margin:0">'+desc+'...</p>'
-+ '<p style="color:#ffcc00;font-size:13px;margin-top:8px">Full News পড়ুন →</p>'
-+ '</div>';
-});
-if(allNews.length===0){
-document.getElementById('newsText').innerHTML = 'News পাওয়া যাচ্ছে না। <button onclick="loadNews()" style="background:#e50914;color:#fff;border:0;padding:8px 12px;border-radius:6px">আবার চেষ্টা করুন</button>';
-return;
+function openNews(i){
+  let n = allNews[i];
+  document.getElementById('newsText').style.display='none';
+  document.getElementById('newsDetail').style.display='block';
+  document.getElementById('detailTitle').innerText = n.title;
+  document.getElementById('detailDate').innerText = n.pubDate;
+  document.getElementById('detailImg').src = n.thumbnail || '';
+  document.getElementById('detailImg').style.display = n.thumbnail ? 'block' : 'none';
+  document.getElementById('detailFull').innerHTML = n.description + `<br><br><a href="${n.link}" target="_blank" style="color:#ff4757">মূল খবর পড়ুন →</a>`;
 }
-document.getElementById('newsText').innerHTML = h;
-}
-
-async function openNews(i){
-let it = allNews[i];
-document.getElementById('newsText').style.display = 'none';
-document.getElementById('newsDetail').style.display = 'block';
-document.getElementById('detailTitle').innerText = it.title;
-document.getElementById('detailDate').innerText = it.pubDate;
-document.getElementById('detailFull').innerText = 'Full news লোড হচ্ছে... একটু অপেক্ষা করুন...';
-
-let img = it.thumbnail || it.enclosure?.link || '';
-if(img){ document.getElementById('detailImg').src = img; document.getElementById('detailImg').style.display='block'; }
-else document.getElementById('detailImg').style.display='none';
-window.scrollTo(0,0);
-
-// ১. প্রথমে RSS-এ যা আছে তা দেখাও
-let shortText = (it.description||'').replace(/<[^>]*>/g,'') + '\n\n' + (it.content||'').replace(/<[^>]*>/g,'');
-if(shortText.length > 300){
-document.getElementById('detailFull').innerText = shortText;
-return;
-}
-
-// ২. ছোট হলে আসল সাইট থেকে ফুল খবর আনো
-try{
-let fullUrl = 'https://r.jina.ai/' + it.link;
-let r = await fetch(fullUrl);
-let txt = await r.text();
-txt = txt.replace(/\[.*?\]\(.*?\)/g,'').slice(0,8000);
-if(txt.length > 500){
-document.getElementById('detailFull').innerText = txt;
-}else{
-document.getElementById('detailFull').innerText = shortText + '\n\n[পুরো খবর পড়তে নিচের লিংকে যান]';
-}
-}catch(e){
-document.getElementById('detailFull').innerText = shortText;
-}
-}
-let savedTab = localStorage.getItem('lastTab') || 'live';
-show(savedTab, null);
-  
 function backToNews(){
-document.getElementById('newsDetail').style.display = 'none';
-document.getElementById('newsText').style.display = 'block';
+  document.getElementById('newsDetail').style.display='none';
+  document.getElementById('newsText').style.display='block';
 }
+// প্রথমবার সব খবর লোড করো
+loadNews('all');
 </script>
 </body>
 </html>
