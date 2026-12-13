@@ -312,24 +312,60 @@ loadM3U();
 // ===== NEWS =====
 let allNews = [];
 async function loadNews(cat){
-  document.getElementById('newsText').innerHTML = 'Loading...';
-  // ক্যাটাগরি অনুযায়ী Google News RSS
-  let q = cat==='all' ? 'Bangladesh' : cat==='national' ? 'Bangladesh national news' : cat==='sports' ? 'Bangladesh sports' : cat==='entertainment' ? 'Bangladesh entertainment' : cat==='technology' ? 'Bangladesh technology' : 'World news Bangladesh';
-  let rss = 'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=bn&gl=BD&ceid=BD:bn';
-  let url = 'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+  let box = document.getElementById('newsText');
+  box.innerHTML = 'Loading...';
+
+  // ক্যাটাগরি অনুযায়ী আসল RSS - যেটা সবসময় চলে
+  let feeds = {
+    all: 'https://www.bbc.com/bengali/index.xml',
+    national: 'https://www.bbc.com/bengali/index.xml',
+    sports: 'https://www.prothomalo.com/sports/feed',
+    entertainment: 'https://www.prothomalo.com/entertainment/feed',
+    technology: 'https://www.prothomalo.com/technology/feed',
+    world: 'https://www.bbc.com/bengali/index.xml'
+  };
+
+  let rss = feeds[cat] || feeds.all;
+  let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
+
   try{
+    let r = await fetch(url);
+    let d = await r.json();
+    allNews = d.items || [];
+    if(allNews.length === 0) throw new Error('empty');
+
+    let html = '';
+    allNews.forEach((n,i)=>{
+      let img = n.thumbnail || n.enclosure?.link || '';
+      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
+        ${img ? `<img src="${img}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">` : ''}
+        <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
+      </div>`;
+    });
+    box.innerHTML = html;
+  }catch(e){
+    // যদি BBC না চলে, তাহলে Prothom Alo দিয়ে চেষ্টা করো
+    if(rss.includes('bbc')){
+      loadNewsFallback(cat);
+    } else {
+      box.innerHTML = 'খবর লোড হয়নি, একটু পর আবার চেষ্টা করো';
+    }
+  }
+}
+
+async function loadNewsFallback(cat){
+  let box = document.getElementById('newsText');
+  try{
+    let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.prothomalo.com/feed');
     let r = await fetch(url);
     let d = await r.json();
     allNews = d.items || [];
     let html = '';
     allNews.forEach((n,i)=>{
-      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer">
-        <img src="${n.thumbnail || ''}" style="width:90px;height:70px;object-fit:cover;border-radius:8px">
-        <div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div>
-      </div>`;
+      html += `<div onclick="openNews(${i})" style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #222;cursor:pointer"><div><b>${n.title}</b><br><small style="color:#aaa">${n.pubDate}</small></div></div>`;
     });
-    document.getElementById('newsText').innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
-  }catch(e){ document.getElementById('newsText').innerHTML = 'খবর লোড হয়নি, আবার চেষ্টা করো'; }
+    box.innerHTML = html || 'কোনো খবর পাওয়া যায়নি';
+  }catch(e){ box.innerHTML = 'খবর লোড হয়নি'; }
 }
 function openNews(i){
   let n = allNews[i];
