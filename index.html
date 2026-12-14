@@ -67,37 +67,88 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <div class="card">
   <h3>🕌 Madinah Live</h3>
   <div id="madina-player" style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden"></div>
-  <p id="madina-status" style="text-align:center;font-size:13px;color:#aaa;margin:6px 0">সার্ভার ১ থেকে লোড হচ্ছে...</p>
+  <p id="madina-status" style="text-align:center;font-size:13px;color:#aaa;margin:6px 0">HLS (অ্যাড ছাড়া) চেষ্টা করা হচ্ছে...</p>
   <div style="display:flex;gap:6px">
     <button onclick="nextMadina()" style="flex:1;background:#d4af37;border:0;padding:9px;border-radius:6px;font-weight:bold;cursor:pointer">🔄 পরের সার্ভার</button>
     <a class="ytbtn" href="https://www.youtube.com/@saudisunnahtv/live" target="_blank" style="flex:1;text-align:center">▶ YouTube-এ দেখুন</a>
   </div>
 </div>
 
+<!-- HLS চালানোর জন্য এই স্ক্রিপ্টটা ১বার বসাও, </body> এর ঠিক আগে -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-// মদিনা - ৪টা সার্ভার, ১টা না চললে পরেরটা
-const madinaServers = [
-  { name: 'সার্ভার ১ - মদিনা লাইভ (এখন চলছে)', url: 'https://www.youtube.com/embed/N49rpEA5DiQ?autoplay=0&mute=1&rel=0' },
-  { name: 'সার্ভার ২ - মসজিদে নববী লাইভ', url: 'https://www.youtube.com/embed/rHWSRMcGGBQ?autoplay=0&mute=1&rel=0' },
+// মদিনা - প্রথমে HLS, তারপর YouTube
+const madinaHLS = [
+  'https://live.haramain.info/madinah.m3u8',
+  'https://cdn.live.haramain.info/madinah.m3u8'
+];
+const madinaYT = [
+  { name: 'YouTube সার্ভার ১ - মদিনা লাইভ', url: 'https://www.youtube.com/embed/N49rpEA5DiQ?autoplay=0&mute=1&rel=0' },
+  { name: 'YouTube সার্ভার ২ - মসজিদে নববী', url: 'https://www.youtube.com/embed/rHWSRMcGGBQ?autoplay=0&mute=1&rel=0' },
   { name: 'সার্ভার ৩ - ব্যাকআপ মদিনা', url: 'https://www.youtube.com/embed/3L7Gf0BD0gc?autoplay=0&mute=1&rel=0' },
   { name: 'সার্ভার ৪ - অফিসিয়াল সুন্নাহ TV', url: 'https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=0&mute=1' }
 ];
-let madinaIndex = 0;
+let madinaMode = 'hls';
+let madinaYTIndex = 0;
+let hlsFailed = false;
 
-function loadMadina(i){
-  if(i >= madinaServers.length) i = 0;
-  madinaIndex = i;
-  document.getElementById('madina-status').innerText = madinaServers[i].name;
-  document.getElementById('madina-player').innerHTML = `<iframe src="${madinaServers[i].url}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+function loadMadinaHLS(){
+  madinaMode = 'hls';
+  document.getElementById('madina-status').innerText = 'HLS (অ্যাড ছাড়া) চলছে...';
+  document.getElementById('madina-player').innerHTML = `<video id="madinaVideo" controls playsinline muted style="position:absolute;top:0;left:0;width:100%;height:100%;background:#000"></video>`;
+  let video = document.getElementById('madinaVideo');
+
+  // ৮ সেকেন্ডে না চললে YouTube-এ চলে যাবে
+  let fallbackTimer = setTimeout(() => {
+    if(video.paused || video.readyState === 0){
+      loadMadinaYT(0);
+    }
+  }, 8000);
+
+  video.addEventListener('playing', () => clearTimeout(fallbackTimer));
+  video.addEventListener('error', () => loadMadinaYT(0));
+
+  // HLS লোড করো
+  if(Hls.isSupported()){
+    let hls = new Hls();
+    hls.loadSource(madinaHLS[0]);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(()=>{}));
+    hls.on(Hls.Events.ERROR, (e, data) => {
+      if(data.fatal) loadMadinaYT(0);
+    });
+  } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+    // iPhone / Safari নিজেই HLS পারে
+    video.src = madinaHLS[0];
+    video.play().catch(()=>{});
+  } else {
+    loadMadinaYT(0);
+  }
 }
+
+function loadMadinaYT(i){
+  madinaMode = 'yt';
+  madinaYTIndex = i;
+  if(i >= madinaYT.length) i = 0;
+  document.getElementById('madina-status').innerText = madinaYT[i].name + ' (YouTube - অ্যাড আসতে পারে)';
+  document.getElementById('madina-player').innerHTML = `<iframe src="${madinaYT[i].url}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+
 function nextMadina(){
-  madinaIndex++;
-  if(madinaIndex >= madinaServers.length) madinaIndex = 0;
-  loadMadina(madinaIndex);
+  if(madinaMode === 'hls'){
+    // HLS থেকে YouTube-এ যাও
+    loadMadinaYT(0);
+  } else {
+    madinaYTIndex++;
+    if(madinaYTIndex >= madinaYT.length) madinaYTIndex = 0;
+    loadMadinaYT(madinaYTIndex);
+  }
 }
-// প্রথমে সার্ভার ১ চালাও - এইটা এখন Private না, চলছে
-loadMadina(0);
-</script>
+
+// প্রথমে HLS দিয়ে শুরু, ইউজার চাপ দিলে চলবে - অটো চলবে না
+document.getElementById('madina-player').innerHTML = `<div onclick="loadMadinaHLS()" style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;color:#fff"><div style="font-size:50px">▶️</div><div style="margin-top:8px">মদিনা লাইভ দেখতে চাপ দাও<br><small style="color:#aaa">প্রথমে অ্যাড ছাড়া HLS চলবে</small></div></div>`;
+document.getElementById('madina-status').innerText = 'দেখতে ▶️ চাপ দাও';
+  </script>
 </section>
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your playlist will appear here in Movies group.</p></div></section>
 <section id="news"><div class="card">
