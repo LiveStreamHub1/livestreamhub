@@ -64,15 +64,40 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
     </div>
   </div>
 
-  <div class="card">
-    <h3>🕌 Madinah Live</h3>
-    <!-- ব্যাকআপ লাইভ - যেটা Embed-এ চলে -->
-    <iframe src="https://www.youtube.com/embed/3L7Gf0BD0gc?autoplay=0&mute=1&rel=0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-    <div style="display:flex;gap:6px;margin-top:8px">
-      <a class="ytbtn" href="https://www.youtube.com/@saudisunnahtv/live" target="_blank" style="flex:1;text-align:center">▶ YouTube-এ দেখুন</a>
-      <button onclick="this.parentElement.parentElement.querySelector('iframe').src='https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1'" style="flex:1;background:#d4af37;border:0;padding:8px;border-radius:6px;font-weight:bold;cursor:pointer">🔄 অফিসিয়ালটা চেষ্টা করো</button>
-    </div>
+<div class="card">
+  <h3>🕌 Madinah Live</h3>
+  <div id="madina-player" style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden"></div>
+  <p id="madina-status" style="text-align:center;font-size:13px;color:#aaa;margin:6px 0">সার্ভার ১ থেকে লোড হচ্ছে...</p>
+  <div style="display:flex;gap:6px">
+    <button onclick="nextMadina()" style="flex:1;background:#d4af37;border:0;padding:9px;border-radius:6px;font-weight:bold;cursor:pointer">🔄 পরের সার্ভার</button>
+    <a class="ytbtn" href="https://www.youtube.com/@saudisunnahtv/live" target="_blank" style="flex:1;text-align:center">▶ YouTube-এ দেখুন</a>
   </div>
+</div>
+
+<script>
+// মদিনা - ৪টা সার্ভার, ১টা না চললে পরেরটা
+const madinaServers = [
+  { name: 'সার্ভার ১ - মদিনা লাইভ (এখন চলছে)', url: 'https://www.youtube.com/embed/N49rpEA5DiQ?autoplay=1&mute=1&rel=0' },
+  { name: 'সার্ভার ২ - মসজিদে নববী লাইভ', url: 'https://www.youtube.com/embed/rHWSRMcGGBQ?autoplay=1&mute=1&rel=0' },
+  { name: 'সার্ভার ৩ - ব্যাকআপ মদিনা', url: 'https://www.youtube.com/embed/3L7Gf0BD0gc?autoplay=1&mute=1&rel=0' },
+  { name: 'সার্ভার ৪ - অফিসিয়াল সুন্নাহ TV', url: 'https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1' }
+];
+let madinaIndex = 0;
+
+function loadMadina(i){
+  if(i >= madinaServers.length) i = 0;
+  madinaIndex = i;
+  document.getElementById('madina-status').innerText = madinaServers[i].name;
+  document.getElementById('madina-player').innerHTML = `<iframe src="${madinaServers[i].url}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+function nextMadina(){
+  madinaIndex++;
+  if(madinaIndex >= madinaServers.length) madinaIndex = 0;
+  loadMadina(madinaIndex);
+}
+// প্রথমে সার্ভার ১ চালাও - এইটা এখন Private না, চলছে
+loadMadina(0);
+</script>
 </section>
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your playlist will appear here in Movies group.</p></div></section>
 <section id="news"><div class="card">
