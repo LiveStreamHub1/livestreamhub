@@ -138,7 +138,10 @@ function renderNews(){
   let b2 = document.getElementById('loadMoreBtn2');
   if(b2) b2.style.display = 'block';
 }
-function showMoreNews(){shownCount+=10;renderNews();}
+function showMoreNews(){
+  shownCount += 10;
+  renderNews();
+  }
 let currentNewsLink = '';
 
 function openNews(i){
