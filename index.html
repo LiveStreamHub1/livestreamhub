@@ -56,16 +56,22 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <section id="islamic">
   <div class="card">
     <h3>🕋 Makkah Live</h3>
-    <!-- চ্যানেল লিংক - ভিডিও আইডি না, এইজন্য কখনো মরবে না -->
-    <iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=0&mute=1" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-    <a class="ytbtn" href="https://www.youtube.com/@saudiqurantv/live" target="_blank">▶ YouTube-এ দেখুন</a>
+    <!-- ব্যাকআপ লাইভ - যেটা Embed-এ চলে -->
+    <iframe src="https://www.youtube.com/embed/IsJTAdC3-Jw?autoplay=0&mute=1&rel=0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <a class="ytbtn" href="https://www.youtube.com/@saudiqurantv/live" target="_blank" style="flex:1;text-align:center">▶ YouTube-এ দেখুন</a>
+      <button onclick="this.parentElement.parentElement.querySelector('iframe').src='https://www.youtube.com/embed/live_stream?channel=UCos52azQNBgW63_9uDJoPDA&autoplay=1&mute=1'" style="flex:1;background:#d4af37;border:0;padding:8px;border-radius:6px;font-weight:bold;cursor:pointer">🔄 অফিসিয়ালটা চেষ্টা করো</button>
+    </div>
   </div>
 
   <div class="card">
     <h3>🕌 Madinah Live</h3>
-    <!-- চ্যানেল লিংক - ভিডিও আইডি না, এইজন্য কখনো মরবে না -->
-    <iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=0&mute=1" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-    <a class="ytbtn" href="https://www.youtube.com/@saudisunnahtv/live" target="_blank">▶ YouTube-এ দেখুন</a>
+    <!-- ব্যাকআপ লাইভ - যেটা Embed-এ চলে -->
+    <iframe src="https://www.youtube.com/embed/3L7Gf0BD0gc?autoplay=0&mute=1&rel=0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <a class="ytbtn" href="https://www.youtube.com/@saudisunnahtv/live" target="_blank" style="flex:1;text-align:center">▶ YouTube-এ দেখুন</a>
+      <button onclick="this.parentElement.parentElement.querySelector('iframe').src='https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&mute=1'" style="flex:1;background:#d4af37;border:0;padding:8px;border-radius:6px;font-weight:bold;cursor:pointer">🔄 অফিসিয়ালটা চেষ্টা করো</button>
+    </div>
   </div>
 </section>
 <section id="drama"><div class="card"><h3 id="dramaTitle">Movies</h3><p>Movies from your playlist will appear here in Movies group.</p></div></section>
