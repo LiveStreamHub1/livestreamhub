@@ -118,8 +118,62 @@ function playChannel(nameEnc,urlEnc){let name=decodeURIComponent(nameEnc);let ur
 async function getWeather(lat,lon,name){document.getElementById('weatherResult').innerHTML='Loading...';try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto');let d=await r.json();let c=d.current;let cond=c.weather_code==0?'☀️ Clear':c.weather_code<=3?'⛅ Cloudy':c.weather_code<=65?'🌧️ Rain':'🌦️ Weather';document.getElementById('weatherResult').innerHTML='<h3>'+name+'</h3>'+'<p style="font-size:28px">'+c.temperature_2m+'°C - '+cond+'</p>'+'<p>Feels Like: '+c.apparent_temperature+'°C</p>'+'<p>Humidity: '+c.relative_humidity_2m+'%</p>'+'<p>Wind: '+c.wind_speed_10m+' km/h</p>'+'<p>Rain: '+c.precipitation+' mm</p>';}catch(e){document.getElementById('weatherResult').innerHTML='Failed';}}
 async function searchWeather(){let q=document.getElementById('cityInput').value.trim();if(!q)return;let r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&format=json');let d=await r.json();if(d.results&&d.results.length){getWeather(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}}
 function myLocationWeather(){navigator.geolocation.getCurrentPosition(p=>{getWeather(p.coords.latitude,p.coords.longitude,'Your Location');});}
-async function loadNews(cat,btn){if(cat)currentCat=cat;shownCount=10;document.querySelectorAll('.catBtn').forEach(b=>{b.style.background='#333';});if(btn)btn.style.background='#ff4757';else{document.querySelectorAll('.catBtn').forEach(b=>{if(b.textContent.trim()==='সব'&&currentCat==='all')b.style.background='#ff4757';});}let box=document.getElementById('newsText');if(!box)return;box.innerHTML='Loading...';let lm=document.getElementById('loadMoreBtn');if(lm)lm.style.display='none';let feeds={};if(currentNewsCountry==='BD'){feeds={all:'https://www.bbc.com/bengali/index.xml',national:'https://www.prothomalo.com/bangladesh/feed',sports:'https://www.prothomalo.com/sports/feed',entertainment:'https://www.prothomalo.com/entertainment/feed',technology:'https://www.prothomalo.com/technology/feed',world:'https://www.bbc.com/bengali/index.xml'};}else{feeds={all:'https://feeds.bbci.co.uk/news/world/rss.xml',national:'https://feeds.bbci.co.uk/news/world/rss.xml',sports:'https://feeds.bbci.co.uk/sport/rss.xml',entertainment:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',technology:'https://feeds.bbci.co.uk/news/technology/rss.xml',world:'https://feeds.bbci.co.uk/news/world/rss.xml'};}let rss=feeds[currentCat]||feeds.all;let url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);try{let r=await fetch(url);let d=await r.json();allNews=d.items||[];renderNews();}catch(e){box.innerHTML='খবর লোড হয়নি, আবার চেষ্টা করো';}}
-function renderNews(){
+async function loadNews(cat,btn){
+  if(cat) currentCat = cat;
+  shownCount = 10;
+  document.querySelectorAll('.catBtn').forEach(b=>{ b.style.background='#333'; });
+  if(btn) btn.style.background='#ff4757';
+  else{
+    document.querySelectorAll('.catBtn').forEach(b=>{
+      if(b.textContent.trim()==='সব' && currentCat==='all') b.style.background='#ff4757';
+    });
+  }
+  let box = document.getElementById('newsText');
+  if(!box) return;
+  box.innerHTML = 'Loading...';
+  let lm = document.getElementById('loadMoreBtn');
+  if(lm) lm.style.display = 'none';
+
+  let rss = '';
+  if(currentNewsCountry === 'BD'){
+    rss = 'https://www.bbc.com/bengali/index.xml';
+  } else {
+    rss = 'https://feeds.bbci.co.uk/news/world/rss.xml';
+  }
+
+  let url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
+  try{
+    let r = await fetch(url);
+    let d = await r.json();
+    let items = d.items || [];
+
+    if(currentCat && currentCat !== 'all'){
+      let keywords = {
+        national: ['বাংলাদেশ','ঢাকা','জাতীয়','সরকার','নির্বাচন','পুলিশ','আদালত'],
+        sports: ['খেলা','ক্রিকেট','ফুটবল','সাকিব','মেসি','বিশ্বকাপ','গোল','ম্যাচ','জয়'],
+        entertainment: ['বিনোদন','সিনেমা','নাটক','গান','অভিনেতা','অভিনেত্রী','শাকিব','তারকা'],
+        technology: ['প্রযুক্তি','মোবাইল','কম্পিউটার','ইন্টারনেট','এআই','ফোন','অ্যাপ','গুগল'],
+        world: ['বিশ্ব','আমেরিকা','ভারত','রাশিয়া','ইউক্রেন','চীন','যুদ্ধ','জাতিসংঘ']
+      };
+      let keys = keywords[currentCat] || [];
+      let filtered = items.filter(n => {
+        let t = (n.title + ' ' + (n.description||'')).toLowerCase();
+        return keys.some(k => t.includes(k.toLowerCase()));
+      });
+      if(filtered.length > 0){
+        allNews = filtered;
+      } else {
+        allNews = items;
+      }
+    } else {
+      allNews = items;
+    }
+    renderNews();
+  }catch(e){
+    box.innerHTML = 'খবর লোড হয়নি, আবার চেষ্টা করো';
+  }
+  }
+  function renderNews(){
   let box = document.getElementById('newsText');
   // যদি allNews খালি হয়, আগের খবর মুছবো না, খালি লেখা দেখাবো না
   if(!allNews || allNews.length === 0){
