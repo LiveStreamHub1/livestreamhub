@@ -23,6 +23,10 @@ select{padding:10px;border-radius:8px;width:90%}
 input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box}
 button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:5px}
 .ytbtn{display:block;text-align:center;background:#FF0000;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
+@media(max-width:600px){
+  #mainPlayer{height:200px !important;aspect-ratio:16/9}
+  #liveTVOnly{padding-top:5px !important;padding-bottom:5px !important}
+}
 .ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:700px){.ch-grid{grid-template-columns:repeat(4,1fr);gap:10px}}
 .ch{background:#222;padding:10px;border-radius:10px;cursor:pointer;text-align:center}
