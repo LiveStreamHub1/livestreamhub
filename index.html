@@ -48,11 +48,14 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <button onclick="show('news',this)" id="btnNews">News</button>
 <button onclick="show('weather',this)" id="btnWeather">Weather</button>
 </nav>
+  <!-- শুধু Live TV তে থাকবে - START -->
+<div id="liveTVOnly">
 <div class="search"><input id="searchInput" placeholder="Search channel..." oninput="filterChannels()"></div>
-
 <div style="padding:0 15px;position:sticky;top:0;z-index:100;background:#0f0f0f;padding-top:10px;padding-bottom:10px">
 <div class="card"><h3 id="nowPlaying">Select a channel to play</h3><video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video><p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here</p></div>
 </div>
+</div>
+<!-- শুধু Live TV তে থাকবে - END -->
 <section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels...</p></div></section>
 <section id="islamic">
   <div class="card">
@@ -524,6 +527,32 @@ function showMoreNews2(){
   }
 fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.country_code&&countryName[d.country_code]){setCountry(d.country_code,null);}}).catch(()=>{});
 applyLang('BD');setCountry('BD',null);loadM3U();loadNews('all');
+</script>
+<script>
+// শুধু Live TV তে সার্চ + প্লেয়ার দেখাবে, বাকি সেকশনে লুকিয়ে দিবে
+function fixLiveTVOnly(){
+  let box = document.getElementById('liveTVOnly');
+  if(!box) return;
+  // উপরের বাটনগুলো খুঁজো
+  let buttons = document.querySelectorAll('button');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      let t = btn.innerText.trim();
+      // Live TV বাটনে চাপ দিলে দেখাও
+      if(t.includes('লাইভ টিভি') || t === 'Live TV'){
+        box.style.display = 'block';
+      }
+      // ইসলামিক / খবর / নাটক / আবহাওয়া বাটনে চাপ দিলে লুকাও
+      else if(t.includes('ইসলামিক') || t.includes('খবর') || t.includes('নাটক') || t.includes('আবহাওয়া') || t.includes('মুভি')){
+        box.style.display = 'none';
+        // ভিডিও চলতে থাকলে বন্ধ করো
+        let v = box.querySelector('video');
+        if(v) v.pause();
+      }
+    });
+  });
+}
+fixLiveTVOnly();
 </script>
 </body>
 </html>
