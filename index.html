@@ -49,9 +49,12 @@ button.small{padding:10px;border:0;border-radius:8px;background:#e50914;color:#f
 <button onclick="show('weather',this)" id="btnWeather">Weather</button>
 </nav>
 <div class="search"><input id="searchInput" placeholder="Search channel..." oninput="filterChannels()"></div>
+<!-- Live TV প্লেয়ার - শুধু Live TV তে দেখা যাবে -->
+<div id="liveTVSection" style="padding:0 15px;background:#0f0f0f;padding-top:10px;padding-bottom:10px">
+  
 <div style="padding:0 15px;position:relative;top:0;z-index:100;background:#0f0f0f;padding-top:10px;padding-bottom:10px">
 <div class="card"><h3 id="nowPlaying">Select a channel to play</h3><video id="mainPlayer" controls playsinline style="width:100%;height:300px;background:#000;border-radius:10px"></video><p id="playerStatus" style="color:#aaa;font-size:12px;text-align:center">Click any channel below - it will play here</p></div>
-</div>
+</div> </div>
 <section id="tv" class="active"><div id="tvList" class="ch-grid"><p>Loading channels...</p></div></section>
 <section id="islamic">
   <div class="card">
