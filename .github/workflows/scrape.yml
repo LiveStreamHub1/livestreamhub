@@ -1,0 +1,27 @@
+name: Scrape News Every 15 Min
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scraper.py'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python scraper.py
+      - run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@github.com"
+          git add news.json
+          git commit -m "update news $(date)" || echo "no new news"
+          git push
