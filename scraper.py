@@ -12,12 +12,14 @@ feeds = [
   "https://www.prothomalo.com/technology/feed",
   "https://feeds.bbci.co.uk/bengali/rss.xml",
   "https://www.thedailystar.net/rss.xml",
-  "https://news.google.com/rss/search?q=বাংলাদেশ&hl=bn&gl=BD&ceid=BD:bn",
-  "https://news.google.com/rss/search?q=বিশ্ব&hl=bn&gl=BD&ceid=BD:bn",
-  "https://news.google.com/rss/search?q=খেলা&hl=bn&gl=BD&ceid=BD:bn",
-  "https://news.google.com/rss/search?q=বিনোদন&hl=bn&gl=BD&ceid=BD:bn",
-  "https://news.google.com/rss/search?q=ব্যবসা&hl=bn&gl=BD&ceid=BD:bn",
-  "https://news.google.com/rss/search?q=প্রযুক্তি&hl=bn&gl=BD&ceid=BD:bn",
+  "https://www.prothomalo.com/feed",
+  "https://feeds.bbci.co.uk/bengali/rss.xml",
+  "https://www.bing.com/news/search?q=বাংলাদেশ&format=rss",
+  "https://www.bing.com/news/search?q=বিশ্ব&format=rss",
+  "https://www.bing.com/news/search?q=খেলা&format=rss",
+  "https://www.bing.com/news/search?q=বিনোদন&format=rss",
+  "https://www.bing.com/news/search?q=ব্যবসা&format=rss",
+  "https://www.bing.com/news/search?q=প্রযুক্তি&format=rss",
   "https://www.dhakatribune.com/feed",
   "https://rss.dw.com/xml/rss-bengali",
   "https://www.voabangla.com/rss.xml",
@@ -43,7 +45,7 @@ for url in feeds:
     try:
         f = feedparser.parse(url)
         print(f"{url} -> {len(f.entries)} টা")
-        for e in f.entries[:20]:
+        for e in f.entries[:30]:
             if e.link in seen:
                 continue
             seen.add(e.link)
