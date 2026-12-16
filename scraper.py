@@ -31,7 +31,7 @@ for url in feeds:
     try:
         f = feedparser.parse(url)
         print(f"{url} -> {len(f.entries)} টা")
-        for e in f.entries[:15]:
+        for e in f.entries[:20]:
             if e.link in seen:
                 continue
             seen.add(e.link)
