@@ -12,8 +12,6 @@ feeds = [
   "https://www.prothomalo.com/technology/feed",
   "https://feeds.bbci.co.uk/bengali/rss.xml",
   "https://www.thedailystar.net/rss.xml",
-  "https://www.prothomalo.com/feed",
-  "https://feeds.bbci.co.uk/bengali/rss.xml",
   "https://www.bing.com/news/search?q=বাংলাদেশ&format=rss",
   "https://www.bing.com/news/search?q=বিশ্ব&format=rss",
   "https://www.bing.com/news/search?q=খেলা&format=rss",
