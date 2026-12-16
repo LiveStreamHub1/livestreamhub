@@ -255,12 +255,21 @@ async function loadNews(cat,btn){
     ];
   }
 
-  try{
-    // সব ফিড একসাথে আনো
-    let results = await Promise.all(feeds.map(f => 
-      fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f))
-      .then(r => r.json()).catch(() => ({items:[]}))
-    ));
+  try{ // সব ফিড একসাথে আনো
+
+/* আগেরটা বন্ধ 
+let results = await Promise.all(feeds.map(f => fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f)) .then(r => r.json()).catch(() => ({items:[]})) ));
+*/
+
+// নতুনটা - GitHub থেকে news.json আসবে
+let newsData = await fetch('news.json?t=' + Date.now()).then(r => r.json()).catch(() => []);
+let results = [{ items: newsData.map(n => ({
+  title: n.title,
+  link: n.link,
+  thumbnail: n.image,
+  pubDate: n.published,
+  source: n.source
+})) }];
 
     let items = [];
     let seen = new Set();
