@@ -1,29 +1,40 @@
 name: Scrape News Every 15 Min
+
 on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - 'scraper.py'
+
+permissions:
+  contents: write
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
+      - name: Set git for sha256
+        run: |
+          git config --global extensions.objectFormat sha256
+          git config --global init.defaultObjectFormat sha256
+
       - uses: actions/checkout@v5
         with:
           ref: main
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python scraper.py
-      - run: |
-          git config user.name "news-bot"
-          git config user.email "news-bot@github.com"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Run scraper
+        run: python scraper.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
           git add news.json
-          git commit -m "update news $(date)" || echo "no new news"
+          git diff --cached --quiet || git commit -m "Update news"
           git push
