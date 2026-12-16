@@ -10,20 +10,26 @@ feeds = [
   "https://www.prothomalo.com/business/feed",
   "https://www.prothomalo.com/opinion/feed",
   "https://www.prothomalo.com/technology/feed",
+  "https://www.thedailystar.net/rss.xml",
+  "https://feeds.bbci.co.uk/bengali/rss.xml",
+  "https://www.dhakatribune.com/feed",
+  "https://rss.dw.com/xml/rss-bengali",
+  "https://www.voabangla.com/rss.xml",
+  "https://www.jugantor.com/feed",
+  "https://www.banglatribune.com/feed",
+  "https://www.samakal.com/feed",
+  "https://www.kalerkantho.com/feed",
   "https://www.bbc.com/bengali/feed.xml",
   "https://bangla.bdnews24.com/rss.xml",
   "https://www.jugantor.com/rss.xml",
   "https://www.kalerkantho.com/rss.xml",
   "https://www.ittefaq.com.bd/rss.xml",
   "https://samakal.com/rss.xml",
-  "https://www.thedailystar.net/rss.xml",
-  "https://www.dhakatribune.com/feed",
   "https://www.banglatribune.com/rss.xml",
   "https://www.jagonews24.com/rss.xml",
   "https://www.bd-pratidin.com/rss.xml",
   "https://www.manobkantha.com.bd/rss.xml",
 ]
-
 all_news = []
 seen = set()
 
