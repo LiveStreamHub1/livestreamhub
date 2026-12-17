@@ -287,6 +287,10 @@ let results = [{ items: newsData.map(n => ({
     // ক্যাটাগরি ফিল্টার
     // ক্যাটাগরি ফিল্টার - সরাসরি scraper এর category দিয়ে
 // ক্যাটাগরি ফিল্টার - loadNews এর cat দিয়ে
+// ক্যাটাগরি ফিল্টার - আসল লিস্ট থেকে
+if(!window._originalNews) window._originalNews = items;
+let original = window._originalNews;
+
 let map = {
   national: "বাংলাদেশ",
   sports: "খেলা",
@@ -296,11 +300,11 @@ let map = {
   business: "ব্যবসা"
 };
 if(cat && cat !== 'all'){
-  let want = map[cat] || cat;
-  allNews = items.filter(n => (n.category || "") === want);
+  let want = (map[cat] || cat).trim();
+  allNews = original.filter(n => (n.category || "").trim() === want);
 } else {
-  allNews = items;
-  }
+  allNews = original;
+}
 
     if(allNews.length === 0){
       box.innerHTML = 'খবর পাওয়া যায়নি, আবার চেষ্টা করো';
