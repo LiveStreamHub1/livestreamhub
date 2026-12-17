@@ -59,13 +59,13 @@ for url in feeds:
                 img = e.media_thumbnail[0].get("url", "")
             elif "media_content" in e and len(e.media_content) > 0:
                 img = e.media_content[0].get("url", "")
-            all_news.append({
-                "title": e.title,
-                "link": e.link,
-                "image": img,
-                "published": e.get("published", ""),
-                "source": f.feed.get("title", "")
-            })
+            link = e.link
+# Bing / Google এর ঘুরানো লিংক থেকে আসল লিংক বের করা
+            if "apiclick.aspx" in link or "news.google.com" in link:
+                q = parse_qs(urlparse(link).query)
+                if "url" in q:
+                    link = unquote(q["url"][0])
+            all_news.append({ "title": e.title, "link": link, "image": img, "published": e.get("published", ""), "source": f.feed.get("title", "") })
     except Exception as ex:
         print("Failed:", url, ex)
 
