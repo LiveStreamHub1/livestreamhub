@@ -286,18 +286,18 @@ let results = [{ items: newsData.map(n => ({
 
     // ক্যাটাগরি ফিল্টার
     // ক্যাটাগরি ফিল্টার - সরাসরি scraper এর category দিয়ে
-if(currentCat && currentCat !== 'all'){
-  let map = {
-    national: "বাংলাদেশ",
-    sports: "খেলা",
-    entertainment: "বিনোদন",
-    technology: "প্রযুক্তি",
-    world: "বিশ্ব",
-    business: "ব্যবসা"
-  };
-  let want = map[currentCat] || currentCat;
-  let filtered = items.filter(n => (n.category || "") === want);
-  allNews = filtered.length > 0 ? filtered : items;
+// ক্যাটাগরি ফিল্টার - loadNews এর cat দিয়ে
+let map = {
+  national: "বাংলাদেশ",
+  sports: "খেলা",
+  entertainment: "বিনোদন",
+  technology: "প্রযুক্তি",
+  world: "বিশ্ব",
+  business: "ব্যবসা"
+};
+if(cat && cat !== 'all'){
+  let want = map[cat] || cat;
+  allNews = items.filter(n => (n.category || "") === want);
 } else {
   allNews = items;
   }
