@@ -65,7 +65,13 @@ for url in feeds:
                 q = parse_qs(urlparse(link).query)
                 if "url" in q:
                     link = unquote(q["url"][0])
-            all_news.append({ "title": e.title, "link": link, "image": img, "published": e.get("published", ""), "source": f.feed.get("title", "") })
+            all_news.append({
+               "title": e.title, 
+               "link": link, 
+               "image": img, 
+               "published": e.get("published", ""), 
+               "source": f.feed.get("title", "") 
+            })
     except Exception as ex:
         print("Failed:", url, ex)
 
