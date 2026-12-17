@@ -1,4 +1,5 @@
 import feedparser, json
+from urllib.parse import urlparse, parse_qs, unquote
 
 # ২০টা RSS - ২০০+ খবর
 feeds = [
@@ -18,6 +19,12 @@ feeds = [
   "https://www.bing.com/news/search?q=বিনোদন&format=rss",
   "https://www.bing.com/news/search?q=ব্যবসা&format=rss",
   "https://www.bing.com/news/search?q=প্রযুক্তি&format=rss",
+  "https://news.google.com/rss/search?q=বাংলাদেশ&hl=bn&gl=BD&ceid=BD:bn",
+  "https://news.google.com/rss/search?q=বিশ্ব&hl=bn&gl=BD&ceid=BD:bn",
+  "https://news.google.com/rss/search?q=খেলা&hl=bn&gl=BD&ceid=BD:bn",
+  "https://news.google.com/rss/search?q=বিনোদন&hl=bn&gl=BD&ceid=BD:bn",
+  "https://news.google.com/rss/search?q=ব্যবসা&hl=bn&gl=BD&ceid=BD:bn",
+  "https://news.google.com/rss/search?q=প্রযুক্তি&hl=bn&gl=BD&ceid=BD:bn",
   "https://www.dhakatribune.com/feed",
   "https://rss.dw.com/xml/rss-bengali",
   "https://www.voabangla.com/rss.xml",
