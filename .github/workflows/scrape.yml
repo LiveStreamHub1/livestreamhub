@@ -17,11 +17,11 @@ jobs:
           git config --global extensions.objectFormat sha256
           git config --global init.defaultObjectFormat sha256
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
