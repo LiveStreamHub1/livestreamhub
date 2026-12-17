@@ -285,23 +285,22 @@ let results = [{ items: newsData.map(n => ({
     });
 
     // ক্যাটাগরি ফিল্টার
-    if(currentCat && currentCat !== 'all'){
-      let keywords = {
-        national: ['বাংলাদেশ','ঢাকা','জাতীয়','সরকার','নির্বাচন','পুলিশ','আদালত','চট্টগ্রাম','খুলনা'],
-        sports: ['খেলা','ক্রিকেট','ফুটবল','সাকিব','মেসি','বিশ্বকাপ','গোল','ম্যাচ','জয়','ব্যাট','বল'],
-        entertainment: ['বিনোদন','সিনেমা','নাটক','গান','অভিনেতা','অভিনেত্রী','শাকিব','তারকা','নায়ক'],
-        technology: ['প্রযুক্তি','মোবাইল','কম্পিউটার','ইন্টারনেট','এআই','ফোন','অ্যাপ','গুগল','ফেসবুক'],
-        world: ['বিশ্ব','আমেরিকা','ভারত','রাশিয়া','ইউক্রেন','চীন','যুদ্ধ','জাতিসংঘ','ইসরায়েল']
-      };
-      let keys = keywords[currentCat] || [];
-      let filtered = items.filter(n => {
-        let t = (n.title + ' ' + (n.description||'')).toLowerCase();
-        return keys.some(k => t.includes(k.toLowerCase()));
-      });
-      allNews = filtered.length > 0 ? filtered : items;
-    } else {
-      allNews = items;
-    }
+    // ক্যাটাগরি ফিল্টার - সরাসরি scraper এর category দিয়ে
+if(currentCat && currentCat !== 'all'){
+  let map = {
+    national: "বাংলাদেশ",
+    sports: "খেলা",
+    entertainment: "বিনোদন",
+    technology: "প্রযুক্তি",
+    world: "বিশ্ব",
+    business: "ব্যবসা"
+  };
+  let want = map[currentCat] || currentCat;
+  let filtered = items.filter(n => (n.category || "") === want);
+  allNews = filtered.length > 0 ? filtered : items;
+} else {
+  allNews = items;
+  }
 
     if(allNews.length === 0){
       box.innerHTML = 'খবর পাওয়া যায়নি, আবার চেষ্টা করো';
