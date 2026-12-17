@@ -1,5 +1,29 @@
 [
   {
+    "title": "আজকের বিনিময় হার",
+    "link": "https://www.prothomalo.com/business/bank/6sz6skujoy",
+    "image": "",
+    "published": "Thu, 17 Dec 2026 07:25:16 +0000",
+    "source": "প্রথম আলো",
+    "category": "বাংলাদেশ"
+  },
+  {
+    "title": "৯ জেলায় মৃদু শৈত্যপ্রবাহ, তেঁতুলিয়ায় মৌসুমের সর্বনিম্ন তাপমাত্রা",
+    "link": "https://www.prothomalo.com/video/bangladesh/mki5aw85ke",
+    "image": "https://media.prothomalo.com/prothomalo-bangla/2026-12-17/csx6mdoz/web.jpg?w=280",
+    "published": "Thu, 17 Dec 2026 07:22:37 +0000",
+    "source": "প্রথম আলো",
+    "category": "বাংলাদেশ"
+  },
+  {
+    "title": "ইরাকি কুর্দিস্তান কি ভেঙে যাবে",
+    "link": "https://www.prothomalo.com/opinion/column/3zn8v388o0",
+    "image": "https://media.prothomalo.com/prothomalo-bangla/2026-03-07/eefzh30l/kurdi.jpg?w=280",
+    "published": "Thu, 17 Dec 2026 07:22:04 +0000",
+    "source": "প্রথম আলো",
+    "category": "বাংলাদেশ"
+  },
+  {
     "title": "৯ জেলায় মৃদু শৈত্যপ্রবাহ, তেঁতুলিয়ায় মৌসুমের সর্বনিম্ন তাপমাত্রা",
     "link": "https://www.prothomalo.com/video/bangladesh/8jqzgm7ye1",
     "image": "https://media.prothomalo.com/prothomalo-bangla/2026-12-17/csx6mdoz/web.jpg?w=280",
@@ -216,30 +240,6 @@
     "category": "বাংলাদেশ"
   },
   {
-    "title": "ফিলিপাইনের প্রেসিডেন্টকে হত্যার হুমকির পর দুতার্তের মেয়ে ভাইস প্রেসিডেন্ট সারা অভিশংসনের মুখে",
-    "link": "https://www.prothomalo.com/world/asia/oqxi6vw0zu",
-    "image": "https://media.prothomalo.com/prothomalo-bangla/2026-12-17/yx6jlg53/Sara-Duterte.jpg?w=280",
-    "published": "Thu, 17 Dec 2026 05:31:02 +0000",
-    "source": "প্রথম আলো",
-    "category": "বাংলাদেশ"
-  },
-  {
-    "title": "ধান গবেষণা ইনস্টিটিউটে ৪৫ জনের চাকরির সুযোগ, আবেদন শুরু ২০ ডিসেম্বর",
-    "link": "https://www.prothomalo.com/chakri/employment/nvsolw7tai",
-    "image": "https://media.prothomalo.com/prothomalo-bangla/2020-09/e45eb187-24ec-4f6d-8513-e1d578f31b37/1_____.JPG?w=280",
-    "published": "Thu, 17 Dec 2026 05:17:26 +0000",
-    "source": "প্রথম আলো",
-    "category": "বাংলাদেশ"
-  },
-  {
-    "title": "ইইউর সঙ্গে মুক্ত বাণিজ্য চুক্তি, পোশাক, চামড়াসহ যেসব খাতে শুল্কসুবিধা পাবে ভারত",
-    "link": "https://www.prothomalo.com/business/9qkng6oue7",
-    "image": "https://media.prothomalo.com/prothomalo-bangla/2026-12-17/eguc16p4/EU.jpg?w=280",
-    "published": "Thu, 17 Dec 2026 05:17:09 +0000",
-    "source": "প্রথম আলো",
-    "category": "বাংলাদেশ"
-  },
-  {
     "title": "ইসরায়েলি গোলায় সিরিয়ায় জাতিসংঘের চার জন শান্তিরক্ষী নিহত",
     "link": "https://www.bbc.com/bengali/articles/cqn833512plvo?at_medium=RSS&at_campaign=rss",
     "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d609/live/c5bcdb40-f97e-11f1-857b-116d6e26972c.jpg",
@@ -347,7 +347,7 @@
     "title": "বাংলাদেশ ও মরক্কোর মধ্যে সরাসরি আকাশপথে যোগাযোগ স্থাপনের আহ্বান",
     "link": "https://www.dhakapost.com/national/505980",
     "image": "",
-    "published": "Wed, 16 Dec 2026 23:20:00 GMT",
+    "published": "Wed, 16 Dec 2026 23:39:00 GMT",
     "source": "বাংলাদেশ - BingNews",
     "category": "বাংলাদেশ"
   },
@@ -364,6 +364,14 @@
     "link": "https://www.jagonews24.com/national/news/1190899",
     "image": "",
     "published": "Wed, 16 Dec 2026 01:00:00 GMT",
+    "source": "বাংলাদেশ - BingNews",
+    "category": "বাংলাদেশ"
+  },
+  {
+    "title": "শেখ হাসিনার প্রত্যাবর্তন-জল্পনার মধ্যেই ১২ দিনের জন্য বাংলাদেশ ...",
+    "link": "https://www.msn.com/bn-in/news/other/শ-খ-হ-স-ন-র-প্রত্য-বর্তন-জল্পন-র-মধ্য-ই-১২-দ-ন-র-জন্য-ব-ল-দ-শ-ছ-ড়ল-ন-স-ন-প্রধ-ন-জ-র-চর্চ/ar-AA2jBpFX",
+    "image": "",
+    "published": "Tue, 15 Dec 2026 10:46:47 GMT",
     "source": "বাংলাদেশ - BingNews",
     "category": "বাংলাদেশ"
   },
@@ -392,10 +400,26 @@
     "category": "বাংলাদেশ"
   },
   {
+    "title": "বাংলাদেশ-ভারত সীমান্তে ড্রোন নয়, পরিযায়ী পাখির চলাচল ছিল: ভারতের ...",
+    "link": "https://www.bbc.com/bengali/live/c61wr27vdjlxt",
+    "image": "",
+    "published": "Tue, 08 Dec 2026 00:07:00 GMT",
+    "source": "বাংলাদেশ - BingNews",
+    "category": "বাংলাদেশ"
+  },
+  {
     "title": "বাংলাদেশ-মালদ্বীপ সম্পর্ক আরও জোরদারের প্রত্যাশা রাষ্ট্রপতির",
     "link": "https://www.bssnews.net/bangla/news-flash/370127",
     "image": "",
     "published": "Mon, 14 Dec 2026 07:39:00 GMT",
+    "source": "বাংলাদেশ - BingNews",
+    "category": "বাংলাদেশ"
+  },
+  {
+    "title": "পরিবেশবান্ধব রূপান্তর ও ইস্পাতের চাহিদা হ্রাস: জাহাজ ভাঙা শিল্পে ...",
+    "link": "https://www.tbsnews.net/bangla/bangladesh/news-details-574811",
+    "image": "",
+    "published": "Sat, 05 Dec 2026 06:26:00 GMT",
     "source": "বাংলাদেশ - BingNews",
     "category": "বাংলাদেশ"
   },
@@ -408,26 +432,10 @@
     "category": "বাংলাদেশ"
   },
   {
-    "title": "বিমান চলাচল ও পর্যটনে সহযোগিতা জোরদারে বাংলাদেশ-মালদ্বীপ সমঝোতা",
-    "link": "https://bangla.bdnews24.com/bangladesh/kb54z7j00f",
-    "image": "",
-    "published": "Mon, 14 Dec 2026 09:25:00 GMT",
-    "source": "বাংলাদেশ - BingNews",
-    "category": "বাংলাদেশ"
-  },
-  {
     "title": "বাংলাদেশ আপনার দ্বিতীয় বাড়ি, ঢাবি আপনারও বিশ্ববিদ্যালয় ...",
     "link": "https://www.dailynayadiganta.com/post/diplomacy/1078724",
     "image": "",
     "published": "Tue, 15 Dec 2026 04:16:00 GMT",
-    "source": "বাংলাদেশ - BingNews",
-    "category": "বাংলাদেশ"
-  },
-  {
-    "title": "৪ রাষ্ট্রায়ত্ত ব্যাংকের ঋণ দেওয়ার বিধিনিষেধ শিথিল করল বাংলাদেশ ...",
-    "link": "https://bangla.thedailystar.net/economy/bank/news-3990406",
-    "image": "",
-    "published": "Tue, 15 Dec 2026 00:30:00 GMT",
     "source": "বাংলাদেশ - BingNews",
     "category": "বাংলাদেশ"
   },
@@ -448,6 +456,14 @@
     "category": "বিশ্ব"
   },
   {
+    "title": "এআইয়ের সাইবার হামলায় অচল হতে পারে বড় ব্যাংক, সতর্ক করলেন ...",
+    "link": "https://www.jagonews24.com/technology/article/1190871",
+    "image": "",
+    "published": "Tue, 15 Dec 2026 23:43:00 GMT",
+    "source": "বিশ্ব - BingNews",
+    "category": "বিশ্ব"
+  },
+  {
     "title": "‘বিশ্ব কি আরও একটি ৯/১১ হামলার অপেক্ষায়?’ রেকো ডিক খনি হামলার পর বিস্ফোরক মহসিন নকভির!",
     "link": "https://www.msn.com/bn-in/news/other/ব-শ্ব-ক-আরও-একট-৯-১১-হ-মল-র-অপ-ক্ষ-য়-র-ক-ড-ক-খন-হ-মল-র-পর-ব-স্ফ-রক-মহস-ন-নকভ-র/ar-AA2j02eo",
     "image": "",
@@ -464,10 +480,10 @@
     "category": "বিশ্ব"
   },
   {
-    "title": "বিশ্ব অর্থনৈতিক ফোরামের চেয়ারম্যান হচ্ছেন ৭০ বছর বয়সী লাগার্দ",
-    "link": "https://www.jagonews24.com/economy/news/1187106",
+    "title": "বিশ্ব ঐতিহ্য স্থান হিসেবে ৩০ বছর পূর্ণ করল পারমাণবিক বোমা ডোম",
+    "link": "https://www3.nhk.or.jp/nhkworld/bn/news/20261207de87458/",
     "image": "",
-    "published": "Sat, 05 Dec 2026 02:43:00 GMT",
+    "published": "Sun, 06 Dec 2026 16:00:00 GMT",
     "source": "বিশ্ব - BingNews",
     "category": "বিশ্ব"
   },
@@ -476,14 +492,6 @@
     "link": "https://www.prothomalo.com/opinion/editorial/ddk0e7pcjk",
     "image": "",
     "published": "Wed, 16 Dec 2026 16:00:00 GMT",
-    "source": "বিশ্ব - BingNews",
-    "category": "বিশ্ব"
-  },
-  {
-    "title": "বিশ্ব ঐতিহ্য স্থান হিসেবে ৩০ বছর পূর্ণ করল পারমাণবিক বোমা ডোম",
-    "link": "https://www3.nhk.or.jp/nhkworld/bn/news/20261207de87458/",
-    "image": "",
-    "published": "Sun, 06 Dec 2026 16:00:00 GMT",
     "source": "বিশ্ব - BingNews",
     "category": "বিশ্ব"
   },
@@ -504,10 +512,10 @@
     "category": "বিশ্ব"
   },
   {
-    "title": "এমপক্সে ভয় নয়, সতর্কতার পরামর্শ বিশ্ব স্বাস্থ্য সংস্থার",
-    "link": "https://www.jagonews24.com/health/news/1188361",
+    "title": "গাঁজা সেবনে ক্যানসার হওয়ার প্রবল সম্ভাবনা রয়েছে: বিশ্ব ...",
+    "link": "https://www.jugantor.com/lifestyle/1194723",
     "image": "",
-    "published": "Tue, 08 Dec 2026 17:50:00 GMT",
+    "published": "Sat, 05 Dec 2026 09:05:00 GMT",
     "source": "বিশ্ব - BingNews",
     "category": "বিশ্ব"
   },
@@ -520,10 +528,10 @@
     "category": "বিশ্ব"
   },
   {
-    "title": "গাঁজা সেবনে ক্যানসার হওয়ার প্রবল সম্ভাবনা রয়েছে: বিশ্ব ...",
-    "link": "https://www.jugantor.com/lifestyle/1194723",
+    "title": "এমপক্সে ভয় নয়, সতর্কতার পরামর্শ বিশ্ব স্বাস্থ্য সংস্থার",
+    "link": "https://www.jagonews24.com/health/news/1188361",
     "image": "",
-    "published": "Sat, 05 Dec 2026 09:05:00 GMT",
+    "published": "Tue, 08 Dec 2026 17:50:00 GMT",
     "source": "বিশ্ব - BingNews",
     "category": "বিশ্ব"
   },
@@ -592,14 +600,6 @@
     "category": "বিনোদন"
   },
   {
-    "title": "‘দিদিহীন’ KIFF-এ দেখা মিলল মমতার কাছের মানুষদের, রজনীকান্তকে ঘিরে ...",
-    "link": "https://www.hindustantimes.com/bangla/entertainment/koushani-lahama-ditipriya-and-darshana-spotted-with-rajinikanth-at-kolkata-internationl-film-festival-271797478570660.html",
-    "image": "",
-    "published": "Wed, 16 Dec 2026 21:30:00 GMT",
-    "source": "বিনোদন - BingNews",
-    "category": "বিনোদন"
-  },
-  {
     "title": "OTT Release: সুপারম্যান থেকে প্রহার! এই সপ্তাহে ওটিটিতে কী কী দেখবেন?",
     "link": "https://bengali.indianexpress.com/entertainment/ott-releases-this-week-superman-prahaar-maxton-hall-season-3-12898338",
     "image": "",
@@ -624,10 +624,10 @@
     "category": "বিনোদন"
   },
   {
-    "title": "বিচ্ছেদের পর এবার সুখবর দিলেন ন্যানসি",
-    "link": "https://www.jugantor.com/entertainment/1197427",
+    "title": "FACT CHECK: বলিউড ব্লকবাস্টার 'ধুরন্ধরের' চিত্রনাট্য লিখেছিল খোদ ...",
+    "link": "https://www.msn.com/bn-in/news/westbengal/fact-check-বল-উড-ব্লকব-স্ট-র-ধুরন্ধর-র-চ-ত্রন-ট্য-ল-খ-ছ-ল-খ-দ-প্রধ-নন্ত্র-র-অফ-স-ভ-ইর-ল-খবর-ত-লপ-ড়-ব-ন-দন-দুন-য়/ar-AA25Yltb",
     "image": "",
-    "published": "Fri, 11 Dec 2026 03:35:00 GMT",
+    "published": "Thu, 18 Jun 2026 11:06:00 GMT",
     "source": "বিনোদন - BingNews",
     "category": "বিনোদন"
   },
@@ -640,18 +640,26 @@
     "category": "বিনোদন"
   },
   {
-    "title": "FACT CHECK: বলিউড ব্লকবাস্টার 'ধুরন্ধরের' চিত্রনাট্য লিখেছিল খোদ ...",
-    "link": "https://www.msn.com/bn-in/news/westbengal/fact-check-বল-উড-ব্লকব-স্ট-র-ধুরন্ধর-র-চ-ত্রন-ট্য-ল-খ-ছ-ল-খ-দ-প্রধ-নন্ত্র-র-অফ-স-ভ-ইর-ল-খবর-ত-লপ-ড়-ব-ন-দন-দুন-য়/ar-AA25Yltb",
+    "title": "বিচ্ছেদের পর এবার সুখবর দিলেন ন্যানসি",
+    "link": "https://www.jugantor.com/entertainment/1197427",
     "image": "",
-    "published": "Thu, 18 Jun 2026 11:06:00 GMT",
+    "published": "Fri, 11 Dec 2026 03:35:00 GMT",
     "source": "বিনোদন - BingNews",
     "category": "বিনোদন"
   },
   {
-    "title": "রাজ্যে ফ্ল্যাট, বাড়ি ও জমি কেনাবেচার নিয়মে বড় বদল: কী কী নতুন ...",
-    "link": "https://www.msn.com/bn-in/news/other/র-জ্য-ফ্ল্য-ট-ব-ড়-ও-জম-ক-ন-ব-চ-র-ন-য়ম-বড়-বদল-ক-ক-নতুন-ন-য়ম-চ-লু-হল-আপন-র-পক-ট-কতট-চ-প-পড়ব/ar-AA2jH9yG",
+    "title": "নিউটাউনে শিশুদের উদ্যান দখল করে বিয়ের প্যান্ডেল",
+    "link": "https://bartamanpatrika.com/news/wedding-pavilion-encroaches-on-childrens-park-in-newtown",
     "image": "",
-    "published": "Wed, 16 Dec 2026 05:04:17 GMT",
+    "published": "Wed, 09 Dec 2026 12:02:00 GMT",
+    "source": "বিনোদন - BingNews",
+    "category": "বিনোদন"
+  },
+  {
+    "title": "কড়ি ফেললে তবেই ব্যবসা রাস্তায়, জানালেন অগ্নিমিত্রা",
+    "link": "https://www.anandabazar.com/west-bengal/kolkata/if-a-business-owner-sets-up-shop-on-the-street-they-will-have-to-pay-a-daily-rent-for-the-space-they-occupy-prnt/cid/1733366",
+    "image": "",
+    "published": "Tue, 15 Dec 2026 20:53:00 GMT",
     "source": "ব্যবসা - BingNews",
     "category": "ব্যবসা"
   },
@@ -664,14 +672,6 @@
     "category": "ব্যবসা"
   },
   {
-    "title": "কড়ি ফেললে তবেই ব্যবসা রাস্তায়, জানালেন অগ্নিমিত্রা",
-    "link": "https://www.anandabazar.com/west-bengal/kolkata/if-a-business-owner-sets-up-shop-on-the-street-they-will-have-to-pay-a-daily-rent-for-the-space-they-occupy-prnt/cid/1733366",
-    "image": "",
-    "published": "Tue, 15 Dec 2026 20:53:00 GMT",
-    "source": "ব্যবসা - BingNews",
-    "category": "ব্যবসা"
-  },
-  {
     "title": "সব এআইয়ের জন্য হোয়াটসঅ্যাপ খুলে দিতে যুক্তরাজ্যের নির্দেশ",
     "link": "https://bangla.bdnews24.com/tech/qh62fbzjqm",
     "image": "",
@@ -680,10 +680,10 @@
     "category": "ব্যবসা"
   },
   {
-    "title": "ব্যবসা করতে বাংলার উদ্যম ক্রেডিট কার্ডে মিলবে ভর্তুকি সহ ১০ লাখের ...",
-    "link": "https://bartamanpatrika.com/news/to-do-business-you-will-get-interest-free-loan-of-rs-1-million-with-subsidy-on-udyam-credit-card-of-bengal",
+    "title": "চংকিংয়ের এই সরু গলিতে রঙিন চীনা খাবারের স্টল",
+    "link": "https://www.msn.com/bn-in/food-and-drink/recipes/চ-ক-য়-র-এই-সরু-গল-ত-রঙ-ন-চ-ন-খ-ব-র-র-স্টল/vi-AA2jJ3Ez",
     "image": "",
-    "published": "Fri, 04 Dec 2026 07:40:00 GMT",
+    "published": "Wed, 16 Dec 2026 18:30:58 GMT",
     "source": "ব্যবসা - BingNews",
     "category": "ব্যবসা"
   },
@@ -692,6 +692,14 @@
     "link": "https://www.msn.com/bn-in/technology/software-development/ajker-scorpio-rashifal-16-december-2026-আজক-র-দ-ন-বৃশ্চ-ক-র-শ-১৬-ড-স-ম্বর-২০২৬-ক-জ-র-দ-ক-মন-দ-ন/ar-AA2jD1vZ",
     "image": "",
     "published": "Tue, 15 Dec 2026 16:36:03 GMT",
+    "source": "ব্যবসা - BingNews",
+    "category": "ব্যবসা"
+  },
+  {
+    "title": "ব্যবসা করতে বাংলার উদ্যম ক্রেডিট কার্ডে মিলবে ভর্তুকি সহ ১০ লাখের ...",
+    "link": "https://bartamanpatrika.com/news/to-do-business-you-will-get-interest-free-loan-of-rs-1-million-with-subsidy-on-udyam-credit-card-of-bengal",
+    "image": "",
+    "published": "Fri, 04 Dec 2026 07:40:00 GMT",
     "source": "ব্যবসা - BingNews",
     "category": "ব্যবসা"
   },
@@ -712,18 +720,18 @@
     "category": "ব্যবসা"
   },
   {
-    "title": "‘বালু ব্যবসা শুরুর পরথেন এহন প্রতিদিনই গুলাগুলি হয়’",
-    "link": "https://www.prothomalo.com/bangladesh/district/t2en0ohnny",
-    "image": "",
-    "published": "Fri, 11 Dec 2026 06:37:00 GMT",
-    "source": "ব্যবসা - BingNews",
-    "category": "ব্যবসা"
-  },
-  {
     "title": "পদার্থবিজ্ঞানের গবেষণা ও প্রযুক্তি বিশ্বভারতীতে পাঁচ দিনের ...",
     "link": "https://bartamanpatrika.com/news/five-day-conference-on-physics-research-and-technology-at-visva-bharati",
     "image": "",
     "published": "Wed, 16 Dec 2026 07:01:00 GMT",
+    "source": "প্রযুক্তি - BingNews",
+    "category": "প্রযুক্তি"
+  },
+  {
+    "title": "শিশুদের গোপনীয়তা লঙ্ঘনের অভিযোগে ১০০ কোটি ডলার দিচ্ছে গুগল",
+    "link": "https://www.jugantor.com/tech/1200156",
+    "image": "",
+    "published": "Wed, 16 Dec 2026 23:39:00 GMT",
     "source": "প্রযুক্তি - BingNews",
     "category": "প্রযুক্তি"
   },
@@ -736,18 +744,10 @@
     "category": "প্রযুক্তি"
   },
   {
-    "title": "শিশুদের গোপনীয়তা লঙ্ঘনের অভিযোগে ১০০ কোটি ডলার দিচ্ছে গুগল",
-    "link": "https://www.jugantor.com/tech/1200156",
-    "image": "",
-    "published": "Wed, 16 Dec 2026 21:23:00 GMT",
-    "source": "প্রযুক্তি - BingNews",
-    "category": "প্রযুক্তি"
-  },
-  {
     "title": "বিলিয়নিয়ারের সংখ্যা ৩ হাজার ছাড়াল, শীর্ষে ইলন মাস্ক",
     "link": "https://www.prothomalo.com/business/world-business/s8w3z3oi25",
     "image": "",
-    "published": "Wed, 16 Dec 2026 18:30:00 GMT",
+    "published": "Wed, 16 Dec 2026 23:39:00 GMT",
     "source": "প্রযুক্তি - BingNews",
     "category": "প্রযুক্তি"
   },
@@ -796,14 +796,6 @@
     "link": "https://www.jugantor.com/campus/1199884",
     "image": "",
     "published": "Wed, 16 Dec 2026 06:55:00 GMT",
-    "source": "প্রযুক্তি - BingNews",
-    "category": "প্রযুক্তি"
-  },
-  {
-    "title": "প্রাইভেসি উদ্বেগে অ্যাপল ওয়াচের বিতর্কিত দুই এআই ফিচার স্থগিত",
-    "link": "https://bangla.bdnews24.com/tech/ch0w8oqleh",
-    "image": "",
-    "published": "Wed, 16 Dec 2026 14:04:00 GMT",
     "source": "প্রযুক্তি - BingNews",
     "category": "প্রযুক্তি"
   }
