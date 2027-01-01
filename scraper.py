@@ -7,12 +7,12 @@ from urllib.parse import urlparse, parse_qs, unquote
 feeds = [
     ("বাংলাদেশ", "https://prothomalo.com"),
     ("বাংলাদেশ", "https://bbci.co.uk"),
-    ("বাংলাদেশ", "https://bing.comাংলাদেশ&format=rss"),
-    ("বিশ্ব", "https://bing.comিশ্ব&format=rss"),
-    ("খেলা", "https://bing.comেলা&format=rss"),
-    ("বিনোদন", "https://bing.comিনোদন&format=rss"),
-    ("ব্যবসা", "https://bing.com্যবসা&format=rss"),
-    ("প্রযুক্তি", "https://bing.com্রযুক্তি&format=rss"),
+    ("বাংলাদেশ", "https://bing.comবাংলাদেশ&format=rss"),
+    ("বিশ্ব", "https://bing.comবিশ্ব&format=rss"),
+    ("খেলা", "https://bing.comখেলা&format=rss"),
+    ("বিনোদন", "https://bing.comবিনোদন&format=rss"),
+    ("ব্যবসা", "https://bing.comব্যবসা&format=rss"),
+    ("প্রযুক্তি", "https://bing.comযুক্তি&format=rss"),
 ]
 
 def clean_html_content(raw_html):
