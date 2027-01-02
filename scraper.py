@@ -2,17 +2,19 @@ import feedparser
 import json
 import trafilatura
 from bs4 import BeautifulSoup
-from urllib.parse import urlparse, parse_qs, unquote
+from urllib.parse import urlparse, parse_qs, unquote, quote
+
+bing_base = "https://bing.com"
 
 feeds = [
     ("বাংলাদেশ", "https://prothomalo.com"),
     ("বাংলাদেশ", "https://bbci.co.uk"),
-    ("বাংলাদেশ", "https://bing.comবাংলাদেশ&format=rss"),
-    ("বিশ্ব", "https://bing.comবিশ্ব&format=rss"),
-    ("খেলা", "https://bing.comখেলা&format=rss"),
-    ("বিনোদন", "https://bing.comবিনোদন&format=rss"),
-    ("ব্যবসা", "https://bing.comব্যবসা&format=rss"),
-    ("প্রযুক্তি", "https://bing.comপ্রযুক্তি&format=rss"),
+    ("বাংলাদেশ", bing_base + quote("বাংলাদেশ")),
+    ("বিশ্ব", bing_base + quote("বিশ্ব")),
+    ("খেলা", bing_base + quote("খেলা")),
+    ("বিনোদন", bing_base + quote("বিনোদন")),
+    ("ব্যবসা", bing_base + quote("ব্যবসা")),
+    ("প্রযুক্তি", bing_base + quote("প্রযুক্তি")),
 ]
 
 def clean_html_content(raw_html):
@@ -39,7 +41,8 @@ seen = set()
 for category, url in feeds:
     try:
         f = feedparser.parse(url)
-        for e in f.entries[:25]:
+        print(f"{category} -> {len(f.entries)} টি খবর পাওয়া গেছে")
+        for e in f.entries[:20]:
             link = e.link
             if "apiclick.aspx" in link or "https://google.com" in link:
                 q = parse_qs(urlparse(link).query)
@@ -84,5 +87,9 @@ for category, url in feeds:
     except Exception as ex:
         print(f"Failed: {url}, {ex}")
 
-with open("news.json", "w", encoding="utf-8") as file:
-    json.dump(all_news, file, ensure_ascii=False, indent=2)
+if len(all_news) > 0:
+    with open("news.json", "w", encoding="utf-8") as file:
+        json.dump(all_news, file, ensure_ascii=False, indent=2)
+    print(f"সফলভাবে মোট {len(all_news)} টি পরিষ্কার খবর news.json-এ সেভ হয়েছে!")
+else:
+    print("কোনো খবর পাওয়া যায়নি!")
