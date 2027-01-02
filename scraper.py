@@ -6,31 +6,32 @@ from urllib.parse import urlparse, parse_qs, unquote, quote
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
+bbc_base = "https://bbci.co." + "uk"
 bing = "https://www.bing." + "com/news/search?format=rss&q="
 
 # (দেশ, ক্যাটাগরি, লিংক)
 feeds = [
     # বাংলাদেশ (BD)
-    ("BD", "national", "https://www.prothomalo." + "com/feed"),
-    ("BD", "national", "https://bbci.co." + "uk/bengali/rss.xml"),
-    ("BD", "sports", bing + quote("খেলা বাংলাদেশ")),
-    ("BD", "entertainment", bing + quote("বিনোদন বাংলাদেশ")),
-    ("BD", "technology", bing + quote("প্রযুক্তি")),
-    ("BD", "world", bing + quote("আন্তর্জাতিক খবর")),
+    ("BD", "জাতীয়", "https://www.prothomalo." + "com/feed"),
+    ("BD", "জাতীয়", bbc_base + "/bengali/rss.xml"),
+    ("BD", "খেলা", bing + quote("খেলা বাংলাদেশ")),
+    ("BD", "বিনোদন", bing + quote("বিনোদন বাংলাদেশ")),
+    ("BD", "প্রযুক্তি", bing + quote("প্রযুক্তি বাংলাদেশ")),
+    ("BD", "বিশ্ব", bing + quote("আন্তর্জাতিক খবর")),
 
     # ভারত - হিন্দি (IN)
-    ("IN", "national", bing + quote("भारत मुख्य समाचार") + "&mkt=hi-IN"),
-    ("IN", "sports", bing + quote("खेल समाचार भारत") + "&mkt=hi-IN"),
-    ("IN", "entertainment", bing + quote("बॉलीवुड मनोरंजन") + "&mkt=hi-IN"),
-    ("IN", "technology", bing + quote("टेक्नोलॉजी हिंदी") + "&mkt=hi-IN"),
-    ("IN", "world", bing + quote("विदेश समाचार हिंदी") + "&mkt=hi-IN"),
+    ("IN", "राष्ट्रीय", bing + quote("भारत मुख्य समाचार") + "&mkt=hi-IN"),
+    ("IN", "खेल", bing + quote("खेल समाचार") + "&mkt=hi-IN"),
+    ("IN", "मनोरंजन", bing + quote("बॉलीवुड समाचार") + "&mkt=hi-IN"),
+    ("IN", "तकनीकी", bing + quote("टेक न्यूज़") + "&mkt=hi-IN"),
+    ("IN", "दुनिया", bing + quote("अंतरराष्ट्रीय समाचार") + "&mkt=hi-IN"),
 
     # আমেরিকা ও বিশ্ব - ইংরেজি (GLOBAL)
-    ("GLOBAL", "national", "https://bbci.co." + "uk/news/world/rss.xml"),
-    ("GLOBAL", "sports", "https://bbci.co." + "uk/sport/rss.xml"),
-    ("GLOBAL", "entertainment", "https://bbci.co." + "uk/news/entertainment_and_arts/rss.xml"),
-    ("GLOBAL", "technology", "https://bbci.co." + "uk/news/technology/rss.xml"),
-    ("GLOBAL", "world", bing + quote("World News") + "&mkt=en-US"),
+    ("GLOBAL", "national", bbc_base + "/news/world/rss.xml"),
+    ("GLOBAL", "sports", bbc_base + "/sport/rss.xml"),
+    ("GLOBAL", "entertainment", bbc_base + "/news/entertainment_and_arts/rss.xml"),
+    ("GLOBAL", "technology", bbc_base + "/news/technology/rss.xml"),
+    ("GLOBAL", "world", bing + quote("Top World News") + "&mkt=en-US"),
 ]
 
 def get_timestamp(pub_str):
