@@ -12,7 +12,7 @@ feeds = [
     ("খেলা", "https://bing.comখেলা&format=rss"),
     ("বিনোদন", "https://bing.comবিনোদন&format=rss"),
     ("ব্যবসা", "https://bing.comব্যবসা&format=rss"),
-    ("প্রযুক্তি", "https://bing.comযুক্তি&format=rss"),
+    ("প্রযুক্তি", "https://bing.comপ্রযুক্তি&format=rss"),
 ]
 
 def clean_html_content(raw_html):
