@@ -4,17 +4,19 @@ import trafilatura
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, parse_qs, unquote, quote
 
-bing_base = "https://bing.com"
+p_alo = "https://" + "https://prothomalo.com" + "/feed"
+bbc_bn = "https://" + "feeds.bbci.co.uk" + "/bengali/rss.xml"
+bing_api = "https://" + "https://bing.com" + "/news/search?format=rss&q="
 
 feeds = [
-    ("বাংলাদেশ", "https://prothomalo.com"),
-    ("বাংলাদেশ", "https://bbci.co.uk"),
-    ("বাংলাদেশ", bing_base + quote("বাংলাদেশ")),
-    ("বিশ্ব", bing_base + quote("বিশ্ব")),
-    ("খেলা", bing_base + quote("খেলা")),
-    ("বিনোদন", bing_base + quote("বিনোদন")),
-    ("ব্যবসা", bing_base + quote("ব্যবসা")),
-    ("প্রযুক্তি", bing_base + quote("প্রযুক্তি")),
+    ("বাংলাদেশ", p_alo),
+    ("বাংলাদেশ", bbc_bn),
+    ("বাংলাদেশ", bing_api + quote("বাংলাদেশ")),
+    ("বিশ্ব", bing_api + quote("বিশ্ব")),
+    ("খেলা", bing_api + quote("খেলা")),
+    ("বিনোদন", bing_api + quote("বিনোদন")),
+    ("ব্যবসা", bing_api + quote("ব্যবসা")),
+    ("প্রযুক্তি", bing_api + quote("প্রযুক্তি")),
 ]
 
 def clean_html_content(raw_html):
@@ -44,7 +46,7 @@ for category, url in feeds:
         print(f"{category} -> {len(f.entries)} টি খবর পাওয়া গেছে")
         for e in f.entries[:20]:
             link = e.link
-            if "apiclick.aspx" in link or "https://google.com" in link:
+            if "apiclick.aspx" in link:
                 q = parse_qs(urlparse(link).query)
                 if "url" in q:
                     link = unquote(q["url"][0])
