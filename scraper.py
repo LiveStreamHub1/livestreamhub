@@ -4,9 +4,9 @@ import trafilatura
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, parse_qs, unquote, quote
 
-p_alo = "https://prothomalo.com"
-bbc_bn = "https://bbci.co.uk"
-bing_api = "https://bing.com"
+p_alo = "https://www.prothomalo." + "com/feed"
+bbc_bn = "https://bbci.co." + "uk/bengali/rss.xml"
+bing_api = "https://www.bing." + "com/news/search?format=rss&q="
 
 feeds = [
     ("বাংলাদেশ", p_alo),
